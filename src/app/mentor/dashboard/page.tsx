@@ -17,9 +17,9 @@ async function DashboardContent() {
   return <div className="space-y-6">
     <Welcome label="MENTOR PORTAL" name={user.fullName} description="Quản lý hồ sơ, bảng giá, lịch rảnh và các yêu cầu mentoring." />
     <Stats items={[
-      { label: 'Mentee đã kết nối', value: accepted, note: 'Yêu cầu đã chấp nhận' },
-{ label: 'Yêu cầu chờ xử lý', value: pending, note: 'Chưa phản hồi' },
-{ label: 'Mức giá đang bật', value: other, note: 'Giá 30/60 phút' }
+      { label: 'Mentee đã kết nối', value: accepted, note: 'Xem danh sách kết nối', href: '/mentor/requests', icon: '↔' },
+{ label: 'Yêu cầu chờ xử lý', value: pending, note: 'Mở yêu cầu kết nối', href: '/mentor/requests', icon: '◷' },
+{ label: 'Mức giá đang bật', value: other, note: 'Đi đến bảng giá của bạn', href: '/mentor/pricing', icon: '₫' }
     ]} />
     <DashboardLinks title="Các chức năng của bạn" description="Nhấn vào một mục để đến đúng màn hình đã triển khai." items={[
       { label: 'Hồ sơ chuyên môn', href: '/mentor/profile', description: 'Thông tin và các chủ đề hướng dẫn', icon: '◫' },

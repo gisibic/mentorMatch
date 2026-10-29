@@ -1,5 +1,5 @@
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth";
 import { AvailabilityEditor } from "@/components/availability-editor";
-export default function Page(){return <Suspense fallback={<p className="p-8">Đang tải...</p>}><Content/></Suspense>;}
-async function Content(){await requireRole("MENTOR");return <main className="min-h-screen bg-slate-50 p-6 text-slate-900"><div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 shadow"><a href="/mentor/dashboard" className="text-blue-700 underline">← Mentor Dashboard</a><h1 className="my-5 text-3xl font-bold">Lịch rảnh của Mentor</h1><AvailabilityEditor/></div></main>;}
+export default function Page(){return <Suspense fallback={<div className="p-8 text-slate-500">Đang tải lịch...</div>}><Content/></Suspense>}
+async function Content(){await requireRole("MENTOR");return <main className="mx-auto max-w-6xl space-y-6 pb-12"><div className="rounded-3xl bg-gradient-to-br from-slate-950 to-blue-800 p-6 text-white sm:p-9"><span className="text-xs font-bold tracking-wider text-blue-200">MENTOR AVAILABILITY</span><h1 className="mt-3 text-3xl font-extrabold">Thiết lập lịch rảnh</h1><p className="mt-2 max-w-2xl text-sm text-blue-100">Chọn ngày trên lịch và tích các khung giờ bạn có thể hướng dẫn Mentee. Lưu lại để người học thấy lịch trống của bạn.</p></div><AvailabilityEditor/></main>}

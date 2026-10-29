@@ -59,9 +59,12 @@ export const ModelName = {
   MentorPricing: 'MentorPricing',
   ConnectionRequest: 'ConnectionRequest',
   MentorAvailability: 'MentorAvailability',
+  MentorDateAvailability: 'MentorDateAvailability',
   Booking: 'Booking',
   PaymentOrder: 'PaymentOrder',
-  PaymentOrderItem: 'PaymentOrderItem'
+  PaymentOrderItem: 'PaymentOrderItem',
+  MentorIntake: 'MentorIntake',
+  MenteeIntake: 'MenteeIntake'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -177,6 +180,18 @@ export const MentorAvailabilityScalarFieldEnum = {
 export type MentorAvailabilityScalarFieldEnum = (typeof MentorAvailabilityScalarFieldEnum)[keyof typeof MentorAvailabilityScalarFieldEnum]
 
 
+export const MentorDateAvailabilityScalarFieldEnum = {
+  id: 'id',
+  mentorId: 'mentorId',
+  date: 'date',
+  startMin: 'startMin',
+  endMin: 'endMin',
+  createdAt: 'createdAt'
+} as const
+
+export type MentorDateAvailabilityScalarFieldEnum = (typeof MentorDateAvailabilityScalarFieldEnum)[keyof typeof MentorDateAvailabilityScalarFieldEnum]
+
+
 export const BookingScalarFieldEnum = {
   id: 'id',
   menteeId: 'menteeId',
@@ -213,6 +228,42 @@ export const PaymentOrderItemScalarFieldEnum = {
 } as const
 
 export type PaymentOrderItemScalarFieldEnum = (typeof PaymentOrderItemScalarFieldEnum)[keyof typeof PaymentOrderItemScalarFieldEnum]
+
+
+export const MentorIntakeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  englishLevel: 'englishLevel',
+  englishEvidence: 'englishEvidence',
+  educationLevel: 'educationLevel',
+  institution: 'institution',
+  major: 'major',
+  degreeNote: 'degreeNote',
+  skills: 'skills',
+  focusAreas: 'focusAreas',
+  teachingLevels: 'teachingLevels',
+  teachingStyles: 'teachingStyles',
+  introduction: 'introduction',
+  submittedAt: 'submittedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorIntakeScalarFieldEnum = (typeof MentorIntakeScalarFieldEnum)[keyof typeof MentorIntakeScalarFieldEnum]
+
+
+export const MenteeIntakeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  targetLevel: 'targetLevel',
+  targetSkills: 'targetSkills',
+  focusAreas: 'focusAreas',
+  learningStyles: 'learningStyles',
+  maxBudgetVnd: 'maxBudgetVnd',
+  detailGoal: 'detailGoal',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenteeIntakeScalarFieldEnum = (typeof MenteeIntakeScalarFieldEnum)[keyof typeof MenteeIntakeScalarFieldEnum]
 
 
 export const SortOrder = {

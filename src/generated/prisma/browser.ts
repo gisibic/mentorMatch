@@ -58,6 +58,11 @@ export type ConnectionRequest = Prisma.ConnectionRequestModel
  */
 export type MentorAvailability = Prisma.MentorAvailabilityModel
 /**
+ * Model MentorDateAvailability
+ * 
+ */
+export type MentorDateAvailability = Prisma.MentorDateAvailabilityModel
+/**
  * Model Booking
  * 
  */
@@ -72,3 +77,13 @@ export type PaymentOrder = Prisma.PaymentOrderModel
  * 
  */
 export type PaymentOrderItem = Prisma.PaymentOrderItemModel
+/**
+ * Model MentorIntake
+ * 
+ */
+export type MentorIntake = Prisma.MentorIntakeModel
+/**
+ * Model MenteeIntake
+ * 
+ */
+export type MenteeIntake = Prisma.MenteeIntakeModel

@@ -17,9 +17,9 @@ async function DashboardContent() {
   return <div className="space-y-6">
     <Welcome label="ADMIN PORTAL" name={user.fullName} description="Tổng quan nền tảng và các tác vụ quản trị Mentor." />
     <Stats items={[
-      { label: 'Số Mentee', value: accepted, note: 'Tài khoản Mentee' },
-{ label: 'Số Mentor', value: pending, note: 'Tài khoản Mentor' },
-{ label: 'Chờ phê duyệt', value: other, note: 'Hồ sơ Mentor PENDING' }
+      { label: 'Số Mentee', value: accepted, note: 'Xem thống kê lịch học', href: '/admin/bookings', icon: '◈' },
+{ label: 'Số Mentor', value: pending, note: 'Đến duyệt hồ sơ Mentor', href: '/admin/mentor-approvals', icon: '♙' },
+{ label: 'Chờ phê duyệt', value: other, note: 'Xét duyệt Mentor ngay', href: '/admin/mentor-approvals', icon: '✓' }
     ]} />
     <DashboardLinks title="Các chức năng của bạn" description="Nhấn vào một mục để đến đúng màn hình đã triển khai." items={[
       { label: 'Duyệt Mentor', href: '/admin/mentor-approvals', description: 'Xem, phê duyệt hoặc từ chối Mentor', icon: '✓' }

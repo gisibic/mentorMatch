@@ -405,9 +405,12 @@ export const ModelName = {
   MentorPricing: 'MentorPricing',
   ConnectionRequest: 'ConnectionRequest',
   MentorAvailability: 'MentorAvailability',
+  MentorDateAvailability: 'MentorDateAvailability',
   Booking: 'Booking',
   PaymentOrder: 'PaymentOrder',
-  PaymentOrderItem: 'PaymentOrderItem'
+  PaymentOrderItem: 'PaymentOrderItem',
+  MentorIntake: 'MentorIntake',
+  MenteeIntake: 'MenteeIntake'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "menteeProfile" | "mentorProfile" | "topic" | "mentorTopic" | "mentorPricing" | "connectionRequest" | "mentorAvailability" | "booking" | "paymentOrder" | "paymentOrderItem"
+    modelProps: "user" | "menteeProfile" | "mentorProfile" | "topic" | "mentorTopic" | "mentorPricing" | "connectionRequest" | "mentorAvailability" | "mentorDateAvailability" | "booking" | "paymentOrder" | "paymentOrderItem" | "mentorIntake" | "menteeIntake"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1019,6 +1022,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MentorDateAvailability: {
+      payload: Prisma.$MentorDateAvailabilityPayload<ExtArgs>
+      fields: Prisma.MentorDateAvailabilityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MentorDateAvailabilityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MentorDateAvailabilityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>
+        }
+        findFirst: {
+          args: Prisma.MentorDateAvailabilityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MentorDateAvailabilityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>
+        }
+        findMany: {
+          args: Prisma.MentorDateAvailabilityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>[]
+        }
+        create: {
+          args: Prisma.MentorDateAvailabilityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>
+        }
+        createMany: {
+          args: Prisma.MentorDateAvailabilityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MentorDateAvailabilityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>[]
+        }
+        delete: {
+          args: Prisma.MentorDateAvailabilityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>
+        }
+        update: {
+          args: Prisma.MentorDateAvailabilityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>
+        }
+        deleteMany: {
+          args: Prisma.MentorDateAvailabilityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MentorDateAvailabilityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MentorDateAvailabilityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>[]
+        }
+        upsert: {
+          args: Prisma.MentorDateAvailabilityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorDateAvailabilityPayload>
+        }
+        aggregate: {
+          args: Prisma.MentorDateAvailabilityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMentorDateAvailability>
+        }
+        groupBy: {
+          args: Prisma.MentorDateAvailabilityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorDateAvailabilityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MentorDateAvailabilityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorDateAvailabilityCountAggregateOutputType> | number
+        }
+      }
+    }
     Booking: {
       payload: Prisma.$BookingPayload<ExtArgs>
       fields: Prisma.BookingFieldRefs
@@ -1241,6 +1318,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MentorIntake: {
+      payload: Prisma.$MentorIntakePayload<ExtArgs>
+      fields: Prisma.MentorIntakeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MentorIntakeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MentorIntakeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>
+        }
+        findFirst: {
+          args: Prisma.MentorIntakeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MentorIntakeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>
+        }
+        findMany: {
+          args: Prisma.MentorIntakeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>[]
+        }
+        create: {
+          args: Prisma.MentorIntakeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>
+        }
+        createMany: {
+          args: Prisma.MentorIntakeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MentorIntakeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>[]
+        }
+        delete: {
+          args: Prisma.MentorIntakeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>
+        }
+        update: {
+          args: Prisma.MentorIntakeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>
+        }
+        deleteMany: {
+          args: Prisma.MentorIntakeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MentorIntakeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MentorIntakeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>[]
+        }
+        upsert: {
+          args: Prisma.MentorIntakeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorIntakePayload>
+        }
+        aggregate: {
+          args: Prisma.MentorIntakeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMentorIntake>
+        }
+        groupBy: {
+          args: Prisma.MentorIntakeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorIntakeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MentorIntakeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorIntakeCountAggregateOutputType> | number
+        }
+      }
+    }
+    MenteeIntake: {
+      payload: Prisma.$MenteeIntakePayload<ExtArgs>
+      fields: Prisma.MenteeIntakeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MenteeIntakeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MenteeIntakeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>
+        }
+        findFirst: {
+          args: Prisma.MenteeIntakeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MenteeIntakeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>
+        }
+        findMany: {
+          args: Prisma.MenteeIntakeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>[]
+        }
+        create: {
+          args: Prisma.MenteeIntakeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>
+        }
+        createMany: {
+          args: Prisma.MenteeIntakeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MenteeIntakeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>[]
+        }
+        delete: {
+          args: Prisma.MenteeIntakeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>
+        }
+        update: {
+          args: Prisma.MenteeIntakeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>
+        }
+        deleteMany: {
+          args: Prisma.MenteeIntakeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MenteeIntakeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MenteeIntakeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>[]
+        }
+        upsert: {
+          args: Prisma.MenteeIntakeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MenteeIntakePayload>
+        }
+        aggregate: {
+          args: Prisma.MenteeIntakeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMenteeIntake>
+        }
+        groupBy: {
+          args: Prisma.MenteeIntakeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MenteeIntakeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MenteeIntakeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MenteeIntakeCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1377,6 +1602,18 @@ export const MentorAvailabilityScalarFieldEnum = {
 export type MentorAvailabilityScalarFieldEnum = (typeof MentorAvailabilityScalarFieldEnum)[keyof typeof MentorAvailabilityScalarFieldEnum]
 
 
+export const MentorDateAvailabilityScalarFieldEnum = {
+  id: 'id',
+  mentorId: 'mentorId',
+  date: 'date',
+  startMin: 'startMin',
+  endMin: 'endMin',
+  createdAt: 'createdAt'
+} as const
+
+export type MentorDateAvailabilityScalarFieldEnum = (typeof MentorDateAvailabilityScalarFieldEnum)[keyof typeof MentorDateAvailabilityScalarFieldEnum]
+
+
 export const BookingScalarFieldEnum = {
   id: 'id',
   menteeId: 'menteeId',
@@ -1413,6 +1650,42 @@ export const PaymentOrderItemScalarFieldEnum = {
 } as const
 
 export type PaymentOrderItemScalarFieldEnum = (typeof PaymentOrderItemScalarFieldEnum)[keyof typeof PaymentOrderItemScalarFieldEnum]
+
+
+export const MentorIntakeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  englishLevel: 'englishLevel',
+  englishEvidence: 'englishEvidence',
+  educationLevel: 'educationLevel',
+  institution: 'institution',
+  major: 'major',
+  degreeNote: 'degreeNote',
+  skills: 'skills',
+  focusAreas: 'focusAreas',
+  teachingLevels: 'teachingLevels',
+  teachingStyles: 'teachingStyles',
+  introduction: 'introduction',
+  submittedAt: 'submittedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorIntakeScalarFieldEnum = (typeof MentorIntakeScalarFieldEnum)[keyof typeof MentorIntakeScalarFieldEnum]
+
+
+export const MenteeIntakeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  targetLevel: 'targetLevel',
+  targetSkills: 'targetSkills',
+  focusAreas: 'focusAreas',
+  learningStyles: 'learningStyles',
+  maxBudgetVnd: 'maxBudgetVnd',
+  detailGoal: 'detailGoal',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MenteeIntakeScalarFieldEnum = (typeof MenteeIntakeScalarFieldEnum)[keyof typeof MenteeIntakeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1764,9 +2037,12 @@ export type GlobalOmitConfig = {
   mentorPricing?: Prisma.MentorPricingOmit
   connectionRequest?: Prisma.ConnectionRequestOmit
   mentorAvailability?: Prisma.MentorAvailabilityOmit
+  mentorDateAvailability?: Prisma.MentorDateAvailabilityOmit
   booking?: Prisma.BookingOmit
   paymentOrder?: Prisma.PaymentOrderOmit
   paymentOrderItem?: Prisma.PaymentOrderItemOmit
+  mentorIntake?: Prisma.MentorIntakeOmit
+  menteeIntake?: Prisma.MenteeIntakeOmit
 }
 
 /* Types for Logging */

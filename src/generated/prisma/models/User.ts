@@ -212,6 +212,8 @@ export type UserWhereInput = {
   receivedRequests?: Prisma.ConnectionRequestListRelationFilter
   menteeBookings?: Prisma.BookingListRelationFilter
   mentorBookings?: Prisma.BookingListRelationFilter
+  mentorIntake?: Prisma.XOR<Prisma.MentorIntakeNullableScalarRelationFilter, Prisma.MentorIntakeWhereInput> | null
+  menteeIntake?: Prisma.XOR<Prisma.MenteeIntakeNullableScalarRelationFilter, Prisma.MenteeIntakeWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -229,6 +231,8 @@ export type UserOrderByWithRelationInput = {
   receivedRequests?: Prisma.ConnectionRequestOrderByRelationAggregateInput
   menteeBookings?: Prisma.BookingOrderByRelationAggregateInput
   mentorBookings?: Prisma.BookingOrderByRelationAggregateInput
+  mentorIntake?: Prisma.MentorIntakeOrderByWithRelationInput
+  menteeIntake?: Prisma.MenteeIntakeOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -249,6 +253,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   receivedRequests?: Prisma.ConnectionRequestListRelationFilter
   menteeBookings?: Prisma.BookingListRelationFilter
   mentorBookings?: Prisma.BookingListRelationFilter
+  mentorIntake?: Prisma.XOR<Prisma.MentorIntakeNullableScalarRelationFilter, Prisma.MentorIntakeWhereInput> | null
+  menteeIntake?: Prisma.XOR<Prisma.MenteeIntakeNullableScalarRelationFilter, Prisma.MenteeIntakeWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -294,6 +300,8 @@ export type UserCreateInput = {
   receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -311,6 +319,8 @@ export type UserUncheckedCreateInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -328,6 +338,8 @@ export type UserUpdateInput = {
   receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -345,6 +357,8 @@ export type UserUncheckedUpdateInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -518,6 +532,34 @@ export type UserUpdateOneRequiredWithoutMentorBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMentorBookingsInput, Prisma.UserUpdateWithoutMentorBookingsInput>, Prisma.UserUncheckedUpdateWithoutMentorBookingsInput>
 }
 
+export type UserCreateNestedOneWithoutMentorIntakeInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMentorIntakeInput, Prisma.UserUncheckedCreateWithoutMentorIntakeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMentorIntakeInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMentorIntakeNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMentorIntakeInput, Prisma.UserUncheckedCreateWithoutMentorIntakeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMentorIntakeInput
+  upsert?: Prisma.UserUpsertWithoutMentorIntakeInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMentorIntakeInput, Prisma.UserUpdateWithoutMentorIntakeInput>, Prisma.UserUncheckedUpdateWithoutMentorIntakeInput>
+}
+
+export type UserCreateNestedOneWithoutMenteeIntakeInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMenteeIntakeInput, Prisma.UserUncheckedCreateWithoutMenteeIntakeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMenteeIntakeInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMenteeIntakeNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMenteeIntakeInput, Prisma.UserUncheckedCreateWithoutMenteeIntakeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMenteeIntakeInput
+  upsert?: Prisma.UserUpsertWithoutMenteeIntakeInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMenteeIntakeInput, Prisma.UserUpdateWithoutMenteeIntakeInput>, Prisma.UserUncheckedUpdateWithoutMenteeIntakeInput>
+}
+
 export type UserCreateWithoutMenteeInput = {
   id?: string
   email: string
@@ -532,6 +574,8 @@ export type UserCreateWithoutMenteeInput = {
   receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeInput = {
@@ -548,6 +592,8 @@ export type UserUncheckedCreateWithoutMenteeInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeInput = {
@@ -580,6 +626,8 @@ export type UserUpdateWithoutMenteeInput = {
   receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeInput = {
@@ -596,6 +644,8 @@ export type UserUncheckedUpdateWithoutMenteeInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorInput = {
@@ -612,6 +662,8 @@ export type UserCreateWithoutMentorInput = {
   receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorInput = {
@@ -628,6 +680,8 @@ export type UserUncheckedCreateWithoutMentorInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorInput = {
@@ -660,6 +714,8 @@ export type UserUpdateWithoutMentorInput = {
   receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorInput = {
@@ -676,6 +732,8 @@ export type UserUncheckedUpdateWithoutMentorInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentRequestsInput = {
@@ -692,6 +750,8 @@ export type UserCreateWithoutSentRequestsInput = {
   receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentRequestsInput = {
@@ -708,6 +768,8 @@ export type UserUncheckedCreateWithoutSentRequestsInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentRequestsInput = {
@@ -729,6 +791,8 @@ export type UserCreateWithoutReceivedRequestsInput = {
   sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedRequestsInput = {
@@ -745,6 +809,8 @@ export type UserUncheckedCreateWithoutReceivedRequestsInput = {
   sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedRequestsInput = {
@@ -777,6 +843,8 @@ export type UserUpdateWithoutSentRequestsInput = {
   receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentRequestsInput = {
@@ -793,6 +861,8 @@ export type UserUncheckedUpdateWithoutSentRequestsInput = {
   receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReceivedRequestsInput = {
@@ -820,6 +890,8 @@ export type UserUpdateWithoutReceivedRequestsInput = {
   sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
@@ -836,6 +908,8 @@ export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
   sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMenteeBookingsInput = {
@@ -852,6 +926,8 @@ export type UserCreateWithoutMenteeBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
   receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeBookingsInput = {
@@ -868,6 +944,8 @@ export type UserUncheckedCreateWithoutMenteeBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
   receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeBookingsInput = {
@@ -889,6 +967,8 @@ export type UserCreateWithoutMentorBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
   receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorBookingsInput = {
@@ -905,6 +985,8 @@ export type UserUncheckedCreateWithoutMentorBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
   receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorBookingsInput = {
@@ -937,6 +1019,8 @@ export type UserUpdateWithoutMenteeBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
   receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
@@ -953,6 +1037,8 @@ export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
   receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutMentorBookingsInput = {
@@ -980,6 +1066,8 @@ export type UserUpdateWithoutMentorBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
   receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorBookingsInput = {
@@ -996,6 +1084,184 @@ export type UserUncheckedUpdateWithoutMentorBookingsInput = {
   sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
   receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMentorIntakeInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMentorIntakeInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileUncheckedCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileUncheckedCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMentorIntakeInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMentorIntakeInput, Prisma.UserUncheckedCreateWithoutMentorIntakeInput>
+}
+
+export type UserUpsertWithoutMentorIntakeInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMentorIntakeInput, Prisma.UserUncheckedUpdateWithoutMentorIntakeInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMentorIntakeInput, Prisma.UserUncheckedCreateWithoutMentorIntakeInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMentorIntakeInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMentorIntakeInput, Prisma.UserUncheckedUpdateWithoutMentorIntakeInput>
+}
+
+export type UserUpdateWithoutMentorIntakeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMentorIntakeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUncheckedUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMenteeIntakeInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMenteeIntakeInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileUncheckedCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileUncheckedCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMenteeIntakeInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMenteeIntakeInput, Prisma.UserUncheckedCreateWithoutMenteeIntakeInput>
+}
+
+export type UserUpsertWithoutMenteeIntakeInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMenteeIntakeInput, Prisma.UserUncheckedUpdateWithoutMenteeIntakeInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMenteeIntakeInput, Prisma.UserUncheckedCreateWithoutMenteeIntakeInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMenteeIntakeInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMenteeIntakeInput, Prisma.UserUncheckedUpdateWithoutMenteeIntakeInput>
+}
+
+export type UserUpdateWithoutMenteeIntakeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMenteeIntakeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUncheckedUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1071,6 +1337,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   receivedRequests?: boolean | Prisma.User$receivedRequestsArgs<ExtArgs>
   menteeBookings?: boolean | Prisma.User$menteeBookingsArgs<ExtArgs>
   mentorBookings?: boolean | Prisma.User$mentorBookingsArgs<ExtArgs>
+  mentorIntake?: boolean | Prisma.User$mentorIntakeArgs<ExtArgs>
+  menteeIntake?: boolean | Prisma.User$menteeIntakeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1115,6 +1383,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   receivedRequests?: boolean | Prisma.User$receivedRequestsArgs<ExtArgs>
   menteeBookings?: boolean | Prisma.User$menteeBookingsArgs<ExtArgs>
   mentorBookings?: boolean | Prisma.User$mentorBookingsArgs<ExtArgs>
+  mentorIntake?: boolean | Prisma.User$mentorIntakeArgs<ExtArgs>
+  menteeIntake?: boolean | Prisma.User$menteeIntakeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1129,6 +1399,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     receivedRequests: Prisma.$ConnectionRequestPayload<ExtArgs>[]
     menteeBookings: Prisma.$BookingPayload<ExtArgs>[]
     mentorBookings: Prisma.$BookingPayload<ExtArgs>[]
+    mentorIntake: Prisma.$MentorIntakePayload<ExtArgs> | null
+    menteeIntake: Prisma.$MenteeIntakePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1539,6 +1811,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   receivedRequests<T extends Prisma.User$receivedRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConnectionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   menteeBookings<T extends Prisma.User$menteeBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$menteeBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mentorBookings<T extends Prisma.User$mentorBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mentorIntake<T extends Prisma.User$mentorIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorIntakeArgs<ExtArgs>>): Prisma.Prisma__MentorIntakeClient<runtime.Types.Result.GetResult<Prisma.$MentorIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  menteeIntake<T extends Prisma.User$menteeIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$menteeIntakeArgs<ExtArgs>>): Prisma.Prisma__MenteeIntakeClient<runtime.Types.Result.GetResult<Prisma.$MenteeIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2100,6 +2374,44 @@ export type User$mentorBookingsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * User.mentorIntake
+ */
+export type User$mentorIntakeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MentorIntake
+   */
+  select?: Prisma.MentorIntakeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MentorIntake
+   */
+  omit?: Prisma.MentorIntakeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MentorIntakeInclude<ExtArgs> | null
+  where?: Prisma.MentorIntakeWhereInput
+}
+
+/**
+ * User.menteeIntake
+ */
+export type User$menteeIntakeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MenteeIntake
+   */
+  select?: Prisma.MenteeIntakeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MenteeIntake
+   */
+  omit?: Prisma.MenteeIntakeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MenteeIntakeInclude<ExtArgs> | null
+  where?: Prisma.MenteeIntakeWhereInput
 }
 
 /**

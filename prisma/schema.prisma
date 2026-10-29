@@ -48,6 +48,8 @@ model User {
   receivedRequests ConnectionRequest[] @relation("MentorRequests")
   menteeBookings   Booking[]           @relation("MenteeBookings")
   mentorBookings   Booking[]           @relation("MentorBookings")
+  mentorIntake     MentorIntake?
+  menteeIntake     MenteeIntake?
 
   @@map("users")
 }
@@ -66,18 +68,19 @@ model MenteeProfile {
 }
 
 model MentorProfile {
-  id              String               @id @default(uuid()) @db.Uuid
-  userId          String               @unique @map("user_id") @db.Uuid
-  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  bio             String?              @db.Text
-  experienceYears Int                  @default(0) @map("experience_years")
-  approvalStatus  MentorApprovalStatus @default(PENDING) @map("approval_status")
-  maxMentees      Int                  @default(5) @map("max_mentees")
-  topics          MentorTopic[]
-  prices          MentorPricing[]
-  availabilities  MentorAvailability[]
-  createdAt       DateTime             @default(now()) @map("created_at")
-  updatedAt       DateTime             @updatedAt @map("updated_at")
+  id                 String                   @id @default(uuid()) @db.Uuid
+  userId             String                   @unique @map("user_id") @db.Uuid
+  user               User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio                String?                  @db.Text
+  experienceYears    Int                      @default(0) @map("experience_years")
+  approvalStatus     MentorApprovalStatus     @default(PENDING) @map("approval_status")
+  maxMentees         Int                      @default(5) @map("max_mentees")
+  topics             MentorTopic[]
+  prices             MentorPricing[]
+  availabilities     MentorAvailability[]
+  dateAvailabilities MentorDateAvailability[]
+  createdAt          DateTime                 @default(now()) @map("created_at")
+  updatedAt          DateTime                 @updatedAt @map("updated_at")
 
   @@map("mentor_profiles")
 }
@@ -169,6 +172,22 @@ model MentorAvailability {
   @@map("mentor_availabilities")
 }
 
+// Lịch rảnh theo từng ngày giờ Việt Nam; không tự lặp mỗi tuần.
+// date là YYYY-MM-DD (ngày địa phương), các mốc giờ là số phút từ 00:00.
+model MentorDateAvailability {
+  id        String        @id @default(uuid()) @db.Uuid
+  mentorId  String        @map("mentor_id") @db.Uuid
+  mentor    MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  date      String        @db.VarChar(10)
+  startMin  Int           @map("start_min")
+  endMin    Int           @map("end_min")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@unique([mentorId, date, startMin])
+  @@index([mentorId, date])
+  @@map("mentor_date_availabilities")
+}
+
 model Booking {
   id        String            @id @default(uuid()) @db.Uuid
   menteeId  String            @map("mentee_id") @db.Uuid
@@ -213,4 +232,40 @@ model PaymentOrderItem {
 
   @@index([orderId])
   @@map("payment_order_items")
+}
+
+model MentorIntake {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @unique @db.Uuid
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  englishLevel    String?  @db.VarChar(5)
+  englishEvidence String?  @db.VarChar(500)
+  educationLevel  String?  @db.VarChar(20)
+  institution     String?  @db.VarChar(160)
+  major           String?  @db.VarChar(160)
+  degreeNote      String?  @db.VarChar(500)
+  skills          String[] @default([])
+  focusAreas      String[] @default([])
+  teachingLevels  String[] @default([])
+  teachingStyles  String[] @default([])
+  introduction    String   @db.Text
+  submittedAt     DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("mentor_intakes")
+}
+
+model MenteeIntake {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @unique @db.Uuid
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetLevel    String   @db.VarChar(5)
+  targetSkills   String[] @default([])
+  focusAreas     String[] @default([])
+  learningStyles String[] @default([])
+  maxBudgetVnd   Int?
+  detailGoal     String   @db.Text
+  updatedAt      DateTime @updatedAt
+
+  @@map("mentee_intakes")
 }

@@ -17,9 +17,9 @@ async function DashboardContent() {
   return <div className="space-y-6">
     <Welcome label="MENTEE PORTAL" name={user.fullName} description="Tìm Mentor, theo dõi kết nối và quản lý lịch học tiếng Anh." />
     <Stats items={[
-      { label: 'Mentor đã kết nối', value: accepted, note: 'Yêu cầu đã chấp nhận' },
-{ label: 'Yêu cầu chờ phản hồi', value: pending, note: 'Đang chờ Mentor' },
-{ label: 'Mentor được duyệt', value: other, note: 'Có thể tìm kiếm' }
+      { label: 'Mentor đã kết nối', value: accepted, note: 'Xem các Mentor đã kết nối', href: '/mentee/connections', icon: '↔' },
+{ label: 'Yêu cầu chờ phản hồi', value: pending, note: 'Theo dõi yêu cầu đang chờ', href: '/mentee/connections', icon: '◷' },
+{ label: 'Mentor được duyệt', value: other, note: 'Khám phá các Mentor sẵn sàng', href: '/mentee/discover', icon: '✦' }
     ]} />
     <DashboardLinks title="Các chức năng của bạn" description="Nhấn vào một mục để đến đúng màn hình đã triển khai." items={[
       { label: 'Hồ sơ học tập', href: '/mentee/onboarding', description: 'Khai báo trình độ và mục tiêu', icon: '◫' },

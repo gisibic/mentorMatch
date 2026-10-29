@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
       const mentor = await tx.mentorProfile.findUnique({
         where: { userId: mentorId },
-        include: { user: { select: { status: true } }, prices: { where: { isActive: true } }, availabilities: true },
+        include: { user: { select: { status: true } }, prices: { where: { isActive: true } }, dateAvailabilities: true },
       });
       if (!mentor || mentor.approvalStatus !== "APPROVED" || mentor.user.status !== "ACTIVE")
         return fail("Mentor chưa đủ điều kiện nhận đặt lịch", 400);
@@ -62,16 +62,16 @@ export async function POST(request: Request) {
 
       const priceMap = new Map(mentor.prices.map(p => [p.duration, p.amountVnd]));
       const allPrices: number[] = [];
-      for (const session of sessions) {
-        const price = priceMap.get(session.duration);
-        if (price === undefined || !Number.isSafeInteger(price) || price <= 0)
-          return fail("Mentor chưa bật bảng giá cho thời lượng đã chọn", 400);
+      for(const session of sessions){
+        const price=priceMap.get(session.duration);
+        if(price===undefined || !Number.isSafeInteger(price) || price<=0)
+          return fail("Mentor chưa bật bảng giá cho thời lượng đã chọn",400);
         allPrices.push(price);
       }
 
       for (const s of sessions) {
         const local = vnDateParts(s.startAt);
-        const available = mentor.availabilities.some(a => a.dayOfWeek === local.dayOfWeek && a.startMin <= local.minutes && a.endMin >= local.minutes + s.duration);
+        const available = mentor.dateAvailabilities.some(a => a.date === local.date && a.startMin <= local.minutes && a.endMin >= local.minutes + s.duration);
         if (!available) return fail(`Khung giờ ${local.date} không thuộc lịch rảnh Mentor`, 409);
       }
 

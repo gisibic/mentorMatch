@@ -1,0 +1,38 @@
+# Thêm hai dòng bên trong model User (không thêm trùng):
+# mentorIntake MentorIntake?
+# menteeIntake MenteeIntake?
+# Sau đó thêm hai model mới bên dưới, ngoài các model có sẵn:
+
+model MentorIntake {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @unique @db.Uuid
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  englishLevel   String?  @db.VarChar(5)
+  englishEvidence String? @db.VarChar(500)
+  educationLevel String?  @db.VarChar(20)
+  institution    String?  @db.VarChar(160)
+  major          String?  @db.VarChar(160)
+  degreeNote     String?  @db.VarChar(500)
+  skills         String[] @default([])
+  focusAreas     String[] @default([])
+  teachingLevels String[] @default([])
+  teachingStyles String[] @default([])
+  introduction   String   @db.Text
+  submittedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  @@map("mentor_intakes")
+}
+
+model MenteeIntake {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @unique @db.Uuid
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetLevel   String   @db.VarChar(5)
+  targetSkills  String[] @default([])
+  focusAreas    String[] @default([])
+  learningStyles String[] @default([])
+  maxBudgetVnd  Int?
+  detailGoal    String   @db.Text
+  updatedAt     DateTime @updatedAt
+  @@map("mentee_intakes")
+}

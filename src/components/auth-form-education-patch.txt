@@ -1,0 +1,16 @@
+Trong src/components/auth-form.tsx, trong component AuthForm, ngay sau thẻ select name="role" hiện có,
+thêm trường dưới đây (để người dùng Mentor có thể khai bằng cấp khi đăng ký):
+
+{mode === "register" && <label className="text-sm">Bằng cấp cao nhất (bắt buộc đối với Mentor)
+  <select name="educationLevel" className="mt-1 w-full rounded-lg border p-3" defaultValue="">
+    <option value="">Chọn bằng cấp</option>
+    <option value="HIGH_SCHOOL">Trung học phổ thông</option>
+    <option value="COLLEGE">Cao đẳng</option>
+    <option value="UNIVERSITY">Đại học / Cử nhân</option>
+    <option value="MASTER">Thạc sĩ</option>
+    <option value="DOCTORATE">Tiến sĩ</option>
+  </select>
+</label>}
+
+API đăng ký sẽ từ chối MENTOR nếu cấp học không thuộc UNIVERSITY/MASTER/DOCTORATE.
+Lưu ý: dùng một trường này ở màn chung để không cần thay component form hiện có.

@@ -27,7 +27,7 @@ export async function POST(req:Request){
    if(!mentor || mentor.approvalStatus!=="APPROVED" || mentor.user.status!=="ACTIVE" || !mentor.prices.length)return {error:"Mentor chưa đủ điều kiện nhận booking",status:400};
    const accepted=await tx.connectionRequest.findFirst({where:{menteeId:user.id,mentorId,status:"ACCEPTED"},select:{id:true}});
    if(!accepted)return {error:"Mentor chưa chấp nhận yêu cầu kết nối",status:403};
-   const available=await tx.mentorAvailability.findFirst({where:{mentorId:mentor.id,dayOfWeek:local.dayOfWeek,startMin:{lte:local.minutes},endMin:{gte:local.minutes+duration}}});
+   const available=await tx.mentorDateAvailability.findFirst({where:{mentorId:mentor.id,date:local.date,startMin:{lte:local.minutes},endMin:{gte:local.minutes+duration}}});
    if(!available)return {error:"Ngoài lịch rảnh Mentor",status:409};
    const overlap=await tx.booking.findFirst({where:{mentorId,startAt:{lt:end},endAt:{gt:start},OR:[{status:{in:["CONFIRMED","COMPLETED"]}},{status:"PENDING_PAYMENT",holdUntil:{gt:now}}]},select:{id:true}});
    if(overlap)return {error:"Khung giờ đã có người đặt, hãy chọn giờ khác",status:409};

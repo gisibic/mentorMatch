@@ -248,6 +248,7 @@ export type MentorProfileWhereInput = {
   topics?: Prisma.MentorTopicListRelationFilter
   prices?: Prisma.MentorPricingListRelationFilter
   availabilities?: Prisma.MentorAvailabilityListRelationFilter
+  dateAvailabilities?: Prisma.MentorDateAvailabilityListRelationFilter
 }
 
 export type MentorProfileOrderByWithRelationInput = {
@@ -263,6 +264,7 @@ export type MentorProfileOrderByWithRelationInput = {
   topics?: Prisma.MentorTopicOrderByRelationAggregateInput
   prices?: Prisma.MentorPricingOrderByRelationAggregateInput
   availabilities?: Prisma.MentorAvailabilityOrderByRelationAggregateInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityOrderByRelationAggregateInput
 }
 
 export type MentorProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -281,6 +283,7 @@ export type MentorProfileWhereUniqueInput = Prisma.AtLeast<{
   topics?: Prisma.MentorTopicListRelationFilter
   prices?: Prisma.MentorPricingListRelationFilter
   availabilities?: Prisma.MentorAvailabilityListRelationFilter
+  dateAvailabilities?: Prisma.MentorDateAvailabilityListRelationFilter
 }, "id" | "userId">
 
 export type MentorProfileOrderByWithAggregationInput = {
@@ -325,6 +328,7 @@ export type MentorProfileCreateInput = {
   topics?: Prisma.MentorTopicCreateNestedManyWithoutMentorInput
   prices?: Prisma.MentorPricingCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileUncheckedCreateInput = {
@@ -339,6 +343,7 @@ export type MentorProfileUncheckedCreateInput = {
   topics?: Prisma.MentorTopicUncheckedCreateNestedManyWithoutMentorInput
   prices?: Prisma.MentorPricingUncheckedCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityUncheckedCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileUpdateInput = {
@@ -353,6 +358,7 @@ export type MentorProfileUpdateInput = {
   topics?: Prisma.MentorTopicUpdateManyWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileUncheckedUpdateInput = {
@@ -367,6 +373,7 @@ export type MentorProfileUncheckedUpdateInput = {
   topics?: Prisma.MentorTopicUncheckedUpdateManyWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUncheckedUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileCreateManyInput = {
@@ -532,6 +539,20 @@ export type MentorProfileUpdateOneRequiredWithoutAvailabilitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MentorProfileUpdateToOneWithWhereWithoutAvailabilitiesInput, Prisma.MentorProfileUpdateWithoutAvailabilitiesInput>, Prisma.MentorProfileUncheckedUpdateWithoutAvailabilitiesInput>
 }
 
+export type MentorProfileCreateNestedOneWithoutDateAvailabilitiesInput = {
+  create?: Prisma.XOR<Prisma.MentorProfileCreateWithoutDateAvailabilitiesInput, Prisma.MentorProfileUncheckedCreateWithoutDateAvailabilitiesInput>
+  connectOrCreate?: Prisma.MentorProfileCreateOrConnectWithoutDateAvailabilitiesInput
+  connect?: Prisma.MentorProfileWhereUniqueInput
+}
+
+export type MentorProfileUpdateOneRequiredWithoutDateAvailabilitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.MentorProfileCreateWithoutDateAvailabilitiesInput, Prisma.MentorProfileUncheckedCreateWithoutDateAvailabilitiesInput>
+  connectOrCreate?: Prisma.MentorProfileCreateOrConnectWithoutDateAvailabilitiesInput
+  upsert?: Prisma.MentorProfileUpsertWithoutDateAvailabilitiesInput
+  connect?: Prisma.MentorProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MentorProfileUpdateToOneWithWhereWithoutDateAvailabilitiesInput, Prisma.MentorProfileUpdateWithoutDateAvailabilitiesInput>, Prisma.MentorProfileUncheckedUpdateWithoutDateAvailabilitiesInput>
+}
+
 export type MentorProfileCreateWithoutUserInput = {
   id?: string
   bio?: string | null
@@ -543,6 +564,7 @@ export type MentorProfileCreateWithoutUserInput = {
   topics?: Prisma.MentorTopicCreateNestedManyWithoutMentorInput
   prices?: Prisma.MentorPricingCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileUncheckedCreateWithoutUserInput = {
@@ -556,6 +578,7 @@ export type MentorProfileUncheckedCreateWithoutUserInput = {
   topics?: Prisma.MentorTopicUncheckedCreateNestedManyWithoutMentorInput
   prices?: Prisma.MentorPricingUncheckedCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityUncheckedCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileCreateOrConnectWithoutUserInput = {
@@ -585,6 +608,7 @@ export type MentorProfileUpdateWithoutUserInput = {
   topics?: Prisma.MentorTopicUpdateManyWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileUncheckedUpdateWithoutUserInput = {
@@ -598,6 +622,7 @@ export type MentorProfileUncheckedUpdateWithoutUserInput = {
   topics?: Prisma.MentorTopicUncheckedUpdateManyWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUncheckedUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileCreateWithoutTopicsInput = {
@@ -611,6 +636,7 @@ export type MentorProfileCreateWithoutTopicsInput = {
   user: Prisma.UserCreateNestedOneWithoutMentorInput
   prices?: Prisma.MentorPricingCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileUncheckedCreateWithoutTopicsInput = {
@@ -624,6 +650,7 @@ export type MentorProfileUncheckedCreateWithoutTopicsInput = {
   updatedAt?: Date | string
   prices?: Prisma.MentorPricingUncheckedCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityUncheckedCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileCreateOrConnectWithoutTopicsInput = {
@@ -653,6 +680,7 @@ export type MentorProfileUpdateWithoutTopicsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileUncheckedUpdateWithoutTopicsInput = {
@@ -666,6 +694,7 @@ export type MentorProfileUncheckedUpdateWithoutTopicsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   prices?: Prisma.MentorPricingUncheckedUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileCreateWithoutPricesInput = {
@@ -679,6 +708,7 @@ export type MentorProfileCreateWithoutPricesInput = {
   user: Prisma.UserCreateNestedOneWithoutMentorInput
   topics?: Prisma.MentorTopicCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileUncheckedCreateWithoutPricesInput = {
@@ -692,6 +722,7 @@ export type MentorProfileUncheckedCreateWithoutPricesInput = {
   updatedAt?: Date | string
   topics?: Prisma.MentorTopicUncheckedCreateNestedManyWithoutMentorInput
   availabilities?: Prisma.MentorAvailabilityUncheckedCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileCreateOrConnectWithoutPricesInput = {
@@ -721,6 +752,7 @@ export type MentorProfileUpdateWithoutPricesInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
   topics?: Prisma.MentorTopicUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileUncheckedUpdateWithoutPricesInput = {
@@ -734,6 +766,7 @@ export type MentorProfileUncheckedUpdateWithoutPricesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   topics?: Prisma.MentorTopicUncheckedUpdateManyWithoutMentorNestedInput
   availabilities?: Prisma.MentorAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileCreateWithoutAvailabilitiesInput = {
@@ -747,6 +780,7 @@ export type MentorProfileCreateWithoutAvailabilitiesInput = {
   user: Prisma.UserCreateNestedOneWithoutMentorInput
   topics?: Prisma.MentorTopicCreateNestedManyWithoutMentorInput
   prices?: Prisma.MentorPricingCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileUncheckedCreateWithoutAvailabilitiesInput = {
@@ -760,6 +794,7 @@ export type MentorProfileUncheckedCreateWithoutAvailabilitiesInput = {
   updatedAt?: Date | string
   topics?: Prisma.MentorTopicUncheckedCreateNestedManyWithoutMentorInput
   prices?: Prisma.MentorPricingUncheckedCreateNestedManyWithoutMentorInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type MentorProfileCreateOrConnectWithoutAvailabilitiesInput = {
@@ -789,6 +824,7 @@ export type MentorProfileUpdateWithoutAvailabilitiesInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
   topics?: Prisma.MentorTopicUpdateManyWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUpdateManyWithoutMentorNestedInput
 }
 
 export type MentorProfileUncheckedUpdateWithoutAvailabilitiesInput = {
@@ -802,6 +838,79 @@ export type MentorProfileUncheckedUpdateWithoutAvailabilitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   topics?: Prisma.MentorTopicUncheckedUpdateManyWithoutMentorNestedInput
   prices?: Prisma.MentorPricingUncheckedUpdateManyWithoutMentorNestedInput
+  dateAvailabilities?: Prisma.MentorDateAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type MentorProfileCreateWithoutDateAvailabilitiesInput = {
+  id?: string
+  bio?: string | null
+  experienceYears?: number
+  approvalStatus?: $Enums.MentorApprovalStatus
+  maxMentees?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMentorInput
+  topics?: Prisma.MentorTopicCreateNestedManyWithoutMentorInput
+  prices?: Prisma.MentorPricingCreateNestedManyWithoutMentorInput
+  availabilities?: Prisma.MentorAvailabilityCreateNestedManyWithoutMentorInput
+}
+
+export type MentorProfileUncheckedCreateWithoutDateAvailabilitiesInput = {
+  id?: string
+  userId: string
+  bio?: string | null
+  experienceYears?: number
+  approvalStatus?: $Enums.MentorApprovalStatus
+  maxMentees?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  topics?: Prisma.MentorTopicUncheckedCreateNestedManyWithoutMentorInput
+  prices?: Prisma.MentorPricingUncheckedCreateNestedManyWithoutMentorInput
+  availabilities?: Prisma.MentorAvailabilityUncheckedCreateNestedManyWithoutMentorInput
+}
+
+export type MentorProfileCreateOrConnectWithoutDateAvailabilitiesInput = {
+  where: Prisma.MentorProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.MentorProfileCreateWithoutDateAvailabilitiesInput, Prisma.MentorProfileUncheckedCreateWithoutDateAvailabilitiesInput>
+}
+
+export type MentorProfileUpsertWithoutDateAvailabilitiesInput = {
+  update: Prisma.XOR<Prisma.MentorProfileUpdateWithoutDateAvailabilitiesInput, Prisma.MentorProfileUncheckedUpdateWithoutDateAvailabilitiesInput>
+  create: Prisma.XOR<Prisma.MentorProfileCreateWithoutDateAvailabilitiesInput, Prisma.MentorProfileUncheckedCreateWithoutDateAvailabilitiesInput>
+  where?: Prisma.MentorProfileWhereInput
+}
+
+export type MentorProfileUpdateToOneWithWhereWithoutDateAvailabilitiesInput = {
+  where?: Prisma.MentorProfileWhereInput
+  data: Prisma.XOR<Prisma.MentorProfileUpdateWithoutDateAvailabilitiesInput, Prisma.MentorProfileUncheckedUpdateWithoutDateAvailabilitiesInput>
+}
+
+export type MentorProfileUpdateWithoutDateAvailabilitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  approvalStatus?: Prisma.EnumMentorApprovalStatusFieldUpdateOperationsInput | $Enums.MentorApprovalStatus
+  maxMentees?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
+  topics?: Prisma.MentorTopicUpdateManyWithoutMentorNestedInput
+  prices?: Prisma.MentorPricingUpdateManyWithoutMentorNestedInput
+  availabilities?: Prisma.MentorAvailabilityUpdateManyWithoutMentorNestedInput
+}
+
+export type MentorProfileUncheckedUpdateWithoutDateAvailabilitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  approvalStatus?: Prisma.EnumMentorApprovalStatusFieldUpdateOperationsInput | $Enums.MentorApprovalStatus
+  maxMentees?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  topics?: Prisma.MentorTopicUncheckedUpdateManyWithoutMentorNestedInput
+  prices?: Prisma.MentorPricingUncheckedUpdateManyWithoutMentorNestedInput
+  availabilities?: Prisma.MentorAvailabilityUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 
@@ -813,12 +922,14 @@ export type MentorProfileCountOutputType = {
   topics: number
   prices: number
   availabilities: number
+  dateAvailabilities: number
 }
 
 export type MentorProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   topics?: boolean | MentorProfileCountOutputTypeCountTopicsArgs
   prices?: boolean | MentorProfileCountOutputTypeCountPricesArgs
   availabilities?: boolean | MentorProfileCountOutputTypeCountAvailabilitiesArgs
+  dateAvailabilities?: boolean | MentorProfileCountOutputTypeCountDateAvailabilitiesArgs
 }
 
 /**
@@ -852,6 +963,13 @@ export type MentorProfileCountOutputTypeCountAvailabilitiesArgs<ExtArgs extends 
   where?: Prisma.MentorAvailabilityWhereInput
 }
 
+/**
+ * MentorProfileCountOutputType without action
+ */
+export type MentorProfileCountOutputTypeCountDateAvailabilitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MentorDateAvailabilityWhereInput
+}
+
 
 export type MentorProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -866,6 +984,7 @@ export type MentorProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   topics?: boolean | Prisma.MentorProfile$topicsArgs<ExtArgs>
   prices?: boolean | Prisma.MentorProfile$pricesArgs<ExtArgs>
   availabilities?: boolean | Prisma.MentorProfile$availabilitiesArgs<ExtArgs>
+  dateAvailabilities?: boolean | Prisma.MentorProfile$dateAvailabilitiesArgs<ExtArgs>
   _count?: boolean | Prisma.MentorProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mentorProfile"]>
 
@@ -910,6 +1029,7 @@ export type MentorProfileInclude<ExtArgs extends runtime.Types.Extensions.Intern
   topics?: boolean | Prisma.MentorProfile$topicsArgs<ExtArgs>
   prices?: boolean | Prisma.MentorProfile$pricesArgs<ExtArgs>
   availabilities?: boolean | Prisma.MentorProfile$availabilitiesArgs<ExtArgs>
+  dateAvailabilities?: boolean | Prisma.MentorProfile$dateAvailabilitiesArgs<ExtArgs>
   _count?: boolean | Prisma.MentorProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MentorProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -926,6 +1046,7 @@ export type $MentorProfilePayload<ExtArgs extends runtime.Types.Extensions.Inter
     topics: Prisma.$MentorTopicPayload<ExtArgs>[]
     prices: Prisma.$MentorPricingPayload<ExtArgs>[]
     availabilities: Prisma.$MentorAvailabilityPayload<ExtArgs>[]
+    dateAvailabilities: Prisma.$MentorDateAvailabilityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1334,6 +1455,7 @@ export interface Prisma__MentorProfileClient<T, Null = never, ExtArgs extends ru
   topics<T extends Prisma.MentorProfile$topicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MentorProfile$topicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MentorTopicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prices<T extends Prisma.MentorProfile$pricesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MentorProfile$pricesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MentorPricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   availabilities<T extends Prisma.MentorProfile$availabilitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MentorProfile$availabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MentorAvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dateAvailabilities<T extends Prisma.MentorProfile$dateAvailabilitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MentorProfile$dateAvailabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MentorDateAvailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1841,6 +1963,30 @@ export type MentorProfile$availabilitiesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.MentorAvailabilityScalarFieldEnum | Prisma.MentorAvailabilityScalarFieldEnum[]
+}
+
+/**
+ * MentorProfile.dateAvailabilities
+ */
+export type MentorProfile$dateAvailabilitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MentorDateAvailability
+   */
+  select?: Prisma.MentorDateAvailabilitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MentorDateAvailability
+   */
+  omit?: Prisma.MentorDateAvailabilityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MentorDateAvailabilityInclude<ExtArgs> | null
+  where?: Prisma.MentorDateAvailabilityWhereInput
+  orderBy?: Prisma.MentorDateAvailabilityOrderByWithRelationInput | Prisma.MentorDateAvailabilityOrderByWithRelationInput[]
+  cursor?: Prisma.MentorDateAvailabilityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MentorDateAvailabilityScalarFieldEnum | Prisma.MentorDateAvailabilityScalarFieldEnum[]
 }
 
 /**

@@ -2,6 +2,8 @@ cd C:\Users\DELL\mentormatch
 docker compose up -d
 npm run dev
 
+npx prisma studio
+
 # MentorMatch — Phase 2: Authentication & Roles
 
 Bộ mã bổ sung dành cho **Phase 1 đã chạy với Next.js 16 + Prisma 7**.
