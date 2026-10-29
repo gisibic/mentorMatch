@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  MENTEE
+  MENTOR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum MentorApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum EnglishLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+model User {
+  id               String              @id @default(uuid()) @db.Uuid
+  email            String              @unique @db.VarChar(255)
+  passwordHash     String              @map("password_hash") @db.VarChar(255)
+  fullName         String              @map("full_name") @db.VarChar(120)
+  role             UserRole
+  status           UserStatus          @default(ACTIVE)
+  mentee           MenteeProfile?
+  mentor           MentorProfile?
+  createdAt        DateTime            @default(now()) @map("created_at")
+  updatedAt        DateTime            @updatedAt @map("updated_at")
+  sentRequests     ConnectionRequest[] @relation("MenteeRequests")
+  receivedRequests ConnectionRequest[] @relation("MentorRequests")
+  menteeBookings   Booking[]           @relation("MenteeBookings")
+  mentorBookings   Booking[]           @relation("MentorBookings")
+
+  @@map("users")
+}
+
+model MenteeProfile {
+  id           String       @id @default(uuid()) @db.Uuid
+  userId       String       @unique @map("user_id") @db.Uuid
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentLevel EnglishLevel @default(A1) @map("current_level")
+  weeklyHours  Int          @default(3) @map("weekly_hours")
+  learningGoal String?      @map("learning_goal") @db.Text
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  @@map("mentee_profiles")
+}
+
+model MentorProfile {
+  id              String               @id @default(uuid()) @db.Uuid
+  userId          String               @unique @map("user_id") @db.Uuid
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio             String?              @db.Text
+  experienceYears Int                  @default(0) @map("experience_years")
+  approvalStatus  MentorApprovalStatus @default(PENDING) @map("approval_status")
+  maxMentees      Int                  @default(5) @map("max_mentees")
+  topics          MentorTopic[]
+  prices          MentorPricing[]
+  availabilities  MentorAvailability[]
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+
+  @@map("mentor_profiles")
+}
+
+model Topic {
+  id        String        @id @default(uuid()) @db.Uuid
+  name      String        @unique @db.VarChar(120)
+  slug      String        @unique @db.VarChar(120)
+  mentors   MentorTopic[]
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@map("topics")
+}
+
+model MentorTopic {
+  mentorId String        @map("mentor_id") @db.Uuid
+  topicId  String        @map("topic_id") @db.Uuid
+  mentor   MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  topic    Topic         @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([mentorId, topicId])
+  @@map("mentor_topics")
+}
+
+model MentorPricing {
+  id        String        @id @default(uuid()) @db.Uuid
+  mentorId  String        @map("mentor_id") @db.Uuid
+  mentor    MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  duration  Int
+  amountVnd Int           @map("amount_vnd")
+  isActive  Boolean       @default(true) @map("is_active")
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  @@unique([mentorId, duration])
+  @@index([amountVnd])
+  @@map("mentor_pricing")
+}
+
+enum ConnectionRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+model ConnectionRequest {
+  id        String                  @id @default(uuid()) @db.Uuid
+  menteeId  String                  @map("mentee_id") @db.Uuid
+  mentorId  String                  @map("mentor_id") @db.Uuid
+  mentee    User                    @relation("MenteeRequests", fields: [menteeId], references: [id], onDelete: Cascade)
+  mentor    User                    @relation("MentorRequests", fields: [mentorId], references: [id], onDelete: Cascade)
+  message   String                  @db.VarChar(500)
+  status    ConnectionRequestStatus @default(PENDING)
+  createdAt DateTime                @default(now()) @map("created_at")
+  updatedAt DateTime                @updatedAt @map("updated_at")
+
+  @@index([menteeId, status])
+  @@index([mentorId, status])
+  @@map("connection_requests")
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  EXPIRED
+  CANCELLED
+  COMPLETED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  EXPIRED
+  CANCELLED
+  REFUNDED
+}
+
+model MentorAvailability {
+  id        String        @id @default(uuid()) @db.Uuid
+  mentorId  String        @map("mentor_id") @db.Uuid
+  mentor    MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  dayOfWeek Int           @map("day_of_week") // 1=Thứ Hai, 7=Chủ Nhật, theo Asia/Ho_Chi_Minh
+  startMin  Int           @map("start_min") // số phút tính từ 00:00
+  endMin    Int           @map("end_min")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@index([mentorId, dayOfWeek])
+  @@map("mentor_availabilities")
+}
+
+model Booking {
+  id        String            @id @default(uuid()) @db.Uuid
+  menteeId  String            @map("mentee_id") @db.Uuid
+  mentorId  String            @map("mentor_id") @db.Uuid
+  mentee    User              @relation("MenteeBookings", fields: [menteeId], references: [id])
+  mentor    User              @relation("MentorBookings", fields: [mentorId], references: [id])
+  startAt   DateTime          @map("start_at")
+  endAt     DateTime          @map("end_at")
+  duration  Int
+  amountVnd Int               @map("amount_vnd")
+  status    BookingStatus     @default(PENDING_PAYMENT)
+  holdUntil DateTime          @map("hold_until")
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+  order     PaymentOrder?
+  orderItem PaymentOrderItem?
+
+  @@index([mentorId, startAt, endAt])
+  @@index([menteeId, startAt])
+  @@map("bookings")
+}
+
+model PaymentOrder {
+  id        String             @id @default(uuid()) @db.Uuid
+  bookingId String?            @unique @map("booking_id") @db.Uuid
+  booking   Booking?           @relation(fields: [bookingId], references: [id])
+  items     PaymentOrderItem[]
+  amountVnd Int                @map("amount_vnd")
+  status    OrderStatus        @default(PENDING)
+  createdAt DateTime           @default(now()) @map("created_at")
+  updatedAt DateTime           @updatedAt @map("updated_at")
+
+  @@map("payment_orders")
+}
+
+model PaymentOrderItem {
+  id        String       @id @default(uuid()) @db.Uuid
+  orderId   String       @map("order_id") @db.Uuid
+  bookingId String       @unique @map("booking_id") @db.Uuid
+  order     PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  booking   Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("payment_order_items")
+}

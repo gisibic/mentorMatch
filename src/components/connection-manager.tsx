@@ -1,0 +1,10 @@
+"use client";
+import { useEffect, useState } from "react";
+type Item = { id: string; status: string; message: string; createdAt: string; mentor: { fullName: string }; mentee: { fullName: string } };
+export function ConnectionManager({ role }: { role: "MENTEE" | "MENTOR" }) {
+ const [rows, setRows] = useState<Item[]>([]); const [notice, setNotice] = useState(""); const [busy, setBusy] = useState(false);
+ async function load() { try { const r = await fetch("/api/connections", { cache: "no-store" }); const j = await r.json(); if (!r.ok) throw new Error(j.error); setRows(j.requests ?? []); } catch { setNotice("Không tải được danh sách yêu cầu."); } }
+ useEffect(() => { void load(); }, []);
+ async function update(id: string, status: string) { setBusy(true); setNotice(""); try { const r = await fetch(`/api/connections/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) }); const j = await r.json(); setNotice(r.ok ? "Đã cập nhật yêu cầu." : j.error ?? "Có lỗi."); if (r.ok) await load(); } catch { setNotice("Không kết nối được server."); } finally { setBusy(false); } }
+ return <div className="space-y-4">{notice && <p role="status" className="rounded bg-slate-100 p-3">{notice}</p>}{rows.length === 0 && <p className="rounded bg-white p-5">Chưa có yêu cầu kết nối.</p>}{rows.map(x => <article key={x.id} className="rounded-xl bg-white p-5 shadow-sm space-y-2"><h2 className="font-semibold">{role === "MENTOR" ? x.mentee.fullName : x.mentor.fullName}</h2><p className="text-sm text-slate-600">Trạng thái: {x.status}</p><p>{x.message}</p>{x.status === "PENDING" && (role === "MENTOR" ? <div className="flex gap-3"><button className="rounded bg-green-700 px-4 py-2 text-white" disabled={busy} onClick={() => update(x.id, "ACCEPTED")}>Chấp nhận</button><button className="rounded bg-red-700 px-4 py-2 text-white" disabled={busy} onClick={() => update(x.id, "REJECTED")}>Từ chối</button></div> : <button className="rounded bg-slate-700 px-4 py-2 text-white" disabled={busy} onClick={() => update(x.id, "CANCELLED")}>Hủy yêu cầu</button>)}</article>)}</div>;
+}

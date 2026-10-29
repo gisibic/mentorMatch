@@ -1,0 +1,33 @@
+PHASE 5.1 - NHIỀU BUỔI / MỘT PAYMENT ORDER
+
+1. Tìm model PaymentOrder, đổi duy nhất dòng:
+  bookingId String @unique @map("booking_id") @db.Uuid
+THÀNH:
+  bookingId String? @unique @map("booking_id") @db.Uuid
+Đồng thời thay:
+  booking Booking @relation(fields: [bookingId], references: [id])
+THÀNH:
+  booking Booking? @relation(fields: [bookingId], references: [id])
+Giữ liên kết cũ dưới dạng optional để không xóa lịch sử đơn cũ.
+
+2. Trong model PaymentOrder thêm field:
+  items PaymentOrderItem[]
+
+3. Trong model Booking thêm field:
+  orderItem PaymentOrderItem?
+
+4. Cuối schema.prisma thêm model:
+
+model PaymentOrderItem {
+  id        String       @id @default(uuid()) @db.Uuid
+  orderId   String       @map("order_id") @db.Uuid
+  bookingId String       @unique @map("booking_id") @db.Uuid
+  order     PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  booking   Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  @@index([orderId])
+  @@map("payment_order_items")
+}
+
+Không xóa quan hệ Booking.order hiện tại. Đơn cũ dùng PaymentOrder.bookingId;
+đơn mới dùng PaymentOrder.items -> PaymentOrderItem.bookingId.
+VNPAY Phase 6 phải xử lý cả 2 hình thức, hoặc backfill dữ liệu và chuẩn hóa.
