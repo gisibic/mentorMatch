@@ -1,55 +1,91 @@
+import { hasCompletedMenteeOnboarding } from "@/lib/mentee-onboarding";
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { LEVELS } from "@/lib/onboarding-options";
 
-function similarity(wanted:string[], offered:string[], max:number){
- if (!wanted.length || !offered.length) return 0;
- return Math.round(max * wanted.filter(x=>offered.includes(x)).length/wanted.length);
+function overlap(wanted: string[], offered: string[], weight: number) {
+  if (!wanted.length) return 0;
+  return Math.round(weight * wanted.filter(x => offered.includes(x)).length / wanted.length);
 }
-export async function GET(request:Request){
- const user=await currentUser();
- if(user?.role!=="MENTEE")return NextResponse.json({error:"Chỉ Mentee được xem gợi ý."},{status:403});
- const url=new URL(request.url);
- const q=(url.searchParams.get("q")??"").trim().slice(0,80);
- const topicId=url.searchParams.get("topicId")||"";
- const maxPrice=Number(url.searchParams.get("maxPrice")||0);
- if(!Number.isFinite(maxPrice)||maxPrice<0)return NextResponse.json({error:"Ngân sách không hợp lệ"},{status:400});
- const [mentee,intake,profiles]=await Promise.all([
-  prisma.menteeProfile.findUnique({where:{userId:user.id}}),
-  prisma.menteeIntake.findUnique({where:{userId:user.id}}),
-  prisma.mentorProfile.findMany({where:{approvalStatus:"APPROVED",user:{status:"ACTIVE",role:"MENTOR",...(q?{fullName:{contains:q,mode:"insensitive" as const}}:{})},prices:{some:{isActive:true,...(maxPrice>0?{amountVnd:{lte:maxPrice}}:{})}},...(topicId?{topics:{some:{topicId}}}:{})},include:{user:{select:{fullName:true}},topics:{include:{topic:true}},prices:{where:{isActive:true}}},take:100})
- ]);
- const intakes=await prisma.mentorIntake.findMany({where:{userId:{in:profiles.map(p=>p.userId)}}});
- const lookup=new Map(intakes.map(m=>[m.userId,m]));
- const mentors=profiles.map(p=>{
-  const mi=lookup.get(p.userId);const topics=p.topics.map(t=>({id:t.topic.id,name:t.topic.name}));
-  const minPrice=Math.min(...p.prices.map(v=>v.amountVnd));
-  const reasons:string[]=[];
-  let score=0;
-  if(intake){
-    const skill=similarity(intake.targetSkills,mi?.skills??[],30);score+=skill;
-    if(skill)reasons.push(`Đáp ứng ${intake.targetSkills.filter(x=>mi?.skills.includes(x)).length}/${intake.targetSkills.length} kỹ năng cần cải thiện`);
-    const area=similarity(intake.focusAreas,mi?.focusAreas??[],25);score+=area;
-    if(area)reasons.push("Phù hợp chủ đề học tập bạn lựa chọn");
-    const level=mi?.englishLevel && ["B2","C1","C2"].includes(mi.englishLevel) && mi.teachingLevels.includes(mentee?.currentLevel??"") && LEVELS.indexOf(mi.englishLevel as typeof LEVELS[number])>LEVELS.indexOf((mentee?.currentLevel??"A1") as typeof LEVELS[number])?15:0;score+=level;
-    if(level)reasons.push(`Khai báo tiếng Anh ${mi?.englishLevel}, hướng dẫn người học trình độ ${mentee?.currentLevel} (chưa xác minh)`);
-    const style=similarity(intake.learningStyles,mi?.teachingStyles??[],10);score+=style;
-    if(style)reasons.push("Có phong cách dạy phù hợp");
-    const effectiveBudget=maxPrice>0?maxPrice:intake.maxBudgetVnd;
-    const budget=effectiveBudget && effectiveBudget>0?(minPrice<=effectiveBudget?10:0):5;score+=budget;
-    if(budget)reasons.push("Có mức học phí phù hợp hoặc đã công bố giá");
-    const exp=Math.min(10,Math.round(p.experienceYears*2));score+=exp;
-    if(exp)reasons.push(`${p.experienceYears} năm kinh nghiệm`);
-  }else{
-    // Mentee cũ: xếp hạng dựa trên thông tin đã có, tránh giả định kỹ năng và trình độ.
-    const topic=topicId?(topics.some(t=>t.id===topicId)?60:0):Math.min(60,topics.length*15);
-    const budget=maxPrice>0?(minPrice<=maxPrice?25:0):15;
-    const experience=Math.min(15,p.experienceYears*3);
-    score=topic+budget+experience;
-    reasons.push("Xếp hạng cơ bản: chủ đề, bảng giá và kinh nghiệm. Hoàn thành onboarding để gợi ý chính xác hơn.");
+
+// Matching dành cho phiên bản chưa tích hợp thanh toán: không yêu cầu MentorPricing.
+export async function GET(request: Request) {
+  const user = await currentUser();
+  if (user?.role !== "MENTEE") return NextResponse.json({ error: "Chỉ Mentee được xem gợi ý." }, { status: 403 });
+  if (!await hasCompletedMenteeOnboarding(user.id)) return NextResponse.json({error:"Hãy hoàn thành hồ sơ học tập trước khi dùng tính năng này."},{status:403});
+  const params = new URL(request.url).searchParams;
+  const q = (params.get("q") ?? "").trim().slice(0, 80);
+  const skill = params.get("skill") || "";
+  const area = params.get("area") || "";
+  const teachingLevel = params.get("teachingLevel") || "";
+  const englishLevel = params.get("englishLevel") || "";
+  const minExpStr = params.get("minExperience") || "";
+  const minExperience = minExpStr ? Number(minExpStr) : 0;
+  if (!Number.isInteger(minExperience) || minExperience < 0 || minExperience > 80)
+    return NextResponse.json({ error: "Kinh nghiệm không hợp lệ" }, { status: 400 });
+  try {
+    const [mentee, intake, profiles] = await Promise.all([
+      prisma.menteeProfile.findUnique({ where: { userId: user.id } }),
+      prisma.menteeIntake.findUnique({ where: { userId: user.id } }),
+      prisma.mentorProfile.findMany({
+        where: {
+          approvalStatus: "APPROVED",
+          experienceYears: { gte: minExperience },
+          user: { is: { role: "MENTOR", status: "ACTIVE",
+            ...(q ? { OR: [
+              { fullName: { contains: q, mode: "insensitive" as const } },
+              { mentorIntake: { is: { introduction: { contains: q, mode: "insensitive" as const } } } },
+            ] } : {}),
+            ...((skill || area || teachingLevel || englishLevel) ? { mentorIntake: { is: {
+              ...(skill ? { skills: { has: skill } } : {}),
+              ...(area ? { focusAreas: { has: area } } : {}),
+              ...(teachingLevel ? { teachingLevels: { has: teachingLevel } } : {}),
+              ...(englishLevel ? { englishLevel } : {}),
+            } } } : {}),
+          } },
+        },
+        include: {
+          user: { select: { fullName: true, mentorIntake: true } },
+          topics: { include: { topic: true } },
+        },
+        take: 200,
+      }),
+    ]);
+    const mentors = profiles.map(p => {
+      const mi = p.user.mentorIntake;
+      const reasons: string[] = [];
+      let score = 0;
+      if (intake) {
+        const skills = overlap(intake.targetSkills, mi?.skills ?? [], 35);
+        const areas = overlap(intake.focusAreas, mi?.focusAreas ?? [], 30);
+        const level = mi?.teachingLevels.includes(mentee?.currentLevel ?? "") ? 15 : 0;
+        const styles = overlap(intake.learningStyles, mi?.teachingStyles ?? [], 10);
+        const experience = Math.min(10, Math.round(p.experienceYears * 2));
+        score = skills + areas + level + styles + experience;
+        if (skills) reasons.push("Kỹ năng phù hợp nhu cầu của bạn");
+        if (areas) reasons.push("Lĩnh vực học tập phù hợp");
+        if (level) reasons.push("Có thể hướng dẫn trình độ hiện tại của bạn");
+        if (styles) reasons.push("Phong cách hướng dẫn phù hợp");
+      } else {
+        // Mentee chưa hoàn tất intake: ưu tiên kỹ năng được Mentor cập nhật và kinh nghiệm.
+        score = Math.min(70, (mi?.skills.length ?? 0) * 10) + Math.min(30, p.experienceYears * 3);
+        reasons.push("Hoàn thành hồ sơ học tập để nhận gợi ý chính xác hơn");
+      }
+      return {
+        id: p.userId, name: p.user.fullName,
+        bio: mi?.introduction || p.bio || "", experienceYears: p.experienceYears,
+        englishLevel: mi?.englishLevel ?? null,
+        skills: mi?.skills ?? [], focusAreas: mi?.focusAreas ?? [],
+        teachingLevels: mi?.teachingLevels ?? [], teachingStyles: mi?.teachingStyles ?? [],
+        topics: p.topics.map(t => ({ id: t.topic.id, name: t.topic.name })),
+        score, reasons, matchingVersion: "no-payment-v3",
+      };
+    }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "vi")).slice(0, 5);
+    return NextResponse.json({ mentors, total: mentors.length, totalPages: 1,
+      scoringNote: "Matching không dùng học phí: kỹ năng 35%, lĩnh vực 30%, trình độ 15%, phong cách 10%, kinh nghiệm 10%." },
+      { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error("Mentor recommendations error", error);
+    return NextResponse.json({ error: "Không tải được gợi ý Mentor" }, { status: 500 });
   }
-  return {id:p.userId,name:p.user.fullName,bio:p.bio,experienceYears:p.experienceYears,prices:p.prices.map(x=>({duration:x.duration,amountVnd:x.amountVnd})),topics,score,reasons,menteeLevel:mentee?.currentLevel??"A1",matchingVersion:intake?"enhanced-v2":"basic-v1"};
- }).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,5);
- return NextResponse.json({mentors,scoringNote:intake?"Matching V2: kỹ năng 30, mục tiêu 25, trình độ 15, phong cách 10, học phí 10, kinh nghiệm 10.":"Matching cơ bản. Hoàn thành /mentee/onboarding để sử dụng Matching V2."});
 }

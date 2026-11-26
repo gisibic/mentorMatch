@@ -64,7 +64,9 @@ export const ModelName = {
   PaymentOrder: 'PaymentOrder',
   PaymentOrderItem: 'PaymentOrderItem',
   MentorIntake: 'MentorIntake',
-  MenteeIntake: 'MenteeIntake'
+  MenteeIntake: 'MenteeIntake',
+  PendingBookingIntent: 'PendingBookingIntent',
+  MentorEvidence: 'MentorEvidence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,6 +90,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   passwordHash: 'passwordHash',
   fullName: 'fullName',
+  avatarDataUrl: 'avatarDataUrl',
   role: 'role',
   status: 'status',
   createdAt: 'createdAt',
@@ -266,12 +269,48 @@ export const MenteeIntakeScalarFieldEnum = {
 export type MenteeIntakeScalarFieldEnum = (typeof MenteeIntakeScalarFieldEnum)[keyof typeof MenteeIntakeScalarFieldEnum]
 
 
+export const PendingBookingIntentScalarFieldEnum = {
+  id: 'id',
+  connectionRequestId: 'connectionRequestId',
+  menteeId: 'menteeId',
+  mentorId: 'mentorId',
+  sessions: 'sessions',
+  status: 'status',
+  failureReason: 'failureReason',
+  bookingIds: 'bookingIds',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PendingBookingIntentScalarFieldEnum = (typeof PendingBookingIntentScalarFieldEnum)[keyof typeof PendingBookingIntentScalarFieldEnum]
+
+
+export const MentorEvidenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorEvidenceScalarFieldEnum = (typeof MentorEvidenceScalarFieldEnum)[keyof typeof MentorEvidenceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -288,4 +327,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

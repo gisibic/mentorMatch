@@ -8,5 +8,5 @@ export default function MENTEELayout({ children }: { children: React.ReactNode }
 }
 async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("MENTEE");
-  return <PortalShell role="MENTEE" fullName={user.fullName}>{children}</PortalShell>;
+  return <PortalShell role="MENTEE" fullName={user.fullName} userId={user.id}>{children}</PortalShell>;
 }

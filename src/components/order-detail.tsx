@@ -39,16 +39,16 @@ export function OrderDetail() {
     finally { setWorking(false); }
   }
   return <section className="mx-auto max-w-4xl space-y-5">
-    <Link href="/mentee/orders" className="text-sm font-medium text-blue-700 hover:underline">← Đơn hàng của tôi</Link>
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-bold">Chi tiết đơn hàng</h1><p className="mt-1 text-sm text-slate-500">Kiểm tra các buổi đã đặt và trạng thái giữ chỗ.</p></div><button onClick={()=>void load()} className="rounded-xl border px-4 py-2 text-sm hover:bg-slate-50">Tải lại</button></div>
+    <Link href="/mentee/orders" className="text-[15px] font-medium text-blue-700 hover:underline">← Đơn hàng của tôi</Link>
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-bold">Chi tiết đơn hàng</h1><p className="mt-1 text-[15px] text-slate-500">Kiểm tra các buổi đã đặt và trạng thái giữ chỗ.</p></div><button onClick={()=>void load()} className="rounded-xl border px-4 py-2 text-[15px] hover:bg-slate-50">Tải lại</button></div>
     {loading && <p role="status">Đang tải...</p>}
     {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-red-700">{error}</p>}
     {!loading && order && <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
-      <header className="flex flex-wrap justify-between gap-2 bg-slate-50 p-5"><div><p className="font-semibold">Đơn #{order.id.slice(0,8).toUpperCase()}</p><p className="text-xs text-slate-500">Tạo lúc {date(order.createdAt)}</p></div><span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-800">{statusText[order.status]||order.status}</span></header>
-      <div className="divide-y px-5">{order.bookings.map((b,i)=><div key={b.id} className="flex flex-wrap justify-between gap-3 py-5"><div><p className="font-semibold">Buổi {i+1} · {b.mentor.fullName}</p><p className="mt-1 text-sm text-slate-600">{date(b.startAt)} · {b.duration} phút</p><p className="mt-1 text-xs text-slate-500">Trạng thái: {b.status}</p></div><strong>{money(b.amountVnd)}</strong></div>)}</div>
+      <header className="flex flex-wrap justify-between gap-2 bg-slate-50 p-5"><div><p className="font-semibold">Đơn #{order.id.slice(0,8).toUpperCase()}</p><p className="text-[13px] text-slate-500">Tạo lúc {date(order.createdAt)}</p></div><span className="rounded-full bg-blue-100 px-3 py-1 text-[15px] font-semibold text-blue-800">{statusText[order.status]||order.status}</span></header>
+      <div className="divide-y px-5">{order.bookings.map((b,i)=><div key={b.id} className="flex flex-wrap justify-between gap-3 py-5"><div><p className="font-semibold">Buổi {i+1} · {b.mentor.fullName}</p><p className="mt-1 text-[15px] text-slate-600">{date(b.startAt)} · {b.duration} phút</p><p className="mt-1 text-[13px] text-slate-500">Trạng thái: {b.status}</p></div><strong>{money(b.amountVnd)}</strong></div>)}</div>
       <footer className="space-y-3 border-t p-5"><div className="flex justify-between"><span className="text-slate-500">Tổng {order.bookings.length} buổi</span><strong className="text-xl text-blue-700">{money(order.amountVnd)}</strong></div>
-      {order.status==="PENDING" && <><p className="text-sm text-amber-800">Đang giữ chỗ đến {order.holdUntil?date(order.holdUntil):"không xác định"}. Chưa có thanh toán VNPAY Sandbox ở bước này.</p><button type="button" disabled={working} onClick={()=>void cancel()} className="rounded-xl border border-red-300 px-5 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">{working?"Đang hủy...":"Hủy toàn bộ đơn"}</button></>}
-      {order.status!=="PENDING" && <p className="text-sm text-slate-500">Đơn đã ở trạng thái {statusText[order.status]||order.status}, không thể hủy bằng thao tác này.</p>}
+      {order.status==="PENDING" && <><p className="text-[15px] text-amber-800">Đang giữ chỗ đến {order.holdUntil?date(order.holdUntil):"không xác định"}. Chưa có thanh toán VNPAY Sandbox ở bước này.</p><button type="button" disabled={working} onClick={()=>void cancel()} className="rounded-xl border border-red-300 px-5 py-2.5 text-[15px] font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">{working?"Đang hủy...":"Hủy toàn bộ đơn"}</button></>}
+      {order.status!=="PENDING" && <p className="text-[15px] text-slate-500">Đơn đã ở trạng thái {statusText[order.status]||order.status}, không thể hủy bằng thao tác này.</p>}
       </footer>
     </div>}
   </section>;

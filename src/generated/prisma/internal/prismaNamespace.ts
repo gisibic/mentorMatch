@@ -410,7 +410,9 @@ export const ModelName = {
   PaymentOrder: 'PaymentOrder',
   PaymentOrderItem: 'PaymentOrderItem',
   MentorIntake: 'MentorIntake',
-  MenteeIntake: 'MenteeIntake'
+  MenteeIntake: 'MenteeIntake',
+  PendingBookingIntent: 'PendingBookingIntent',
+  MentorEvidence: 'MentorEvidence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "menteeProfile" | "mentorProfile" | "topic" | "mentorTopic" | "mentorPricing" | "connectionRequest" | "mentorAvailability" | "mentorDateAvailability" | "booking" | "paymentOrder" | "paymentOrderItem" | "mentorIntake" | "menteeIntake"
+    modelProps: "user" | "menteeProfile" | "mentorProfile" | "topic" | "mentorTopic" | "mentorPricing" | "connectionRequest" | "mentorAvailability" | "mentorDateAvailability" | "booking" | "paymentOrder" | "paymentOrderItem" | "mentorIntake" | "menteeIntake" | "pendingBookingIntent" | "mentorEvidence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1468,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PendingBookingIntent: {
+      payload: Prisma.$PendingBookingIntentPayload<ExtArgs>
+      fields: Prisma.PendingBookingIntentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PendingBookingIntentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PendingBookingIntentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>
+        }
+        findFirst: {
+          args: Prisma.PendingBookingIntentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PendingBookingIntentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>
+        }
+        findMany: {
+          args: Prisma.PendingBookingIntentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>[]
+        }
+        create: {
+          args: Prisma.PendingBookingIntentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>
+        }
+        createMany: {
+          args: Prisma.PendingBookingIntentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PendingBookingIntentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>[]
+        }
+        delete: {
+          args: Prisma.PendingBookingIntentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>
+        }
+        update: {
+          args: Prisma.PendingBookingIntentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PendingBookingIntentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PendingBookingIntentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PendingBookingIntentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PendingBookingIntentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingBookingIntentPayload>
+        }
+        aggregate: {
+          args: Prisma.PendingBookingIntentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePendingBookingIntent>
+        }
+        groupBy: {
+          args: Prisma.PendingBookingIntentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PendingBookingIntentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PendingBookingIntentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PendingBookingIntentCountAggregateOutputType> | number
+        }
+      }
+    }
+    MentorEvidence: {
+      payload: Prisma.$MentorEvidencePayload<ExtArgs>
+      fields: Prisma.MentorEvidenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MentorEvidenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MentorEvidenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>
+        }
+        findFirst: {
+          args: Prisma.MentorEvidenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MentorEvidenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>
+        }
+        findMany: {
+          args: Prisma.MentorEvidenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>[]
+        }
+        create: {
+          args: Prisma.MentorEvidenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>
+        }
+        createMany: {
+          args: Prisma.MentorEvidenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MentorEvidenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>[]
+        }
+        delete: {
+          args: Prisma.MentorEvidenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>
+        }
+        update: {
+          args: Prisma.MentorEvidenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>
+        }
+        deleteMany: {
+          args: Prisma.MentorEvidenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MentorEvidenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MentorEvidenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>[]
+        }
+        upsert: {
+          args: Prisma.MentorEvidenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MentorEvidencePayload>
+        }
+        aggregate: {
+          args: Prisma.MentorEvidenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMentorEvidence>
+        }
+        groupBy: {
+          args: Prisma.MentorEvidenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorEvidenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MentorEvidenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MentorEvidenceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1510,6 +1660,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   passwordHash: 'passwordHash',
   fullName: 'fullName',
+  avatarDataUrl: 'avatarDataUrl',
   role: 'role',
   status: 'status',
   createdAt: 'createdAt',
@@ -1688,12 +1839,48 @@ export const MenteeIntakeScalarFieldEnum = {
 export type MenteeIntakeScalarFieldEnum = (typeof MenteeIntakeScalarFieldEnum)[keyof typeof MenteeIntakeScalarFieldEnum]
 
 
+export const PendingBookingIntentScalarFieldEnum = {
+  id: 'id',
+  connectionRequestId: 'connectionRequestId',
+  menteeId: 'menteeId',
+  mentorId: 'mentorId',
+  sessions: 'sessions',
+  status: 'status',
+  failureReason: 'failureReason',
+  bookingIds: 'bookingIds',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PendingBookingIntentScalarFieldEnum = (typeof PendingBookingIntentScalarFieldEnum)[keyof typeof PendingBookingIntentScalarFieldEnum]
+
+
+export const MentorEvidenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorEvidenceScalarFieldEnum = (typeof MentorEvidenceScalarFieldEnum)[keyof typeof MentorEvidenceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1710,6 +1897,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1862,6 +2058,34 @@ export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'OrderStatus[]'
  */
 export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
 
 
@@ -2043,6 +2267,8 @@ export type GlobalOmitConfig = {
   paymentOrderItem?: Prisma.PaymentOrderItemOmit
   mentorIntake?: Prisma.MentorIntakeOmit
   menteeIntake?: Prisma.MenteeIntakeOmit
+  pendingBookingIntent?: Prisma.PendingBookingIntentOmit
+  mentorEvidence?: Prisma.MentorEvidenceOmit
 }
 
 /* Types for Logging */

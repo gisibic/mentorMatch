@@ -12,7 +12,10 @@ export async function POST(request: Request) {
     if (!user || !(await bcrypt.compare(data.data.password, user.passwordHash))) return NextResponse.json({ error: "Email hoặc mật khẩu không chính xác." }, { status: 401 });
     if (user.status !== "ACTIVE") return NextResponse.json({ error: "Tài khoản đã bị khóa." }, { status: 403 });
     await setSession(user.id);
-    const redirectTo = user.role === "ADMIN" ? "/admin/dashboard" : user.role === "MENTOR" ? "/mentor/dashboard" : "/mentee/dashboard";
+    const hasMenteeIntake = user.role === "MENTEE"
+      ? Boolean(await prisma.menteeIntake.findUnique({ where: { userId: user.id }, select: { id: true } }))
+      : true;
+    const redirectTo = user.role === "ADMIN" ? "/admin/dashboard" : user.role === "MENTOR" ? "/mentor/dashboard" : hasMenteeIntake ? "/mentee/dashboard" : "/mentee/onboarding";
     return NextResponse.json({ ok: true, redirectTo });
   } catch (error) {
     console.error("Login error", error);

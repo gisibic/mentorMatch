@@ -200,6 +200,7 @@ export type ConnectionRequestWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ConnectionRequest"> | Date | string
   mentee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   mentor?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  pendingBookingIntent?: Prisma.XOR<Prisma.PendingBookingIntentNullableScalarRelationFilter, Prisma.PendingBookingIntentWhereInput> | null
 }
 
 export type ConnectionRequestOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type ConnectionRequestOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   mentee?: Prisma.UserOrderByWithRelationInput
   mentor?: Prisma.UserOrderByWithRelationInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentOrderByWithRelationInput
 }
 
 export type ConnectionRequestWhereUniqueInput = Prisma.AtLeast<{
@@ -227,6 +229,7 @@ export type ConnectionRequestWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ConnectionRequest"> | Date | string
   mentee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   mentor?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  pendingBookingIntent?: Prisma.XOR<Prisma.PendingBookingIntentNullableScalarRelationFilter, Prisma.PendingBookingIntentWhereInput> | null
 }, "id">
 
 export type ConnectionRequestOrderByWithAggregationInput = {
@@ -263,6 +266,7 @@ export type ConnectionRequestCreateInput = {
   updatedAt?: Date | string
   mentee: Prisma.UserCreateNestedOneWithoutSentRequestsInput
   mentor: Prisma.UserCreateNestedOneWithoutReceivedRequestsInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentCreateNestedOneWithoutConnectionRequestInput
 }
 
 export type ConnectionRequestUncheckedCreateInput = {
@@ -273,6 +277,7 @@ export type ConnectionRequestUncheckedCreateInput = {
   status?: $Enums.ConnectionRequestStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  pendingBookingIntent?: Prisma.PendingBookingIntentUncheckedCreateNestedOneWithoutConnectionRequestInput
 }
 
 export type ConnectionRequestUpdateInput = {
@@ -283,6 +288,7 @@ export type ConnectionRequestUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mentee?: Prisma.UserUpdateOneRequiredWithoutSentRequestsNestedInput
   mentor?: Prisma.UserUpdateOneRequiredWithoutReceivedRequestsNestedInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentUpdateOneWithoutConnectionRequestNestedInput
 }
 
 export type ConnectionRequestUncheckedUpdateInput = {
@@ -293,6 +299,7 @@ export type ConnectionRequestUncheckedUpdateInput = {
   status?: Prisma.EnumConnectionRequestStatusFieldUpdateOperationsInput | $Enums.ConnectionRequestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pendingBookingIntent?: Prisma.PendingBookingIntentUncheckedUpdateOneWithoutConnectionRequestNestedInput
 }
 
 export type ConnectionRequestCreateManyInput = {
@@ -361,6 +368,11 @@ export type ConnectionRequestMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ConnectionRequestScalarRelationFilter = {
+  is?: Prisma.ConnectionRequestWhereInput
+  isNot?: Prisma.ConnectionRequestWhereInput
 }
 
 export type ConnectionRequestCreateNestedManyWithoutMenteeInput = {
@@ -451,6 +463,20 @@ export type EnumConnectionRequestStatusFieldUpdateOperationsInput = {
   set?: $Enums.ConnectionRequestStatus
 }
 
+export type ConnectionRequestCreateNestedOneWithoutPendingBookingIntentInput = {
+  create?: Prisma.XOR<Prisma.ConnectionRequestCreateWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUncheckedCreateWithoutPendingBookingIntentInput>
+  connectOrCreate?: Prisma.ConnectionRequestCreateOrConnectWithoutPendingBookingIntentInput
+  connect?: Prisma.ConnectionRequestWhereUniqueInput
+}
+
+export type ConnectionRequestUpdateOneRequiredWithoutPendingBookingIntentNestedInput = {
+  create?: Prisma.XOR<Prisma.ConnectionRequestCreateWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUncheckedCreateWithoutPendingBookingIntentInput>
+  connectOrCreate?: Prisma.ConnectionRequestCreateOrConnectWithoutPendingBookingIntentInput
+  upsert?: Prisma.ConnectionRequestUpsertWithoutPendingBookingIntentInput
+  connect?: Prisma.ConnectionRequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConnectionRequestUpdateToOneWithWhereWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUpdateWithoutPendingBookingIntentInput>, Prisma.ConnectionRequestUncheckedUpdateWithoutPendingBookingIntentInput>
+}
+
 export type ConnectionRequestCreateWithoutMenteeInput = {
   id?: string
   message: string
@@ -458,6 +484,7 @@ export type ConnectionRequestCreateWithoutMenteeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   mentor: Prisma.UserCreateNestedOneWithoutReceivedRequestsInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentCreateNestedOneWithoutConnectionRequestInput
 }
 
 export type ConnectionRequestUncheckedCreateWithoutMenteeInput = {
@@ -467,6 +494,7 @@ export type ConnectionRequestUncheckedCreateWithoutMenteeInput = {
   status?: $Enums.ConnectionRequestStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  pendingBookingIntent?: Prisma.PendingBookingIntentUncheckedCreateNestedOneWithoutConnectionRequestInput
 }
 
 export type ConnectionRequestCreateOrConnectWithoutMenteeInput = {
@@ -486,6 +514,7 @@ export type ConnectionRequestCreateWithoutMentorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   mentee: Prisma.UserCreateNestedOneWithoutSentRequestsInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentCreateNestedOneWithoutConnectionRequestInput
 }
 
 export type ConnectionRequestUncheckedCreateWithoutMentorInput = {
@@ -495,6 +524,7 @@ export type ConnectionRequestUncheckedCreateWithoutMentorInput = {
   status?: $Enums.ConnectionRequestStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  pendingBookingIntent?: Prisma.PendingBookingIntentUncheckedCreateNestedOneWithoutConnectionRequestInput
 }
 
 export type ConnectionRequestCreateOrConnectWithoutMentorInput = {
@@ -552,6 +582,62 @@ export type ConnectionRequestUpdateManyWithWhereWithoutMentorInput = {
   data: Prisma.XOR<Prisma.ConnectionRequestUpdateManyMutationInput, Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorInput>
 }
 
+export type ConnectionRequestCreateWithoutPendingBookingIntentInput = {
+  id?: string
+  message: string
+  status?: $Enums.ConnectionRequestStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee: Prisma.UserCreateNestedOneWithoutSentRequestsInput
+  mentor: Prisma.UserCreateNestedOneWithoutReceivedRequestsInput
+}
+
+export type ConnectionRequestUncheckedCreateWithoutPendingBookingIntentInput = {
+  id?: string
+  menteeId: string
+  mentorId: string
+  message: string
+  status?: $Enums.ConnectionRequestStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ConnectionRequestCreateOrConnectWithoutPendingBookingIntentInput = {
+  where: Prisma.ConnectionRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConnectionRequestCreateWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUncheckedCreateWithoutPendingBookingIntentInput>
+}
+
+export type ConnectionRequestUpsertWithoutPendingBookingIntentInput = {
+  update: Prisma.XOR<Prisma.ConnectionRequestUpdateWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUncheckedUpdateWithoutPendingBookingIntentInput>
+  create: Prisma.XOR<Prisma.ConnectionRequestCreateWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUncheckedCreateWithoutPendingBookingIntentInput>
+  where?: Prisma.ConnectionRequestWhereInput
+}
+
+export type ConnectionRequestUpdateToOneWithWhereWithoutPendingBookingIntentInput = {
+  where?: Prisma.ConnectionRequestWhereInput
+  data: Prisma.XOR<Prisma.ConnectionRequestUpdateWithoutPendingBookingIntentInput, Prisma.ConnectionRequestUncheckedUpdateWithoutPendingBookingIntentInput>
+}
+
+export type ConnectionRequestUpdateWithoutPendingBookingIntentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumConnectionRequestStatusFieldUpdateOperationsInput | $Enums.ConnectionRequestStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.UserUpdateOneRequiredWithoutSentRequestsNestedInput
+  mentor?: Prisma.UserUpdateOneRequiredWithoutReceivedRequestsNestedInput
+}
+
+export type ConnectionRequestUncheckedUpdateWithoutPendingBookingIntentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  menteeId?: Prisma.StringFieldUpdateOperationsInput | string
+  mentorId?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumConnectionRequestStatusFieldUpdateOperationsInput | $Enums.ConnectionRequestStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ConnectionRequestCreateManyMenteeInput = {
   id?: string
   mentorId: string
@@ -577,6 +663,7 @@ export type ConnectionRequestUpdateWithoutMenteeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mentor?: Prisma.UserUpdateOneRequiredWithoutReceivedRequestsNestedInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentUpdateOneWithoutConnectionRequestNestedInput
 }
 
 export type ConnectionRequestUncheckedUpdateWithoutMenteeInput = {
@@ -586,6 +673,7 @@ export type ConnectionRequestUncheckedUpdateWithoutMenteeInput = {
   status?: Prisma.EnumConnectionRequestStatusFieldUpdateOperationsInput | $Enums.ConnectionRequestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pendingBookingIntent?: Prisma.PendingBookingIntentUncheckedUpdateOneWithoutConnectionRequestNestedInput
 }
 
 export type ConnectionRequestUncheckedUpdateManyWithoutMenteeInput = {
@@ -604,6 +692,7 @@ export type ConnectionRequestUpdateWithoutMentorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mentee?: Prisma.UserUpdateOneRequiredWithoutSentRequestsNestedInput
+  pendingBookingIntent?: Prisma.PendingBookingIntentUpdateOneWithoutConnectionRequestNestedInput
 }
 
 export type ConnectionRequestUncheckedUpdateWithoutMentorInput = {
@@ -613,6 +702,7 @@ export type ConnectionRequestUncheckedUpdateWithoutMentorInput = {
   status?: Prisma.EnumConnectionRequestStatusFieldUpdateOperationsInput | $Enums.ConnectionRequestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pendingBookingIntent?: Prisma.PendingBookingIntentUncheckedUpdateOneWithoutConnectionRequestNestedInput
 }
 
 export type ConnectionRequestUncheckedUpdateManyWithoutMentorInput = {
@@ -636,6 +726,7 @@ export type ConnectionRequestSelect<ExtArgs extends runtime.Types.Extensions.Int
   updatedAt?: boolean
   mentee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   mentor?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  pendingBookingIntent?: boolean | Prisma.ConnectionRequest$pendingBookingIntentArgs<ExtArgs>
 }, ExtArgs["result"]["connectionRequest"]>
 
 export type ConnectionRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -676,6 +767,7 @@ export type ConnectionRequestOmit<ExtArgs extends runtime.Types.Extensions.Inter
 export type ConnectionRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   mentee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   mentor?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  pendingBookingIntent?: boolean | Prisma.ConnectionRequest$pendingBookingIntentArgs<ExtArgs>
 }
 export type ConnectionRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   mentee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -691,6 +783,7 @@ export type $ConnectionRequestPayload<ExtArgs extends runtime.Types.Extensions.I
   objects: {
     mentee: Prisma.$UserPayload<ExtArgs>
     mentor: Prisma.$UserPayload<ExtArgs>
+    pendingBookingIntent: Prisma.$PendingBookingIntentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1096,6 +1189,7 @@ export interface Prisma__ConnectionRequestClient<T, Null = never, ExtArgs extend
   readonly [Symbol.toStringTag]: "PrismaPromise"
   mentee<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   mentor<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  pendingBookingIntent<T extends Prisma.ConnectionRequest$pendingBookingIntentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConnectionRequest$pendingBookingIntentArgs<ExtArgs>>): Prisma.Prisma__PendingBookingIntentClient<runtime.Types.Result.GetResult<Prisma.$PendingBookingIntentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1530,6 +1624,25 @@ export type ConnectionRequestDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many ConnectionRequests to delete.
    */
   limit?: number
+}
+
+/**
+ * ConnectionRequest.pendingBookingIntent
+ */
+export type ConnectionRequest$pendingBookingIntentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PendingBookingIntent
+   */
+  select?: Prisma.PendingBookingIntentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PendingBookingIntent
+   */
+  omit?: Prisma.PendingBookingIntentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PendingBookingIntentInclude<ExtArgs> | null
+  where?: Prisma.PendingBookingIntentWhereInput
 }
 
 /**

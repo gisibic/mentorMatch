@@ -8,5 +8,5 @@ export default function MENTORLayout({ children }: { children: React.ReactNode }
 }
 async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("MENTOR");
-  return <PortalShell role="MENTOR" fullName={user.fullName}>{children}</PortalShell>;
+  return <PortalShell role="MENTOR" fullName={user.fullName} userId={user.id}>{children}</PortalShell>;
 }

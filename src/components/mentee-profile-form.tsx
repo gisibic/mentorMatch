@@ -17,6 +17,6 @@ export function MenteeProfileForm() {
     <label className="block font-medium">Số giờ học mỗi tuần<input type="number" min={1} max={40} value={weeklyHours} onChange={e=>setWeeklyHours(Number(e.target.value))} className="mt-2 block w-full rounded-lg border p-3" required /></label>
     <label className="block font-medium">Mục tiêu tiếng Anh giao tiếp<textarea value={learningGoal} onChange={e=>setLearningGoal(e.target.value)} minLength={10} maxLength={1000} required rows={4} placeholder="Ví dụ: Tôi muốn tự tin giao tiếp tiếng Anh khi đi phỏng vấn..." className="mt-2 block w-full rounded-lg border p-3" /></label>
     <button disabled={busy} className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50">{busy ? "Đang lưu..." : "Lưu hồ sơ"}</button>
-    {message && <p role="status" className="text-sm text-slate-700">{message}</p>}
+    {message && <p role="status" className="text-[15px] text-slate-700">{message}</p>}
   </form>;
 }

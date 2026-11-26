@@ -4,8 +4,8 @@ import { localDateMinuteToUTC, vnDateParts } from "@/lib/booking-time";
 export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){
  const {id}=await params,duration=Number(new URL(req.url).searchParams.get("duration")??60);
  if(![30,60].includes(duration))return NextResponse.json({error:"Thời lượng không hợp lệ"},{status:400});
- const mentor=await prisma.mentorProfile.findUnique({where:{userId:id},include:{user:{select:{status:true}},prices:{where:{duration,isActive:true}}}});
- if(!mentor||mentor.approvalStatus!=="APPROVED"||mentor.user.status!=="ACTIVE"||!mentor.prices.length)return NextResponse.json({error:"Mentor chưa mở lịch hoặc giá"},{status:404});
+ const mentor=await prisma.mentorProfile.findUnique({where:{userId:id},include:{user:{select:{status:true}}}});
+ if(!mentor||mentor.approvalStatus!=="APPROVED"||mentor.user.status!=="ACTIVE")return NextResponse.json({error:"Mentor chưa mở lịch"},{status:404});
  const now=new Date(),today=vnDateParts(now).date,limit=new Date(now.getTime()+60*86400000);
  const last=vnDateParts(limit).date;
  const [availabilities,busy]=await Promise.all([
@@ -24,5 +24,5 @@ export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){
   }if(found)break;}
   if(found)dates.push(date);
  }
- return NextResponse.json({dates,amountVnd:mentor.prices[0].amountVnd});
+ return NextResponse.json({dates});
 }

@@ -8,5 +8,5 @@ export default function ADMINLayout({ children }: { children: React.ReactNode })
 }
 async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("ADMIN");
-  return <PortalShell role="ADMIN" fullName={user.fullName}>{children}</PortalShell>;
+  return <PortalShell role="ADMIN" fullName={user.fullName} userId={user.id}>{children}</PortalShell>;
 }

@@ -38,6 +38,7 @@ model User {
   email            String              @unique @db.VarChar(255)
   passwordHash     String              @map("password_hash") @db.VarChar(255)
   fullName         String              @map("full_name") @db.VarChar(120)
+  avatarDataUrl    String?             @map("avatar_data_url") @db.Text
   role             UserRole
   status           UserStatus          @default(ACTIVE)
   mentee           MenteeProfile?
@@ -50,6 +51,7 @@ model User {
   mentorBookings   Booking[]           @relation("MentorBookings")
   mentorIntake     MentorIntake?
   menteeIntake     MenteeIntake?
+  mentorEvidence   MentorEvidence?
 
   @@map("users")
 }
@@ -68,19 +70,19 @@ model MenteeProfile {
 }
 
 model MentorProfile {
-  id                 String                   @id @default(uuid()) @db.Uuid
-  userId             String                   @unique @map("user_id") @db.Uuid
-  user               User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  bio                String?                  @db.Text
-  experienceYears    Int                      @default(0) @map("experience_years")
-  approvalStatus     MentorApprovalStatus     @default(PENDING) @map("approval_status")
-  maxMentees         Int                      @default(5) @map("max_mentees")
-  topics             MentorTopic[]
-  prices             MentorPricing[]
-  availabilities     MentorAvailability[]
+  id              String               @id @default(uuid()) @db.Uuid
+  userId          String               @unique @map("user_id") @db.Uuid
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio             String?              @db.Text
+  experienceYears Int                  @default(0) @map("experience_years")
+  approvalStatus  MentorApprovalStatus @default(PENDING) @map("approval_status")
+  maxMentees      Int                  @default(5) @map("max_mentees")
+  topics          MentorTopic[]
+  prices          MentorPricing[]
+  availabilities  MentorAvailability[]
   dateAvailabilities MentorDateAvailability[]
-  createdAt          DateTime                 @default(now()) @map("created_at")
-  updatedAt          DateTime                 @updatedAt @map("updated_at")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
 
   @@map("mentor_profiles")
 }
@@ -134,6 +136,7 @@ model ConnectionRequest {
   mentee    User                    @relation("MenteeRequests", fields: [menteeId], references: [id], onDelete: Cascade)
   mentor    User                    @relation("MentorRequests", fields: [mentorId], references: [id], onDelete: Cascade)
   message   String                  @db.VarChar(500)
+  pendingBookingIntent PendingBookingIntent?
   status    ConnectionRequestStatus @default(PENDING)
   createdAt DateTime                @default(now()) @map("created_at")
   updatedAt DateTime                @updatedAt @map("updated_at")
@@ -235,37 +238,67 @@ model PaymentOrderItem {
 }
 
 model MentorIntake {
-  id              String   @id @default(uuid()) @db.Uuid
-  userId          String   @unique @db.Uuid
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  englishLevel    String?  @db.VarChar(5)
-  englishEvidence String?  @db.VarChar(500)
-  educationLevel  String?  @db.VarChar(20)
-  institution     String?  @db.VarChar(160)
-  major           String?  @db.VarChar(160)
-  degreeNote      String?  @db.VarChar(500)
-  skills          String[] @default([])
-  focusAreas      String[] @default([])
-  teachingLevels  String[] @default([])
-  teachingStyles  String[] @default([])
-  introduction    String   @db.Text
-  submittedAt     DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @unique @db.Uuid
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  englishLevel   String?  @db.VarChar(5)
+  englishEvidence String? @db.VarChar(500)
+  educationLevel String?  @db.VarChar(20)
+  institution    String?  @db.VarChar(160)
+  major          String?  @db.VarChar(160)
+  degreeNote     String?  @db.VarChar(500)
+  skills         String[] @default([])
+  focusAreas     String[] @default([])
+  teachingLevels String[] @default([])
+  teachingStyles String[] @default([])
+  introduction   String   @db.Text
+  submittedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
   @@map("mentor_intakes")
 }
 
 model MenteeIntake {
-  id             String   @id @default(uuid()) @db.Uuid
-  userId         String   @unique @db.Uuid
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  targetLevel    String   @db.VarChar(5)
-  targetSkills   String[] @default([])
-  focusAreas     String[] @default([])
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @unique @db.Uuid
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetLevel   String   @db.VarChar(5)
+  targetSkills  String[] @default([])
+  focusAreas    String[] @default([])
   learningStyles String[] @default([])
-  maxBudgetVnd   Int?
-  detailGoal     String   @db.Text
-  updatedAt      DateTime @updatedAt
-
+  maxBudgetVnd  Int?
+  detailGoal    String   @db.Text
+  updatedAt     DateTime @updatedAt
   @@map("mentee_intakes")
+}
+
+// Lưu nguyện vọng đặt lịch trong khi Mentor chưa chấp nhận kết nối.
+// Không chiếm chỗ; phải kiểm tra lại lịch trống tại thời điểm chấp nhận.
+model PendingBookingIntent {
+  id                  String   @id @default(uuid()) @db.Uuid
+  connectionRequestId String   @unique @map("connection_request_id") @db.Uuid
+  connectionRequest ConnectionRequest @relation(fields: [connectionRequestId], references: [id], onDelete: Cascade)
+  menteeId            String   @map("mentee_id") @db.Uuid
+  mentorId            String   @map("mentor_id") @db.Uuid
+  sessions            Json     @db.JsonB
+  status              String   @default("PENDING") @db.VarChar(32)
+  failureReason       String?  @map("failure_reason") @db.VarChar(500)
+  bookingIds          String[] @default([]) @map("booking_ids") @db.Uuid
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@index([menteeId, mentorId])
+  @@map("pending_booking_intents")
+}
+
+// Minh chứng năng lực (ảnh/PDF), chỉ chủ sở hữu và Admin xem được.
+model MentorEvidence {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @unique @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileName  String   @map("file_name") @db.VarChar(255)
+  mimeType  String   @map("mime_type") @db.VarChar(80)
+  content   Bytes    @db.ByteA
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  @@map("mentor_evidences")
 }

@@ -111,3 +111,13 @@ export type MentorIntake = Prisma.MentorIntakeModel
  * 
  */
 export type MenteeIntake = Prisma.MenteeIntakeModel
+/**
+ * Model PendingBookingIntent
+ * 
+ */
+export type PendingBookingIntent = Prisma.PendingBookingIntentModel
+/**
+ * Model MentorEvidence
+ * 
+ */
+export type MentorEvidence = Prisma.MentorEvidenceModel

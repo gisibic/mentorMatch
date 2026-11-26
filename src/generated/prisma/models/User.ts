@@ -29,6 +29,7 @@ export type UserMinAggregateOutputType = {
   email: string | null
   passwordHash: string | null
   fullName: string | null
+  avatarDataUrl: string | null
   role: $Enums.UserRole | null
   status: $Enums.UserStatus | null
   createdAt: Date | null
@@ -40,6 +41,7 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   passwordHash: string | null
   fullName: string | null
+  avatarDataUrl: string | null
   role: $Enums.UserRole | null
   status: $Enums.UserStatus | null
   createdAt: Date | null
@@ -51,6 +53,7 @@ export type UserCountAggregateOutputType = {
   email: number
   passwordHash: number
   fullName: number
+  avatarDataUrl: number
   role: number
   status: number
   createdAt: number
@@ -64,6 +67,7 @@ export type UserMinAggregateInputType = {
   email?: true
   passwordHash?: true
   fullName?: true
+  avatarDataUrl?: true
   role?: true
   status?: true
   createdAt?: true
@@ -75,6 +79,7 @@ export type UserMaxAggregateInputType = {
   email?: true
   passwordHash?: true
   fullName?: true
+  avatarDataUrl?: true
   role?: true
   status?: true
   createdAt?: true
@@ -86,6 +91,7 @@ export type UserCountAggregateInputType = {
   email?: true
   passwordHash?: true
   fullName?: true
+  avatarDataUrl?: true
   role?: true
   status?: true
   createdAt?: true
@@ -170,6 +176,7 @@ export type UserGroupByOutputType = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl: string | null
   role: $Enums.UserRole
   status: $Enums.UserStatus
   createdAt: Date
@@ -202,6 +209,7 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
   fullName?: Prisma.StringFilter<"User"> | string
+  avatarDataUrl?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -214,6 +222,7 @@ export type UserWhereInput = {
   mentorBookings?: Prisma.BookingListRelationFilter
   mentorIntake?: Prisma.XOR<Prisma.MentorIntakeNullableScalarRelationFilter, Prisma.MentorIntakeWhereInput> | null
   menteeIntake?: Prisma.XOR<Prisma.MenteeIntakeNullableScalarRelationFilter, Prisma.MenteeIntakeWhereInput> | null
+  mentorEvidence?: Prisma.XOR<Prisma.MentorEvidenceNullableScalarRelationFilter, Prisma.MentorEvidenceWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -221,6 +230,7 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarDataUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -233,6 +243,7 @@ export type UserOrderByWithRelationInput = {
   mentorBookings?: Prisma.BookingOrderByRelationAggregateInput
   mentorIntake?: Prisma.MentorIntakeOrderByWithRelationInput
   menteeIntake?: Prisma.MenteeIntakeOrderByWithRelationInput
+  mentorEvidence?: Prisma.MentorEvidenceOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -243,6 +254,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   passwordHash?: Prisma.StringFilter<"User"> | string
   fullName?: Prisma.StringFilter<"User"> | string
+  avatarDataUrl?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -255,6 +267,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   mentorBookings?: Prisma.BookingListRelationFilter
   mentorIntake?: Prisma.XOR<Prisma.MentorIntakeNullableScalarRelationFilter, Prisma.MentorIntakeWhereInput> | null
   menteeIntake?: Prisma.XOR<Prisma.MenteeIntakeNullableScalarRelationFilter, Prisma.MenteeIntakeWhereInput> | null
+  mentorEvidence?: Prisma.XOR<Prisma.MentorEvidenceNullableScalarRelationFilter, Prisma.MentorEvidenceWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -262,6 +275,7 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarDataUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -279,6 +293,7 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   fullName?: Prisma.StringWithAggregatesFilter<"User"> | string
+  avatarDataUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -290,6 +305,7 @@ export type UserCreateInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -302,6 +318,7 @@ export type UserCreateInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -309,6 +326,7 @@ export type UserUncheckedCreateInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -321,6 +339,7 @@ export type UserUncheckedCreateInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -328,6 +347,7 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -340,6 +360,7 @@ export type UserUpdateInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -347,6 +368,7 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +381,7 @@ export type UserUncheckedUpdateInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -366,6 +389,7 @@ export type UserCreateManyInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -377,6 +401,7 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -388,6 +413,7 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -399,6 +425,7 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarDataUrl?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -410,6 +437,7 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarDataUrl?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -421,6 +449,7 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
+  avatarDataUrl?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -434,6 +463,10 @@ export type UserScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type EnumUserRoleFieldUpdateOperationsInput = {
@@ -560,11 +593,26 @@ export type UserUpdateOneRequiredWithoutMenteeIntakeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMenteeIntakeInput, Prisma.UserUpdateWithoutMenteeIntakeInput>, Prisma.UserUncheckedUpdateWithoutMenteeIntakeInput>
 }
 
+export type UserCreateNestedOneWithoutMentorEvidenceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMentorEvidenceInput, Prisma.UserUncheckedCreateWithoutMentorEvidenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMentorEvidenceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMentorEvidenceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMentorEvidenceInput, Prisma.UserUncheckedCreateWithoutMentorEvidenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMentorEvidenceInput
+  upsert?: Prisma.UserUpsertWithoutMentorEvidenceInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMentorEvidenceInput, Prisma.UserUpdateWithoutMentorEvidenceInput>, Prisma.UserUncheckedUpdateWithoutMentorEvidenceInput>
+}
+
 export type UserCreateWithoutMenteeInput = {
   id?: string
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -576,6 +624,7 @@ export type UserCreateWithoutMenteeInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeInput = {
@@ -583,6 +632,7 @@ export type UserUncheckedCreateWithoutMenteeInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -594,6 +644,7 @@ export type UserUncheckedCreateWithoutMenteeInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeInput = {
@@ -617,6 +668,7 @@ export type UserUpdateWithoutMenteeInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -628,6 +680,7 @@ export type UserUpdateWithoutMenteeInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeInput = {
@@ -635,6 +688,7 @@ export type UserUncheckedUpdateWithoutMenteeInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -646,6 +700,7 @@ export type UserUncheckedUpdateWithoutMenteeInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorInput = {
@@ -653,6 +708,7 @@ export type UserCreateWithoutMentorInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -664,6 +720,7 @@ export type UserCreateWithoutMentorInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorInput = {
@@ -671,6 +728,7 @@ export type UserUncheckedCreateWithoutMentorInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -682,6 +740,7 @@ export type UserUncheckedCreateWithoutMentorInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorInput = {
@@ -705,6 +764,7 @@ export type UserUpdateWithoutMentorInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -716,6 +776,7 @@ export type UserUpdateWithoutMentorInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorInput = {
@@ -723,6 +784,7 @@ export type UserUncheckedUpdateWithoutMentorInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -734,6 +796,7 @@ export type UserUncheckedUpdateWithoutMentorInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentRequestsInput = {
@@ -741,6 +804,7 @@ export type UserCreateWithoutSentRequestsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -752,6 +816,7 @@ export type UserCreateWithoutSentRequestsInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentRequestsInput = {
@@ -759,6 +824,7 @@ export type UserUncheckedCreateWithoutSentRequestsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -770,6 +836,7 @@ export type UserUncheckedCreateWithoutSentRequestsInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentRequestsInput = {
@@ -782,6 +849,7 @@ export type UserCreateWithoutReceivedRequestsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -793,6 +861,7 @@ export type UserCreateWithoutReceivedRequestsInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedRequestsInput = {
@@ -800,6 +869,7 @@ export type UserUncheckedCreateWithoutReceivedRequestsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -811,6 +881,7 @@ export type UserUncheckedCreateWithoutReceivedRequestsInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedRequestsInput = {
@@ -834,6 +905,7 @@ export type UserUpdateWithoutSentRequestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -845,6 +917,7 @@ export type UserUpdateWithoutSentRequestsInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentRequestsInput = {
@@ -852,6 +925,7 @@ export type UserUncheckedUpdateWithoutSentRequestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -863,6 +937,7 @@ export type UserUncheckedUpdateWithoutSentRequestsInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReceivedRequestsInput = {
@@ -881,6 +956,7 @@ export type UserUpdateWithoutReceivedRequestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -892,6 +968,7 @@ export type UserUpdateWithoutReceivedRequestsInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
@@ -899,6 +976,7 @@ export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -910,6 +988,7 @@ export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMenteeBookingsInput = {
@@ -917,6 +996,7 @@ export type UserCreateWithoutMenteeBookingsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -928,6 +1008,7 @@ export type UserCreateWithoutMenteeBookingsInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeBookingsInput = {
@@ -935,6 +1016,7 @@ export type UserUncheckedCreateWithoutMenteeBookingsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -946,6 +1028,7 @@ export type UserUncheckedCreateWithoutMenteeBookingsInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeBookingsInput = {
@@ -958,6 +1041,7 @@ export type UserCreateWithoutMentorBookingsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -969,6 +1053,7 @@ export type UserCreateWithoutMentorBookingsInput = {
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorBookingsInput = {
@@ -976,6 +1061,7 @@ export type UserUncheckedCreateWithoutMentorBookingsInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -987,6 +1073,7 @@ export type UserUncheckedCreateWithoutMentorBookingsInput = {
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorBookingsInput = {
@@ -1010,6 +1097,7 @@ export type UserUpdateWithoutMenteeBookingsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1021,6 +1109,7 @@ export type UserUpdateWithoutMenteeBookingsInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
@@ -1028,6 +1117,7 @@ export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1039,6 +1129,7 @@ export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutMentorBookingsInput = {
@@ -1057,6 +1148,7 @@ export type UserUpdateWithoutMentorBookingsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1068,6 +1160,7 @@ export type UserUpdateWithoutMentorBookingsInput = {
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorBookingsInput = {
@@ -1075,6 +1168,7 @@ export type UserUncheckedUpdateWithoutMentorBookingsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1086,6 +1180,7 @@ export type UserUncheckedUpdateWithoutMentorBookingsInput = {
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorIntakeInput = {
@@ -1093,6 +1188,7 @@ export type UserCreateWithoutMentorIntakeInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1104,6 +1200,7 @@ export type UserCreateWithoutMentorIntakeInput = {
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorIntakeInput = {
@@ -1111,6 +1208,7 @@ export type UserUncheckedCreateWithoutMentorIntakeInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1122,6 +1220,7 @@ export type UserUncheckedCreateWithoutMentorIntakeInput = {
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorIntakeInput = {
@@ -1145,6 +1244,7 @@ export type UserUpdateWithoutMentorIntakeInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1156,6 +1256,7 @@ export type UserUpdateWithoutMentorIntakeInput = {
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorIntakeInput = {
@@ -1163,6 +1264,7 @@ export type UserUncheckedUpdateWithoutMentorIntakeInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1174,6 +1276,7 @@ export type UserUncheckedUpdateWithoutMentorIntakeInput = {
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMenteeIntakeInput = {
@@ -1181,6 +1284,7 @@ export type UserCreateWithoutMenteeIntakeInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1192,6 +1296,7 @@ export type UserCreateWithoutMenteeIntakeInput = {
   menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeIntakeInput = {
@@ -1199,6 +1304,7 @@ export type UserUncheckedCreateWithoutMenteeIntakeInput = {
   email: string
   passwordHash: string
   fullName: string
+  avatarDataUrl?: string | null
   role: $Enums.UserRole
   status?: $Enums.UserStatus
   createdAt?: Date | string
@@ -1210,6 +1316,7 @@ export type UserUncheckedCreateWithoutMenteeIntakeInput = {
   menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeIntakeInput = {
@@ -1233,6 +1340,7 @@ export type UserUpdateWithoutMenteeIntakeInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1244,6 +1352,7 @@ export type UserUpdateWithoutMenteeIntakeInput = {
   menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeIntakeInput = {
@@ -1251,6 +1360,7 @@ export type UserUncheckedUpdateWithoutMenteeIntakeInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1262,6 +1372,103 @@ export type UserUncheckedUpdateWithoutMenteeIntakeInput = {
   menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMentorEvidenceInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  avatarDataUrl?: string | null
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMentorEvidenceInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  avatarDataUrl?: string | null
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileUncheckedCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileUncheckedCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMentorEvidenceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMentorEvidenceInput, Prisma.UserUncheckedCreateWithoutMentorEvidenceInput>
+}
+
+export type UserUpsertWithoutMentorEvidenceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMentorEvidenceInput, Prisma.UserUncheckedUpdateWithoutMentorEvidenceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMentorEvidenceInput, Prisma.UserUncheckedCreateWithoutMentorEvidenceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMentorEvidenceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMentorEvidenceInput, Prisma.UserUncheckedUpdateWithoutMentorEvidenceInput>
+}
+
+export type UserUpdateWithoutMentorEvidenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMentorEvidenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUncheckedUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1327,6 +1534,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarDataUrl?: boolean
   role?: boolean
   status?: boolean
   createdAt?: boolean
@@ -1339,6 +1547,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   mentorBookings?: boolean | Prisma.User$mentorBookingsArgs<ExtArgs>
   mentorIntake?: boolean | Prisma.User$mentorIntakeArgs<ExtArgs>
   menteeIntake?: boolean | Prisma.User$menteeIntakeArgs<ExtArgs>
+  mentorEvidence?: boolean | Prisma.User$mentorEvidenceArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1347,6 +1556,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarDataUrl?: boolean
   role?: boolean
   status?: boolean
   createdAt?: boolean
@@ -1358,6 +1568,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarDataUrl?: boolean
   role?: boolean
   status?: boolean
   createdAt?: boolean
@@ -1369,13 +1580,14 @@ export type UserSelectScalar = {
   email?: boolean
   passwordHash?: boolean
   fullName?: boolean
+  avatarDataUrl?: boolean
   role?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "role" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "avatarDataUrl" | "role" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   mentee?: boolean | Prisma.User$menteeArgs<ExtArgs>
   mentor?: boolean | Prisma.User$mentorArgs<ExtArgs>
@@ -1385,6 +1597,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   mentorBookings?: boolean | Prisma.User$mentorBookingsArgs<ExtArgs>
   mentorIntake?: boolean | Prisma.User$mentorIntakeArgs<ExtArgs>
   menteeIntake?: boolean | Prisma.User$menteeIntakeArgs<ExtArgs>
+  mentorEvidence?: boolean | Prisma.User$mentorEvidenceArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1401,12 +1614,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     mentorBookings: Prisma.$BookingPayload<ExtArgs>[]
     mentorIntake: Prisma.$MentorIntakePayload<ExtArgs> | null
     menteeIntake: Prisma.$MenteeIntakePayload<ExtArgs> | null
+    mentorEvidence: Prisma.$MentorEvidencePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
     passwordHash: string
     fullName: string
+    avatarDataUrl: string | null
     role: $Enums.UserRole
     status: $Enums.UserStatus
     createdAt: Date
@@ -1813,6 +2028,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   mentorBookings<T extends Prisma.User$mentorBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mentorIntake<T extends Prisma.User$mentorIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorIntakeArgs<ExtArgs>>): Prisma.Prisma__MentorIntakeClient<runtime.Types.Result.GetResult<Prisma.$MentorIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   menteeIntake<T extends Prisma.User$menteeIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$menteeIntakeArgs<ExtArgs>>): Prisma.Prisma__MenteeIntakeClient<runtime.Types.Result.GetResult<Prisma.$MenteeIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  mentorEvidence<T extends Prisma.User$mentorEvidenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorEvidenceArgs<ExtArgs>>): Prisma.Prisma__MentorEvidenceClient<runtime.Types.Result.GetResult<Prisma.$MentorEvidencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1846,6 +2062,7 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly fullName: Prisma.FieldRef<"User", 'String'>
+  readonly avatarDataUrl: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -2412,6 +2629,25 @@ export type User$menteeIntakeArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.MenteeIntakeInclude<ExtArgs> | null
   where?: Prisma.MenteeIntakeWhereInput
+}
+
+/**
+ * User.mentorEvidence
+ */
+export type User$mentorEvidenceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MentorEvidence
+   */
+  select?: Prisma.MentorEvidenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MentorEvidence
+   */
+  omit?: Prisma.MentorEvidenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MentorEvidenceInclude<ExtArgs> | null
+  where?: Prisma.MentorEvidenceWhereInput
 }
 
 /**
