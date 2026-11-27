@@ -1,0 +1,18 @@
+# Truy vết sơ đồ đến mã nguồn
+
+Mỗi dòng liên kết sơ đồ, yêu cầu Phần A và các điểm triển khai. Danh mục FR đầy đủ nằm trong [Phần A](../../01_requirements_analysis.md). Dòng trích dẫn tính trên cây mã nguồn đã rà soát.
+
+| Sơ đồ | FR | API, giao diện, mô hình và migration chính |
+|---|---|---|
+| 01 – Ca sử dụng | 01–24 theo phạm vi biểu diễn | `src/lib/auth.ts:20–35`; `src/app/api/mentors/route.ts:6–65`; `src/app/mentors/[id]/page.tsx:16–25`; `src/components/dashboard/portal-shell.tsx` (điều hướng theo vai trò); `src/app/api/admin/bookings/route.ts:5–22`; `src/app/api/mentee/roadmap/route.ts:17–42`; `src/app/api/mentee/ai-chat/route.ts:12–28`; `prisma/schema.prisma:10–25` |
+| 02 – Đăng ký | 01–03, 13–14, 22 | `src/app/api/auth/register/route.ts:6–34`; `src/app/api/onboarding/mentee/route.ts:11–23`; `src/app/api/onboarding/mentor/route.ts:15–29`; `src/lib/onboarding-validation.ts:6–23`; `prisma/schema.prisma:36–90,243–277`; `prisma/migrations/20261026113601_init_foundation/migration.sql` |
+| 03 – Duyệt Mentor | 13–14, 18 | `src/app/api/mentor/evidence/route.ts:15–43`; `src/app/api/admin/mentor-approvals/route.ts:5–48`; `src/app/api/admin/mentor-evidence/[userId]/route.ts:5–13`; `src/app/api/admin/mentor-approvals/[id]/route.ts:8–58`; `prisma/schema.prisma:74–90,297–309`; `prisma/migrations/20261126120000_mentor_evidence/migration.sql:1–11` |
+| 04 – Gợi ý và AI | 04–06, 24 | `src/components/mentor-discovery.tsx:35–60`; `src/components/ai-matching-analysis.tsx:30–53,82–95`; `src/app/api/mentors/recommendations/route.ts:6–86`; `src/app/api/ai/mentor-matching/route.ts:46–89,135–173`; `prisma/schema.prisma:243–277` |
+| 05 – Kết nối | 07, 16 | `src/app/api/connections/route.ts:6–30`; `src/app/api/connections/[id]/route.ts:13–34`; `prisma/schema.prisma:127–149`; `prisma/migrations/20261027144750_mentor_marketplace/migration.sql:18` |
+| 06 – Tạo Booking | 08, 15–16 | `src/components/booking-form.tsx:108–185`; `src/app/api/bookings/batch/route.ts:8–104`; `src/app/api/booking-intents/route.ts:29–73`; `src/app/api/connections/[id]/route.ts:23–72`; `prisma/schema.prisma:182–217,279–295`; `prisma/migrations/20261029193000_pending_booking_intents/migration.sql:1–14` |
+| 07 – Vòng đời Booking | 08–09, 17, 20 | `src/app/api/bookings/[id]/status/route.ts:9–74`; `src/components/bookings-list.tsx:19–35`; `src/components/mentor-sessions-dashboard.tsx:65–84`; `prisma/schema.prisma:151–157,196–217`; `prisma/migrations/20261027152032_booking_foundation/migration.sql:20–35` |
+| 08 – Trình tự đăng ký/duyệt | 01, 13–14, 18, 22 | `src/app/api/auth/register/route.ts:9–34`; `src/lib/auth.ts:15–19`; `src/app/api/mentor/evidence/route.ts:15–34`; `src/app/api/onboarding/mentor/route.ts:15–29`; `src/app/api/admin/mentor-approvals/[id]/route.ts:24–58`; `prisma/schema.prisma:36–90,297–309` |
+| 09 – Trình tự Matching/Groq | 05–06, 24 | `src/components/ai-matching-analysis.tsx:30–53,82–95`; `src/app/api/mentors/recommendations/route.ts:27–86`; `src/app/api/ai/mentor-matching/route.ts:46–173`; `src/lib/ai-provider.ts:45–116`; `prisma/schema.prisma:243–277` |
+| 10 – Trình tự kết nối/đặt lịch | 07–08, 16 | `src/components/booking-form.tsx:151–185`; `src/app/api/connections/route.ts:14–30`; `src/app/api/booking-intents/route.ts:45–73`; `src/app/api/bookings/batch/route.ts:48–104`; `src/app/api/connections/[id]/route.ts:23–74`; `prisma/schema.prisma:134–149,196–217,279–295` |
+
+`package.json:11–35` và `prisma/schema.prisma:1–8` mô tả nền tảng Next.js, React, Prisma và PostgreSQL của bản mô hình. Các thông điệp SQL trong sơ đồ tuần tự biểu diễn ý nghĩa đọc/ghi qua Prisma, ở mức phân tích hệ thống.
