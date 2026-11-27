@@ -29,8 +29,7 @@ export async function POST(request: Request) {
   const fileName = file.name.replace(/[\\/\x00-\x1f]/g, "_").slice(0, 255);
   await prisma.$transaction(async tx => {
     await tx.mentorEvidence.upsert({ where: { userId: user.id }, create: { userId: user.id, fileName, mimeType: mime, content: bytes }, update: { fileName, mimeType: mime, content: bytes } });
-    const priorIntake = await tx.mentorIntake.findUnique({ where: { userId: user.id }, select: { id: true } });
-    if (priorIntake) await tx.mentorProfile.update({ where: { userId: user.id }, data: { approvalStatus: "PENDING" } });
+    // Trạng thái xét duyệt chỉ chuyển về PENDING khi người dùng lưu toàn bộ hồ sơ hợp lệ qua PUT /api/onboarding/mentor.
   });
   return NextResponse.json({ ok: true, evidence: { fileName, mimeType: mime } });
 }

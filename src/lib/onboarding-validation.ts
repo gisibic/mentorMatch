@@ -9,7 +9,7 @@ export const mentorIntakeSchema = z.object({
   institution: z.string().trim().max(160).nullable().optional(),
   major: z.string().trim().max(160).nullable().optional(),
   degreeNote: z.string().trim().max(500).optional().default(""),
-  englishEvidence: z.string().trim().max(500).optional().default(""),
+  englishEvidence: z.string({ error: "Vui lòng mô tả chứng chỉ hoặc kinh nghiệm." }).trim().min(1, "Vui lòng nhập mô tả chứng chỉ hoặc kinh nghiệm.").max(500, "Mô tả tối đa 500 ký tự."),
   skills: checked(values(SKILLS)), focusAreas: checked(values(AREAS)),
   teachingLevels: checked([...LEVELS]), teachingStyles: checked(values(STYLES)),
   introduction: z.string().trim().min(30).max(1500),

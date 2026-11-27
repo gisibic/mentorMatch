@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { requireCompletedMentee } from "@/lib/mentee-onboarding";
+import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Welcome, Stats, DashboardLinks, PortalLoading } from "@/components/dashboard/dashboard-ui";
 
@@ -8,7 +8,7 @@ export default function DashboardPage() {
 }
 
 async function DashboardContent() {
-  const user = await requireCompletedMentee();
+  const user = await requireRole("MENTEE");
   const [accepted, pending, other] = await Promise.all([
     prisma.connectionRequest.count({ where: { menteeId: user.id, status: "ACCEPTED" } }),
     prisma.connectionRequest.count({ where: { menteeId: user.id, status: "PENDING" } }),
@@ -23,10 +23,12 @@ async function DashboardContent() {
     ]} />
     <DashboardLinks title="Các chức năng của bạn" description="Nhấn vào một mục để đến đúng màn hình đã triển khai." items={[
       { label: 'Hồ sơ học tập', href: '/mentee/onboarding', description: 'Khai báo trình độ và mục tiêu', icon: '◫' },
-{ label: 'Tìm Mentor', href: '/mentee/discover', description: 'Tìm Mentor theo kỹ năng và mục tiêu học tập', icon: '⌕' },
-{ label: 'Gợi ý phù hợp', href: '/mentee/recommendations', description: 'Mentor Matching Top 5', icon: '✦' },
+{ label: 'Tìm Mentor', href: '/mentee/discover', description: 'Khám phá chuyên môn và bảng giá', icon: '⌕' },
+{ label: 'Gợi ý phù hợp', href: '/mentee/recommendations', description: 'Mentor Matching Top 5 và phân tích AI', icon: '✦' },
+{ label: 'Lộ trình học AI', href: '/mentee/roadmap', description: 'Tạo và theo dõi mục tiêu từng tuần với Groq', icon: '◉' },
 { label: 'Kết nối của tôi', href: '/mentee/connections', description: 'Xem yêu cầu kết nối', icon: '⇄' },
-{ label: 'Lịch đã đặt', href: '/mentee/bookings', description: 'Xem các buổi học đã xác nhận', icon: '▦' }
+{ label: 'Lịch đã đặt', href: '/mentee/bookings', description: 'Kiểm tra các đơn đang chờ', icon: '▦' }
     ]}/>
+
   </div>;
 }

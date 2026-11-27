@@ -33,7 +33,7 @@ async function MentorsContent() {
     skills: u.mentorIntake?.skills ?? [],
   }));
   return <main className="space-y-5">
-    <Link href="/admin/dashboard" className="inline-flex text-[15px] font-semibold text-blue-700 hover:underline">← Tổng quan Admin</Link>
+    <Link href="/admin/dashboard" className="inline-flex text-[15px] font-semibold text-[#6245B9] hover:text-[#4D339D] hover:underline">← Tổng quan Admin</Link>
     <AdminUserDirectory role="MENTOR" users={data} />
   </main>;
 }

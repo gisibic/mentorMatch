@@ -12,7 +12,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const user = await currentUser();
-  if (!user || !["MENTEE", "MENTOR"].includes(user.role)) return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
+  if (!user || !["MENTEE", "MENTOR", "ADMIN"].includes(user.role)) return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
   let avatarDataUrl: string | null;
   try {
     const form = await request.formData();
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const user = await currentUser();
-  if (!user || !["MENTEE", "MENTOR"].includes(user.role)) return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
+  if (!user || !["MENTEE", "MENTOR", "ADMIN"].includes(user.role)) return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
   await prisma.user.update({ where: { id: user.id }, data: { avatarDataUrl: null } });
   return NextResponse.json({ ok: true });
 }

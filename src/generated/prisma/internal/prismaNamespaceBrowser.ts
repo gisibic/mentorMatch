@@ -66,7 +66,10 @@ export const ModelName = {
   MentorIntake: 'MentorIntake',
   MenteeIntake: 'MenteeIntake',
   PendingBookingIntent: 'PendingBookingIntent',
-  MentorEvidence: 'MentorEvidence'
+  MentorEvidence: 'MentorEvidence',
+  LearningRoadmap: 'LearningRoadmap',
+  RoadmapWeek: 'RoadmapWeek',
+  AiChatMessage: 'AiChatMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -296,6 +299,47 @@ export const MentorEvidenceScalarFieldEnum = {
 } as const
 
 export type MentorEvidenceScalarFieldEnum = (typeof MentorEvidenceScalarFieldEnum)[keyof typeof MentorEvidenceScalarFieldEnum]
+
+
+export const LearningRoadmapScalarFieldEnum = {
+  id: 'id',
+  menteeId: 'menteeId',
+  title: 'title',
+  overview: 'overview',
+  durationWeeks: 'durationWeeks',
+  source: 'source',
+  profileHash: 'profileHash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LearningRoadmapScalarFieldEnum = (typeof LearningRoadmapScalarFieldEnum)[keyof typeof LearningRoadmapScalarFieldEnum]
+
+
+export const RoadmapWeekScalarFieldEnum = {
+  id: 'id',
+  roadmapId: 'roadmapId',
+  weekNumber: 'weekNumber',
+  title: 'title',
+  objective: 'objective',
+  activities: 'activities',
+  completedAt: 'completedAt',
+  bookingId: 'bookingId',
+  createdAt: 'createdAt'
+} as const
+
+export type RoadmapWeekScalarFieldEnum = (typeof RoadmapWeekScalarFieldEnum)[keyof typeof RoadmapWeekScalarFieldEnum]
+
+
+export const AiChatMessageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type AiChatMessageScalarFieldEnum = (typeof AiChatMessageScalarFieldEnum)[keyof typeof AiChatMessageScalarFieldEnum]
 
 
 export const SortOrder = {

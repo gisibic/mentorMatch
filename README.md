@@ -1,15 +1,28 @@
-# MentorMatch Phase 9.5 – Lavender Readability System
+# MentorMatch – Phase 10.1.3 · Admin Profile
 
-Bản cập nhật giao diện toàn hệ thống: tăng tương phản chữ phụ, chuẩn hóa cỡ chữ ở nội dung/nhãn/menu, cải thiện cấp bậc thông tin và card.
+Thêm trang `/admin/profile` đồng bộ với giao diện Lavender.
+
+## Các file
+- `src/app/admin/profile/page.tsx`: route riêng, yêu cầu đăng nhập vai trò ADMIN.
+- `src/components/admin-profile-editor.tsx`: chỉnh họ tên, avatar, đổi mật khẩu.
+- `src/app/api/admin/profile/route.ts`: GET/PATCH thông tin và PUT đổi mật khẩu có kiểm tra mật khẩu cũ.
+- `src/app/api/avatar/route.ts`: cho phép vai trò ADMIN dùng API avatar hiện có (POST/DELETE).
+- `src/components/dashboard/portal-shell.tsx`: thêm mục **Hồ sơ Admin** vào menu. File xuất phát từ Phase 10.1.1, vẫn giữ liên kết AI Chat/Learning Roadmap của Mentee.
 
 ## Cài đặt
-1. Sao lưu thư mục `src` hiện tại.
-2. Giải nén ZIP và chép thư mục `src` vào `C:\Users\DELL\mentormatch`, chỉ thay các file trùng.
-3. Chạy `npx tsc --noEmit`, tiếp theo `npm run dev`.
-4. Kiểm tra tất cả khu vực Public/Auth/Mentee/Mentor/Admin trên desktop và mobile.
+1. Sao lưu các file trùng tên trước khi chép.
+2. Giải nén ZIP, chép thư mục `src` vào thư mục gốc MentorMatch.
+3. Chạy `npx tsc --noEmit` và `npm run dev`.
+4. Đăng nhập Admin, mở `http://localhost:3000/admin/profile`.
 
-## Lưu ý
-- Chỉ thay UI/CSS; không thay Prisma Schema, migrations, API hoặc nghiệp vụ.
-- Không reset hoặc seed database.
-- Cần kiểm thử tích hợp trên máy đang chạy Next.js/PostgreSQL; việc transpile thành công không tương đương với test E2E.
-- File patch được xây dựng từ source gần nhất của Phase 9.4.1; nếu máy đã có sửa đổi UI mới hơn, sao lưu/diff trước khi ghi đè.
+**Không cần Prisma migration, cập nhật env hoặc seed lại dữ liệu.**
+
+## Kiểm tra
+- Admin truy cập được trang, Mentor/Mentee không chỉnh hồ sơ Admin.
+- Đổi họ tên hiển thị lại trong sidebar/header sau khi lưu.
+- Avatar tải JPG/PNG/WebP tối đa 512KB; có thể đổi và xóa.
+- Email chỉ đọc, không cho sửa tại đây.
+- Đổi mật khẩu yêu cầu đúng mật khẩu hiện tại, ít nhất 8 ký tự, xác nhận trùng khớp.
+- Đăng xuất và đăng nhập bằng mật khẩu mới.
+
+**Giới hạn:** Bản vá đã kiểm tra parse cú pháp TS/TSX và ZIP. Chưa chạy typecheck toàn bộ project hoặc kiểm thử database local của người dùng.

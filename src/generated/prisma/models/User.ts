@@ -223,6 +223,8 @@ export type UserWhereInput = {
   mentorIntake?: Prisma.XOR<Prisma.MentorIntakeNullableScalarRelationFilter, Prisma.MentorIntakeWhereInput> | null
   menteeIntake?: Prisma.XOR<Prisma.MenteeIntakeNullableScalarRelationFilter, Prisma.MenteeIntakeWhereInput> | null
   mentorEvidence?: Prisma.XOR<Prisma.MentorEvidenceNullableScalarRelationFilter, Prisma.MentorEvidenceWhereInput> | null
+  learningRoadmap?: Prisma.XOR<Prisma.LearningRoadmapNullableScalarRelationFilter, Prisma.LearningRoadmapWhereInput> | null
+  aiChatMessages?: Prisma.AiChatMessageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -244,6 +246,8 @@ export type UserOrderByWithRelationInput = {
   mentorIntake?: Prisma.MentorIntakeOrderByWithRelationInput
   menteeIntake?: Prisma.MenteeIntakeOrderByWithRelationInput
   mentorEvidence?: Prisma.MentorEvidenceOrderByWithRelationInput
+  learningRoadmap?: Prisma.LearningRoadmapOrderByWithRelationInput
+  aiChatMessages?: Prisma.AiChatMessageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -268,6 +272,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   mentorIntake?: Prisma.XOR<Prisma.MentorIntakeNullableScalarRelationFilter, Prisma.MentorIntakeWhereInput> | null
   menteeIntake?: Prisma.XOR<Prisma.MenteeIntakeNullableScalarRelationFilter, Prisma.MenteeIntakeWhereInput> | null
   mentorEvidence?: Prisma.XOR<Prisma.MentorEvidenceNullableScalarRelationFilter, Prisma.MentorEvidenceWhereInput> | null
+  learningRoadmap?: Prisma.XOR<Prisma.LearningRoadmapNullableScalarRelationFilter, Prisma.LearningRoadmapWhereInput> | null
+  aiChatMessages?: Prisma.AiChatMessageListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -319,6 +325,8 @@ export type UserCreateInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -340,6 +348,8 @@ export type UserUncheckedCreateInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -361,6 +371,8 @@ export type UserUpdateInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -382,6 +394,8 @@ export type UserUncheckedUpdateInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -607,6 +621,34 @@ export type UserUpdateOneRequiredWithoutMentorEvidenceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMentorEvidenceInput, Prisma.UserUpdateWithoutMentorEvidenceInput>, Prisma.UserUncheckedUpdateWithoutMentorEvidenceInput>
 }
 
+export type UserCreateNestedOneWithoutLearningRoadmapInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLearningRoadmapInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLearningRoadmapNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLearningRoadmapInput
+  upsert?: Prisma.UserUpsertWithoutLearningRoadmapInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLearningRoadmapInput, Prisma.UserUpdateWithoutLearningRoadmapInput>, Prisma.UserUncheckedUpdateWithoutLearningRoadmapInput>
+}
+
+export type UserCreateNestedOneWithoutAiChatMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiChatMessagesInput, Prisma.UserUncheckedCreateWithoutAiChatMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiChatMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAiChatMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiChatMessagesInput, Prisma.UserUncheckedCreateWithoutAiChatMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiChatMessagesInput
+  upsert?: Prisma.UserUpsertWithoutAiChatMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiChatMessagesInput, Prisma.UserUpdateWithoutAiChatMessagesInput>, Prisma.UserUncheckedUpdateWithoutAiChatMessagesInput>
+}
+
 export type UserCreateWithoutMenteeInput = {
   id?: string
   email: string
@@ -625,6 +667,8 @@ export type UserCreateWithoutMenteeInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeInput = {
@@ -645,6 +689,8 @@ export type UserUncheckedCreateWithoutMenteeInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeInput = {
@@ -681,6 +727,8 @@ export type UserUpdateWithoutMenteeInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeInput = {
@@ -701,6 +749,8 @@ export type UserUncheckedUpdateWithoutMenteeInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorInput = {
@@ -721,6 +771,8 @@ export type UserCreateWithoutMentorInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorInput = {
@@ -741,6 +793,8 @@ export type UserUncheckedCreateWithoutMentorInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorInput = {
@@ -777,6 +831,8 @@ export type UserUpdateWithoutMentorInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorInput = {
@@ -797,6 +853,8 @@ export type UserUncheckedUpdateWithoutMentorInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentRequestsInput = {
@@ -817,6 +875,8 @@ export type UserCreateWithoutSentRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentRequestsInput = {
@@ -837,6 +897,8 @@ export type UserUncheckedCreateWithoutSentRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentRequestsInput = {
@@ -862,6 +924,8 @@ export type UserCreateWithoutReceivedRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedRequestsInput = {
@@ -882,6 +946,8 @@ export type UserUncheckedCreateWithoutReceivedRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedRequestsInput = {
@@ -918,6 +984,8 @@ export type UserUpdateWithoutSentRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentRequestsInput = {
@@ -938,6 +1006,8 @@ export type UserUncheckedUpdateWithoutSentRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReceivedRequestsInput = {
@@ -969,6 +1039,8 @@ export type UserUpdateWithoutReceivedRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
@@ -989,6 +1061,8 @@ export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMenteeBookingsInput = {
@@ -1009,6 +1083,8 @@ export type UserCreateWithoutMenteeBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeBookingsInput = {
@@ -1029,6 +1105,8 @@ export type UserUncheckedCreateWithoutMenteeBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeBookingsInput = {
@@ -1054,6 +1132,8 @@ export type UserCreateWithoutMentorBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorBookingsInput = {
@@ -1074,6 +1154,8 @@ export type UserUncheckedCreateWithoutMentorBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorBookingsInput = {
@@ -1110,6 +1192,8 @@ export type UserUpdateWithoutMenteeBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
@@ -1130,6 +1214,8 @@ export type UserUncheckedUpdateWithoutMenteeBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutMentorBookingsInput = {
@@ -1161,6 +1247,8 @@ export type UserUpdateWithoutMentorBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorBookingsInput = {
@@ -1181,6 +1269,8 @@ export type UserUncheckedUpdateWithoutMentorBookingsInput = {
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorIntakeInput = {
@@ -1201,6 +1291,8 @@ export type UserCreateWithoutMentorIntakeInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorIntakeInput = {
@@ -1221,6 +1313,8 @@ export type UserUncheckedCreateWithoutMentorIntakeInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorIntakeInput = {
@@ -1257,6 +1351,8 @@ export type UserUpdateWithoutMentorIntakeInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorIntakeInput = {
@@ -1277,6 +1373,8 @@ export type UserUncheckedUpdateWithoutMentorIntakeInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMenteeIntakeInput = {
@@ -1297,6 +1395,8 @@ export type UserCreateWithoutMenteeIntakeInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMenteeIntakeInput = {
@@ -1317,6 +1417,8 @@ export type UserUncheckedCreateWithoutMenteeIntakeInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMenteeIntakeInput = {
@@ -1353,6 +1455,8 @@ export type UserUpdateWithoutMenteeIntakeInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMenteeIntakeInput = {
@@ -1373,6 +1477,8 @@ export type UserUncheckedUpdateWithoutMenteeIntakeInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMentorEvidenceInput = {
@@ -1393,6 +1499,8 @@ export type UserCreateWithoutMentorEvidenceInput = {
   mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMentorEvidenceInput = {
@@ -1413,6 +1521,8 @@ export type UserUncheckedCreateWithoutMentorEvidenceInput = {
   mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
   mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMentorEvidenceInput = {
@@ -1449,6 +1559,8 @@ export type UserUpdateWithoutMentorEvidenceInput = {
   mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorEvidenceInput = {
@@ -1469,6 +1581,216 @@ export type UserUncheckedUpdateWithoutMentorEvidenceInput = {
   mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
   mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
   menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLearningRoadmapInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  avatarDataUrl?: string | null
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  aiChatMessages?: Prisma.AiChatMessageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLearningRoadmapInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  avatarDataUrl?: string | null
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileUncheckedCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileUncheckedCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLearningRoadmapInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapInput>
+}
+
+export type UserUpsertWithoutLearningRoadmapInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLearningRoadmapInput, Prisma.UserUncheckedUpdateWithoutLearningRoadmapInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLearningRoadmapInput, Prisma.UserUncheckedCreateWithoutLearningRoadmapInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLearningRoadmapInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLearningRoadmapInput, Prisma.UserUncheckedUpdateWithoutLearningRoadmapInput>
+}
+
+export type UserUpdateWithoutLearningRoadmapInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLearningRoadmapInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUncheckedUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  aiChatMessages?: Prisma.AiChatMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAiChatMessagesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  avatarDataUrl?: string | null
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapCreateNestedOneWithoutMenteeInput
+}
+
+export type UserUncheckedCreateWithoutAiChatMessagesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  avatarDataUrl?: string | null
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee?: Prisma.MenteeProfileUncheckedCreateNestedOneWithoutUserInput
+  mentor?: Prisma.MentorProfileUncheckedCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMenteeInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedCreateNestedManyWithoutMentorInput
+  menteeBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMenteeInput
+  mentorBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMentorInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedCreateNestedOneWithoutUserInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedCreateNestedOneWithoutUserInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedCreateNestedOneWithoutUserInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedCreateNestedOneWithoutMenteeInput
+}
+
+export type UserCreateOrConnectWithoutAiChatMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiChatMessagesInput, Prisma.UserUncheckedCreateWithoutAiChatMessagesInput>
+}
+
+export type UserUpsertWithoutAiChatMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiChatMessagesInput, Prisma.UserUncheckedUpdateWithoutAiChatMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiChatMessagesInput, Prisma.UserUncheckedCreateWithoutAiChatMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiChatMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiChatMessagesInput, Prisma.UserUncheckedUpdateWithoutAiChatMessagesInput>
+}
+
+export type UserUpdateWithoutAiChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUpdateOneWithoutMenteeNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarDataUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.MenteeProfileUncheckedUpdateOneWithoutUserNestedInput
+  mentor?: Prisma.MentorProfileUncheckedUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMenteeNestedInput
+  receivedRequests?: Prisma.ConnectionRequestUncheckedUpdateManyWithoutMentorNestedInput
+  menteeBookings?: Prisma.BookingUncheckedUpdateManyWithoutMenteeNestedInput
+  mentorBookings?: Prisma.BookingUncheckedUpdateManyWithoutMentorNestedInput
+  mentorIntake?: Prisma.MentorIntakeUncheckedUpdateOneWithoutUserNestedInput
+  menteeIntake?: Prisma.MenteeIntakeUncheckedUpdateOneWithoutUserNestedInput
+  mentorEvidence?: Prisma.MentorEvidenceUncheckedUpdateOneWithoutUserNestedInput
+  learningRoadmap?: Prisma.LearningRoadmapUncheckedUpdateOneWithoutMenteeNestedInput
 }
 
 
@@ -1481,6 +1803,7 @@ export type UserCountOutputType = {
   receivedRequests: number
   menteeBookings: number
   mentorBookings: number
+  aiChatMessages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1488,6 +1811,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   receivedRequests?: boolean | UserCountOutputTypeCountReceivedRequestsArgs
   menteeBookings?: boolean | UserCountOutputTypeCountMenteeBookingsArgs
   mentorBookings?: boolean | UserCountOutputTypeCountMentorBookingsArgs
+  aiChatMessages?: boolean | UserCountOutputTypeCountAiChatMessagesArgs
 }
 
 /**
@@ -1528,6 +1852,13 @@ export type UserCountOutputTypeCountMentorBookingsArgs<ExtArgs extends runtime.T
   where?: Prisma.BookingWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiChatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AiChatMessageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1548,6 +1879,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   mentorIntake?: boolean | Prisma.User$mentorIntakeArgs<ExtArgs>
   menteeIntake?: boolean | Prisma.User$menteeIntakeArgs<ExtArgs>
   mentorEvidence?: boolean | Prisma.User$mentorEvidenceArgs<ExtArgs>
+  learningRoadmap?: boolean | Prisma.User$learningRoadmapArgs<ExtArgs>
+  aiChatMessages?: boolean | Prisma.User$aiChatMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1598,6 +1931,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   mentorIntake?: boolean | Prisma.User$mentorIntakeArgs<ExtArgs>
   menteeIntake?: boolean | Prisma.User$menteeIntakeArgs<ExtArgs>
   mentorEvidence?: boolean | Prisma.User$mentorEvidenceArgs<ExtArgs>
+  learningRoadmap?: boolean | Prisma.User$learningRoadmapArgs<ExtArgs>
+  aiChatMessages?: boolean | Prisma.User$aiChatMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1615,6 +1950,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     mentorIntake: Prisma.$MentorIntakePayload<ExtArgs> | null
     menteeIntake: Prisma.$MenteeIntakePayload<ExtArgs> | null
     mentorEvidence: Prisma.$MentorEvidencePayload<ExtArgs> | null
+    learningRoadmap: Prisma.$LearningRoadmapPayload<ExtArgs> | null
+    aiChatMessages: Prisma.$AiChatMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2029,6 +2366,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   mentorIntake<T extends Prisma.User$mentorIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorIntakeArgs<ExtArgs>>): Prisma.Prisma__MentorIntakeClient<runtime.Types.Result.GetResult<Prisma.$MentorIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   menteeIntake<T extends Prisma.User$menteeIntakeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$menteeIntakeArgs<ExtArgs>>): Prisma.Prisma__MenteeIntakeClient<runtime.Types.Result.GetResult<Prisma.$MenteeIntakePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   mentorEvidence<T extends Prisma.User$mentorEvidenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mentorEvidenceArgs<ExtArgs>>): Prisma.Prisma__MentorEvidenceClient<runtime.Types.Result.GetResult<Prisma.$MentorEvidencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  learningRoadmap<T extends Prisma.User$learningRoadmapArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningRoadmapArgs<ExtArgs>>): Prisma.Prisma__LearningRoadmapClient<runtime.Types.Result.GetResult<Prisma.$LearningRoadmapPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  aiChatMessages<T extends Prisma.User$aiChatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2648,6 +2987,49 @@ export type User$mentorEvidenceArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.MentorEvidenceInclude<ExtArgs> | null
   where?: Prisma.MentorEvidenceWhereInput
+}
+
+/**
+ * User.learningRoadmap
+ */
+export type User$learningRoadmapArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LearningRoadmap
+   */
+  select?: Prisma.LearningRoadmapSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LearningRoadmap
+   */
+  omit?: Prisma.LearningRoadmapOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LearningRoadmapInclude<ExtArgs> | null
+  where?: Prisma.LearningRoadmapWhereInput
+}
+
+/**
+ * User.aiChatMessages
+ */
+export type User$aiChatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AiChatMessage
+   */
+  select?: Prisma.AiChatMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AiChatMessage
+   */
+  omit?: Prisma.AiChatMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AiChatMessageInclude<ExtArgs> | null
+  where?: Prisma.AiChatMessageWhereInput
+  orderBy?: Prisma.AiChatMessageOrderByWithRelationInput | Prisma.AiChatMessageOrderByWithRelationInput[]
+  cursor?: Prisma.AiChatMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AiChatMessageScalarFieldEnum | Prisma.AiChatMessageScalarFieldEnum[]
 }
 
 /**

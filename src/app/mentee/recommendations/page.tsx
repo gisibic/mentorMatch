@@ -1,12 +1,5 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { requireCompletedMentee } from "@/lib/mentee-onboarding";
+import { requireRole } from "@/lib/auth";
 import { MentorDiscovery } from "@/components/mentor-discovery";
-export default function Page() { return <Suspense fallback={<div className="mm-card p-8 text-[#776894]">Đang tải dữ liệu...</div>}><Content /></Suspense>; }
-async function Content() { await requireCompletedMentee(); return <main className="mx-auto max-w-[1200px] space-y-6 pb-14 text-[#302742]">
-  <header className="relative overflow-hidden rounded-[26px] border border-[#E7DFF7] bg-gradient-to-r from-[#F0EBFF] via-[#F8F6FF] to-white px-6 py-8 sm:px-9 sm:py-10">
-    <div aria-hidden="true" className="absolute -right-16 -top-24 size-64 rounded-full border-[48px] border-[#E1D5FC]/50" />
-    <div className="relative"><p className="text-[13px] font-bold uppercase tracking-[.14em] text-[#7356D8]">PERSONALIZED MATCHING</p><h1 className="mt-3 text-[28px] font-bold leading-snug sm:text-[36px]">Gợi ý Mentor phù hợp</h1><p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#736582]">Top 5 Mentor được xếp hạng theo mức độ tương đồng giữa kỹ năng, mục tiêu, trình độ và phong cách học của bạn.</p></div>
-  </header>
-  <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-[15px] text-[#746A86]">Điểm Matching là gợi ý tham khảo, không phải đánh giá chất lượng Mentor.</p><Link className="mm-btn-secondary text-[15px]" href="/mentee/onboarding">Cập nhật hồ sơ học tập</Link></div><MentorDiscovery recommended />
-</main>; }
+export default function Page(){return <Suspense fallback={<div className="p-8 text-[#615773]">Đang tải gợi ý...</div>}><Content/></Suspense>}
+async function Content(){await requireRole("MENTEE");return <main className="mx-auto max-w-6xl space-y-6 pb-12"><div className="rounded-[26px] border border-[#DBCEF7] bg-gradient-to-r from-[#EEE8FF] via-[#F8F5FF] to-white p-6 text-[#241D37] shadow-[0_16px_36px_rgba(115,86,216,.10)] sm:p-9"><span className="text-xs font-bold uppercase tracking-widest text-[#694CC4]">✦ AI-ASSISTED MATCHING</span><h1 className="mt-3 text-3xl font-extrabold">Mentor phù hợp với bạn</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-[#514660]">Xem Top 5 Mentor theo điểm Matching và phân tích cá nhân hóa về điểm mạnh, điều cần cân nhắc và gợi ý buổi học đầu tiên. Điểm xếp hạng không do AI thay đổi.</p></div><MentorDiscovery recommended/></main>}

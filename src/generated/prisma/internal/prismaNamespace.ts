@@ -412,7 +412,10 @@ export const ModelName = {
   MentorIntake: 'MentorIntake',
   MenteeIntake: 'MenteeIntake',
   PendingBookingIntent: 'PendingBookingIntent',
-  MentorEvidence: 'MentorEvidence'
+  MentorEvidence: 'MentorEvidence',
+  LearningRoadmap: 'LearningRoadmap',
+  RoadmapWeek: 'RoadmapWeek',
+  AiChatMessage: 'AiChatMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "menteeProfile" | "mentorProfile" | "topic" | "mentorTopic" | "mentorPricing" | "connectionRequest" | "mentorAvailability" | "mentorDateAvailability" | "booking" | "paymentOrder" | "paymentOrderItem" | "mentorIntake" | "menteeIntake" | "pendingBookingIntent" | "mentorEvidence"
+    modelProps: "user" | "menteeProfile" | "mentorProfile" | "topic" | "mentorTopic" | "mentorPricing" | "connectionRequest" | "mentorAvailability" | "mentorDateAvailability" | "booking" | "paymentOrder" | "paymentOrderItem" | "mentorIntake" | "menteeIntake" | "pendingBookingIntent" | "mentorEvidence" | "learningRoadmap" | "roadmapWeek" | "aiChatMessage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1616,6 +1619,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LearningRoadmap: {
+      payload: Prisma.$LearningRoadmapPayload<ExtArgs>
+      fields: Prisma.LearningRoadmapFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LearningRoadmapFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LearningRoadmapFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>
+        }
+        findFirst: {
+          args: Prisma.LearningRoadmapFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LearningRoadmapFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>
+        }
+        findMany: {
+          args: Prisma.LearningRoadmapFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>[]
+        }
+        create: {
+          args: Prisma.LearningRoadmapCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>
+        }
+        createMany: {
+          args: Prisma.LearningRoadmapCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LearningRoadmapCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>[]
+        }
+        delete: {
+          args: Prisma.LearningRoadmapDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>
+        }
+        update: {
+          args: Prisma.LearningRoadmapUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>
+        }
+        deleteMany: {
+          args: Prisma.LearningRoadmapDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LearningRoadmapUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LearningRoadmapUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>[]
+        }
+        upsert: {
+          args: Prisma.LearningRoadmapUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningRoadmapPayload>
+        }
+        aggregate: {
+          args: Prisma.LearningRoadmapAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLearningRoadmap>
+        }
+        groupBy: {
+          args: Prisma.LearningRoadmapGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningRoadmapGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LearningRoadmapCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningRoadmapCountAggregateOutputType> | number
+        }
+      }
+    }
+    RoadmapWeek: {
+      payload: Prisma.$RoadmapWeekPayload<ExtArgs>
+      fields: Prisma.RoadmapWeekFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RoadmapWeekFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RoadmapWeekFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>
+        }
+        findFirst: {
+          args: Prisma.RoadmapWeekFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RoadmapWeekFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>
+        }
+        findMany: {
+          args: Prisma.RoadmapWeekFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>[]
+        }
+        create: {
+          args: Prisma.RoadmapWeekCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>
+        }
+        createMany: {
+          args: Prisma.RoadmapWeekCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RoadmapWeekCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>[]
+        }
+        delete: {
+          args: Prisma.RoadmapWeekDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>
+        }
+        update: {
+          args: Prisma.RoadmapWeekUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>
+        }
+        deleteMany: {
+          args: Prisma.RoadmapWeekDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RoadmapWeekUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RoadmapWeekUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>[]
+        }
+        upsert: {
+          args: Prisma.RoadmapWeekUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RoadmapWeekPayload>
+        }
+        aggregate: {
+          args: Prisma.RoadmapWeekAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRoadmapWeek>
+        }
+        groupBy: {
+          args: Prisma.RoadmapWeekGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RoadmapWeekGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RoadmapWeekCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RoadmapWeekCountAggregateOutputType> | number
+        }
+      }
+    }
+    AiChatMessage: {
+      payload: Prisma.$AiChatMessagePayload<ExtArgs>
+      fields: Prisma.AiChatMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AiChatMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AiChatMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.AiChatMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AiChatMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>
+        }
+        findMany: {
+          args: Prisma.AiChatMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>[]
+        }
+        create: {
+          args: Prisma.AiChatMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>
+        }
+        createMany: {
+          args: Prisma.AiChatMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AiChatMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.AiChatMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>
+        }
+        update: {
+          args: Prisma.AiChatMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.AiChatMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AiChatMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AiChatMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.AiChatMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AiChatMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.AiChatMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAiChatMessage>
+        }
+        groupBy: {
+          args: Prisma.AiChatMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiChatMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AiChatMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AiChatMessageCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1866,6 +2091,47 @@ export const MentorEvidenceScalarFieldEnum = {
 } as const
 
 export type MentorEvidenceScalarFieldEnum = (typeof MentorEvidenceScalarFieldEnum)[keyof typeof MentorEvidenceScalarFieldEnum]
+
+
+export const LearningRoadmapScalarFieldEnum = {
+  id: 'id',
+  menteeId: 'menteeId',
+  title: 'title',
+  overview: 'overview',
+  durationWeeks: 'durationWeeks',
+  source: 'source',
+  profileHash: 'profileHash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LearningRoadmapScalarFieldEnum = (typeof LearningRoadmapScalarFieldEnum)[keyof typeof LearningRoadmapScalarFieldEnum]
+
+
+export const RoadmapWeekScalarFieldEnum = {
+  id: 'id',
+  roadmapId: 'roadmapId',
+  weekNumber: 'weekNumber',
+  title: 'title',
+  objective: 'objective',
+  activities: 'activities',
+  completedAt: 'completedAt',
+  bookingId: 'bookingId',
+  createdAt: 'createdAt'
+} as const
+
+export type RoadmapWeekScalarFieldEnum = (typeof RoadmapWeekScalarFieldEnum)[keyof typeof RoadmapWeekScalarFieldEnum]
+
+
+export const AiChatMessageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type AiChatMessageScalarFieldEnum = (typeof AiChatMessageScalarFieldEnum)[keyof typeof AiChatMessageScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2269,6 +2535,9 @@ export type GlobalOmitConfig = {
   menteeIntake?: Prisma.MenteeIntakeOmit
   pendingBookingIntent?: Prisma.PendingBookingIntentOmit
   mentorEvidence?: Prisma.MentorEvidenceOmit
+  learningRoadmap?: Prisma.LearningRoadmapOmit
+  roadmapWeek?: Prisma.RoadmapWeekOmit
+  aiChatMessage?: Prisma.AiChatMessageOmit
 }
 
 /* Types for Logging */

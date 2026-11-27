@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AIMatchingAnalysis } from "@/components/ai-matching-analysis";
 
 type Mentor = {
   id: string; name: string; bio: string; experienceYears: number;
@@ -80,18 +81,72 @@ export function MentorDiscovery({ recommended = false }: { recommended?: boolean
       </div>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-[15px] font-semibold text-[#6B5C82]">{loading?"Đang tải Mentor...":recommended?`${mentors.length} Mentor trong Top 5 gợi ý`:`${total} Mentor phù hợp bộ lọc`}</p><button type="button" onClick={()=>setRefresh(v=>v+1)} className="text-[15px] font-semibold text-[#7356D8] hover:underline">↻ Tải lại danh sách</button></div>
-    {loading&&<div className="grid gap-4 md:grid-cols-2">{[1,2,3,4].map(i=><div key={i} className="mm-card h-56 animate-pulse bg-[#F7F4FE]"/>)}</div>}
+    {loading&&<div className={`grid gap-4 ${recommended ? "grid-cols-1" : "md:grid-cols-2"}`}>{[1,2,3,4].map(i=><div key={i} className="mm-card h-56 animate-pulse bg-[#F7F4FE]"/>)}</div>}
     {error&&<div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-[15px] text-red-700">{error} <button type="button" className="ml-3 underline" onClick={()=>setRefresh(v=>v+1)}>Thử lại</button></div>}
     {!loading&&!error&&mentors.length===0&&<div className="mm-card space-y-3 p-10 text-center"><h3 className="text-lg font-bold">Chưa tìm thấy Mentor phù hợp</h3><p className="text-[15px] text-[#756A83]">Thử mở rộng bộ lọc hoặc xem toàn bộ Mentor đã duyệt.</p><button type="button" className="mm-btn-secondary text-[15px]" onClick={clearFilters}>Xóa bộ lọc</button></div>}
-    {!loading&&!error&&<div className="grid gap-4 lg:grid-cols-2">{mentors.map(mentor=><article key={mentor.id} className="mm-card flex h-full flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-[#CFC1ED] hover:shadow-[0_18px_42px_rgba(71,45,135,.09)]">
-      <div className="flex items-start justify-between gap-4"><div className="flex min-w-0 items-center gap-3"><div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#EEE7FF] text-xl font-extrabold text-[#7356D8]">{mentor.name?.charAt(0).toUpperCase()||"M"}<img src={`/api/avatars/${mentor.id}`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" onError={e => { e.currentTarget.style.display = "none"; }} /></div><div className="min-w-0"><h3 className="truncate text-lg font-bold text-[#342C46]">{mentor.name}</h3><p className="mt-1 text-[13px] text-[#766A86]">Mentor tiếng Anh · {mentor.experienceYears} năm kinh nghiệm</p></div></div><span className="shrink-0 rounded-full bg-[#EDF8F3] px-3 py-1.5 text-[13px] font-bold text-[#227E54]">✓ Đã duyệt</span></div>
-      <div className="flex flex-wrap gap-2">{mentor.englishLevel&&<span className="rounded-full bg-[#EEE9FC] px-3 py-1.5 text-[13px] font-semibold text-[#6851AD]">CEFR {mentor.englishLevel}</span>}{mentor.teachingLevels?.slice(0,3).map(v=><span key={v} className="rounded-full border border-[#E9E3F3] px-3 py-1.5 text-[13px] text-[#766989]">Dạy {v}</span>)}</div>
-      <p className="line-clamp-3 min-h-[58px] text-[15px] leading-6 text-[#716580]">{mentor.bio||"Mentor sẵn sàng đồng hành và hỗ trợ bạn cải thiện tiếng Anh."}</p>
-      {(mentor.skills?.length??0)>0&&<div className="flex flex-wrap gap-2">{mentor.skills!.slice(0,5).map(v=><span key={v} className="rounded-lg bg-[#F7F4FD] px-2.5 py-1.5 text-[13px] font-medium text-[#655388]">{v}</span>)}</div>}
-      {(mentor.focusAreas?.length??0)>0&&<p className="text-[13px] leading-5 text-[#766A86]">Lĩnh vực: {mentor.focusAreas!.slice(0,3).join(" · ")}</p>}
-      {typeof mentor.score==="number"&&<div className="rounded-xl bg-[#F7F4FD] p-3"><div className="mb-2 flex justify-between text-[15px]"><span className="font-semibold text-[#61507D]">Điểm phù hợp</span><strong className="text-[#7356D8]">{mentor.score}/100</strong></div><div className="h-2 overflow-hidden rounded-full bg-[#E6DDFC]"><div className="h-full rounded-full bg-[#8B70E5]" style={{width:`${Math.max(0,Math.min(100,mentor.score))}%`}}/></div>{mentor.reasons?.length?<p className="mt-2 text-[13px] text-[#766A89]">{mentor.reasons.slice(0,2).join(" · ")}</p>:null}</div>}
-      <div className="mt-auto grid gap-2 border-t border-[#F0EBF7] pt-4 sm:grid-cols-2"><Link href={`/mentors/${mentor.id}`} className="mm-btn-secondary text-center text-[15px]">Xem hồ sơ</Link><Link href={`/mentors/${mentor.id}#dat-lich`} className="mm-btn-primary text-center text-[15px]">Đặt lịch học →</Link></div>
-    </article>)}</div>}
+    {!loading&&!error&&<div className={`grid items-start gap-5 ${recommended ? "grid-cols-1" : "lg:grid-cols-2"}`}>
+      {mentors.map((mentor, index) => (
+        <article
+          key={mentor.id}
+          className="mm-card min-w-0 overflow-hidden rounded-[24px] border border-[#DFD5EF] bg-white shadow-[0_14px_36px_rgba(67,42,112,.08)] transition-shadow hover:border-[#CFBEEC] hover:shadow-[0_20px_44px_rgba(67,42,112,.12)]"
+        >
+          <div className="space-y-5 p-5 sm:p-6 lg:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
+                <div className="relative flex size-[76px] shrink-0 items-center justify-center overflow-hidden rounded-[20px] border border-[#D9CBF2] bg-gradient-to-br from-[#E9E0FF] to-[#F8F4FF] text-2xl font-extrabold text-[#6345BC] shadow-[0_10px_22px_rgba(115,86,216,.13)] sm:size-[88px] sm:rounded-[24px]">
+                  {mentor.name?.charAt(0).toUpperCase() || "M"}
+                  <img src={`/api/avatars/${mentor.id}`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" onError={e => { e.currentTarget.style.display = "none"; }} />
+                </div>
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="min-w-0 break-words text-[20px] font-extrabold leading-tight tracking-[-.02em] text-[#211A34] sm:text-[23px]">{mentor.name}</h3>
+                    {recommended && <span className="rounded-full border border-[#E1D6F6] bg-[#F6F1FF] px-2.5 py-1 text-[11px] font-extrabold text-[#6647B6]">TOP {index+1}</span>}
+                  </div>
+                  <p className="text-[14px] font-medium leading-6 text-[#5D536E]">Mentor tiếng Anh · Đồng hành học tập 1:1</p>
+                  <div className="flex flex-wrap gap-2">
+                    {mentor.englishLevel && <span className="inline-flex items-center rounded-lg border border-[#D6C5F6] bg-[#F0EAFF] px-2.5 py-1 text-[12px] font-extrabold text-[#5E40AD]">CEFR {mentor.englishLevel}</span>}
+                    <span className="inline-flex items-center rounded-lg border border-[#D8E9DD] bg-[#F0FAF3] px-2.5 py-1 text-[12px] font-bold text-[#246C48]">✓ Đã được duyệt</span>
+                  </div>
+                </div>
+              </div>
+              {typeof mentor.score === "number" && (
+                <div className="min-w-[126px] rounded-[17px] border border-[#DAD0F1] bg-gradient-to-br from-[#F3EEFF] to-white px-4 py-3 text-center shadow-[0_8px_20px_rgba(115,86,216,.08)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[.08em] text-[#67578A]">Phù hợp</p>
+                  <p className="mt-0.5 text-[28px] font-black leading-tight tracking-tight text-[#6042B8] tabular-nums">{mentor.score}<span className="text-[14px] font-bold text-[#7C6C9D]">/100</span></p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E5DCF6]"><div className="h-full rounded-full bg-gradient-to-r from-[#7356D8] to-[#B18EF1]" style={{width:`${Math.max(0,Math.min(100,mentor.score))}%`}} /></div>
+                </div>
+              )}
+            </div>
+
+            <p className="text-[15px] leading-7 text-[#494056]">{mentor.bio || "Mentor sẵn sàng đồng hành và hỗ trợ bạn cải thiện tiếng Anh."}</p>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#E5DBF1] bg-[#FBF9FF] p-4">
+                <p className="mb-2.5 flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[.06em] text-[#655481]"><span aria-hidden="true" className="text-lg text-[#7356D8]">✧</span> Kỹ năng nổi bật</p>
+                <div className="flex flex-wrap gap-2">
+                  {mentor.skills?.length ? mentor.skills.slice(0,6).map(v => <span key={v} className="inline-flex rounded-full border border-[#D9C9F4] bg-white px-3 py-1.5 text-[13px] font-bold text-[#6045A3] shadow-[0_3px_8px_rgba(115,86,216,.04)]">{v}</span>) : <span className="text-[13px] text-[#736A80]">Chưa cập nhật kỹ năng</span>}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-[#E5DBF1] bg-[#FBF9FF] p-4">
+                <p className="mb-2.5 flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[.06em] text-[#655481]"><span aria-hidden="true" className="text-lg text-[#7356D8]">◷</span> Kinh nghiệm & trình độ</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-baseline gap-1 rounded-xl border border-[#E2D7F3] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#55436F]"><strong className="text-lg font-extrabold text-[#4C347F]">{Math.max(0, mentor.experienceYears ?? 0)}</strong> năm kinh nghiệm</span>
+                  {mentor.teachingLevels?.slice(0,4).map(v => <span key={v} className="rounded-lg border border-[#DBE5F2] bg-white px-2.5 py-1.5 text-[12px] font-bold text-[#4A607A]">Dạy {v}</span>)}
+                </div>
+              </div>
+            </div>
+            {!!mentor.focusAreas?.length && <div className="flex flex-wrap items-center gap-2 text-[13px] leading-6"><span className="font-extrabold text-[#514368]">Chủ đề thế mạnh:</span>{mentor.focusAreas.slice(0,4).map(v => <span key={v} className="rounded-lg border border-[#E5DEEF] bg-white px-2.5 py-1 font-medium text-[#57496D]">{v}</span>)}</div>}
+            {recommended && !!mentor.reasons?.length && <div className="rounded-xl border border-[#E6DEF1] bg-[#FAF8FE] px-4 py-3 text-[13px] leading-6 text-[#655676]"><span className="font-bold text-[#503B7D]">Tiêu chí Matching: </span>{mentor.reasons.slice(0,3).join(" · ")}</div>}
+          </div>
+
+          {recommended && <div className="min-w-0 border-t border-[#EBE4F4] px-5 py-4 sm:px-6 lg:px-7"><AIMatchingAnalysis key={mentor.id} mentorId={mentor.id} mentorName={mentor.name} /></div>}
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#EBE4F4] bg-[#FCFBFF] px-5 py-4 sm:px-6 lg:px-7">
+            <Link href={`/mentors/${mentor.id}`} className="mm-btn-secondary min-w-[136px] text-center text-[14px]">Xem hồ sơ</Link>
+            <Link href={`/mentors/${mentor.id}#dat-lich`} className="mm-btn-primary min-w-[152px] text-center text-[14px]">Đặt lịch học →</Link>
+          </div>
+        </article>
+      ))}
+    </div>}
     {!recommended&&totalPages>1&&<nav aria-label="Phân trang Mentor" className="flex items-center justify-center gap-4 pt-4"><button type="button" className="mm-btn-secondary text-[15px] disabled:opacity-40" disabled={page<=1||loading} onClick={()=>setPage(p=>Math.max(1,p-1))}>← Trang trước</button><span className="text-[15px] font-medium text-[#736782]">Trang {page}/{totalPages}</span><button type="button" className="mm-btn-secondary text-[15px] disabled:opacity-40" disabled={page>=totalPages||loading} onClick={()=>setPage(p=>p+1)}>Trang sau →</button></nav>}
   </section>;
 }

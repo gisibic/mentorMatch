@@ -97,3 +97,18 @@ export type PendingBookingIntent = Prisma.PendingBookingIntentModel
  * 
  */
 export type MentorEvidence = Prisma.MentorEvidenceModel
+/**
+ * Model LearningRoadmap
+ * 
+ */
+export type LearningRoadmap = Prisma.LearningRoadmapModel
+/**
+ * Model RoadmapWeek
+ * 
+ */
+export type RoadmapWeek = Prisma.RoadmapWeekModel
+/**
+ * Model AiChatMessage
+ * 
+ */
+export type AiChatMessage = Prisma.AiChatMessageModel

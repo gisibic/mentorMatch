@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth";
 import { BookingManagement } from "@/components/booking-management";
-export default function Page() { return <Suspense fallback={<p className="p-6">Đang tải...</p>}><Content/></Suspense>; }
-async function Content() { await requireRole("ADMIN"); return <main><BookingManagement role="ADMIN"/></main>; }
+import { PortalLoading } from "@/components/dashboard/dashboard-ui";
+export default function Page() { return <Suspense fallback={<PortalLoading />}><Content /></Suspense>; }
+async function Content() { await requireRole("ADMIN"); return <BookingManagement role="ADMIN" />; }

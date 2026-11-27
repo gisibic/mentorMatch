@@ -13,6 +13,8 @@ const navigation: Record<Role, Item[]> = {
     { title: "Tổng quan", href: "/mentee/dashboard", icon: "home" },
     { title: "Khám phá Mentor", href: "/mentee/discover", icon: "search" },
     { title: "Gợi ý phù hợp", href: "/mentee/recommendations", icon: "sparkles" },
+    { title: "Lộ trình học AI", href: "/mentee/roadmap", icon: "book" },
+    { title: "Trợ lý AI Chat", href: "/mentee/ai-chat", icon: "sparkles" },
     { title: "Kết nối của tôi", href: "/mentee/connections", icon: "users" },
     { title: "Lịch học của tôi", href: "/mentee/bookings", icon: "calendar" },
     { title: "Hồ sơ học tập", href: "/mentee/onboarding", icon: "user" },
@@ -30,6 +32,7 @@ const navigation: Record<Role, Item[]> = {
     { title: "Tất cả Mentor", href: "/admin/mentors", icon: "user" },
     { title: "Duyệt Mentor", href: "/admin/mentor-approvals", icon: "check" },
     { title: "Quản lý lịch học", href: "/admin/bookings", icon: "calendar" },
+    { title: "Hồ sơ Admin", href: "/admin/profile", icon: "settings" },
   ],
 };
 const roleTitle: Record<Role, string> = { MENTEE: "Không gian học tập", MENTOR: "Không gian Mentor", ADMIN: "Quản trị hệ thống" };
@@ -66,23 +69,23 @@ export function PortalShell({ role, fullName, userId, children }: { role: Role; 
   const initials = fullName.trim().split(/\s+/).slice(-2).map(name => name.slice(0, 1)).join("").toLocaleUpperCase("vi-VN") || "M";
   const sidebar = <>
     <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3 px-5 pb-7 pt-7 focus-visible:rounded-xl">
-      <span className="flex size-11 items-center justify-center rounded-2xl bg-[#7356D8] text-xl font-extrabold text-white shadow-[0_5px_16px_#7356D833]">M</span>
-      <span className="min-w-0"><span className="block text-lg font-extrabold tracking-tight text-[#273047]">MentorMatch</span><span className="block text-[12px] text-[#73698E]">English Mentoring Platform</span></span>
+      <span className="flex size-11 items-center justify-center rounded-2xl bg-[#7356D8] text-xl font-extrabold text-white shadow-[0_12px_26px_rgba(115,86,216,.28)] ring-1 ring-white/15">M</span>
+      <span className="min-w-0"><span className="block text-lg font-extrabold tracking-tight text-[#241D37]">MentorMatch</span><span className="block text-[12px] font-medium text-[#5D5573]">English Mentoring Platform</span></span>
     </Link>
-    <div className="mx-4 mb-6 rounded-2xl border border-[#E9E5F3] bg-[#F8F7FF] px-4 py-3"><span className="text-[12px] font-bold uppercase tracking-wider text-[#7265A6]">Không gian của bạn</span><p className="mt-1 text-[15px] font-bold text-[#57439E]">{roleTitle[role]}</p></div>
-    <p className="px-6 pb-3 text-[12px] font-extrabold uppercase tracking-[.12em] text-[#75698F]">MENU CHÍNH</p>
+    <div className="mx-4 mb-6 rounded-2xl border border-[#DED4F3] bg-gradient-to-br from-[#F7F4FF] to-white px-4 py-3 shadow-[0_8px_20px_rgba(84,62,145,.07)]"><span className="text-[12px] font-extrabold uppercase tracking-[.12em] text-[#664D9E]">Không gian của bạn</span><p className="mt-1 text-[15px] font-extrabold text-[#47337D]">{roleTitle[role]}</p></div>
+    <p className="px-6 pb-3 text-[12px] font-extrabold uppercase tracking-[.12em] text-[#665D7F]">MENU CHÍNH</p>
     <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-6" aria-label="Điều hướng chính">
-      {menu.map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={isActive(item.href) ? "page" : undefined} className={`group flex min-h-12 items-center gap-3 rounded-xl border-l-[3px] px-3 py-2.5 text-[15px] font-semibold transition-colors ${isActive(item.href) ? "border-[#7356D8] bg-[#F0ECFF] text-[#6245C6]" : "border-transparent text-[#656F84] hover:bg-[#F8F7FF] hover:text-[#7356D8]"}`}><NavIcon name={item.icon} className="shrink-0"/><span>{item.title}</span>{isActive(item.href) && <span className="ml-auto size-1.5 rounded-full bg-[#7356D8]"/>}</Link>)}
+      {menu.map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={isActive(item.href) ? "page" : undefined} className={`group flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2.5 text-[15px] font-semibold transition-all ${isActive(item.href) ? "border-[#D8CBFC] bg-[#F1ECFF] text-[#4E36A0] shadow-[0_10px_22px_rgba(115,86,216,.10)]" : "border-transparent text-[#544C67] hover:border-[#E7DEF9] hover:bg-white hover:text-[#7356D8] hover:shadow-[0_8px_18px_rgba(84,62,145,.06)]"}`}><NavIcon name={item.icon} className="shrink-0"/><span>{item.title}</span>{isActive(item.href) && <span className="ml-auto size-1.5 rounded-full bg-[#7356D8]"/>}</Link>)}
     </nav>
-    <div className="border-t border-[#EEEAF5] p-4"><div className="mb-3 flex items-center gap-3"><span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-[#EDE9FE] text-[15px] font-extrabold text-[#7356D8]">{initials}{userId && <img src={`/api/avatars/${userId}`} alt="" className="absolute inset-0 size-full rounded-full object-cover" onError={e => { e.currentTarget.style.display = "none"; }} />}</span><span className="min-w-0"><span className="block truncate text-[15px] font-bold text-[#273047]">{fullName}</span><span className="block text-[13px] text-[#736A86]">{roleBadge[role]}</span></span></div><LogoutButton /></div>
+    <div className="border-t border-[#EEEAF5] bg-white/90 p-4"><div className="mb-3 flex items-center gap-3"><span className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-[#E1D5FB] bg-[#F3EEFF] text-[15px] font-extrabold text-[#6547BF] shadow-[0_4px_12px_rgba(115,86,216,.09)]">{initials}{userId && <img src={`/api/avatars/${userId}`} alt="" className="absolute inset-0 size-full rounded-full object-cover" onError={e => { e.currentTarget.style.display = "none"; }} />}</span><span className="min-w-0"><span className="block truncate text-[15px] font-extrabold text-[#241D37]">{fullName}</span><span className="block text-[13px] font-medium text-[#645C77]">{roleBadge[role]}</span></span></div><LogoutButton /></div>
   </>;
-  return <div className="min-h-screen bg-[#F8F7FF] text-[#273047]">
+  return <div className="min-h-screen bg-[#F8F7FF] text-[#241D37]">
     {open && <button className="fixed inset-0 z-40 bg-[#273047]/35 lg:hidden" aria-label="Đóng menu" onClick={() => setOpen(false)}/>}
-    <aside id="mentormatch-sidebar" aria-label="Menu chính" className={`fixed inset-y-0 left-0 z-50 flex w-[264px] max-w-[85vw] flex-col border-r border-[#E9E5F3] bg-white shadow-[8px_0_32px_#41357308] transition-transform duration-200 motion-reduce:transition-none lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>{sidebar}</aside>
+    <aside id="mentormatch-sidebar" aria-label="Menu chính" className={`fixed inset-y-0 left-0 z-50 flex w-[264px] max-w-[85vw] flex-col border-r border-[#E3DAF2] bg-white shadow-[10px_0_34px_rgba(65,53,115,.08)] transition-transform duration-200 motion-reduce:transition-none lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>{sidebar}</aside>
     <div className="min-w-0 lg:pl-[264px]">
-      <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-[#EEEAF5] bg-white/95 px-4 backdrop-blur sm:px-7 lg:px-9">
-        <div className="flex min-w-0 items-center gap-3"><button type="button" aria-label={open ? "Đóng menu" : "Mở menu"} aria-expanded={open} aria-controls="mentormatch-sidebar" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E9E5F3] text-[#7356D8] lg:hidden" onClick={() => setOpen(x => !x)}>☰</button><div className="min-w-0"><p className="text-[12px] font-medium text-[#756A8A]">{roleTitle[role]}</p><h1 className="truncate text-base font-bold text-[#273047] sm:text-lg">{active}</h1></div></div>
-        <div className="flex shrink-0 items-center gap-3"><div className="hidden text-right sm:block"><p className="text-[15px] font-semibold text-[#273047]">{fullName}</p><p className="text-[13px] text-[#756A8A]">{roleBadge[role]}</p></div><span className="relative flex size-10 items-center justify-center rounded-full border-2 border-[#EDE9FE] bg-[#F3F0FF] text-[15px] font-extrabold text-[#7356D8]">{initials}{userId && <img src={`/api/avatars/${userId}`} alt="" className="absolute inset-0 size-full rounded-full object-cover" onError={e => { e.currentTarget.style.display = "none"; }} />}</span></div>
+      <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-[#E9E1F4] bg-white/96 px-4 shadow-[0_8px_20px_rgba(65,53,115,.05)] backdrop-blur sm:px-7 lg:px-9">
+        <div className="flex min-w-0 items-center gap-3"><button type="button" aria-label={open ? "Đóng menu" : "Mở menu"} aria-expanded={open} aria-controls="mentormatch-sidebar" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#DCCFF5] bg-white text-[#684AC6] shadow-[0_6px_14px_rgba(115,86,216,.08)] lg:hidden" onClick={() => setOpen(x => !x)}>☰</button><div className="min-w-0"><p className="text-[12px] font-semibold text-[#655C78]">{roleTitle[role]}</p><h1 className="truncate text-base font-extrabold text-[#241D37] sm:text-lg">{active}</h1></div></div>
+        <div className="flex shrink-0 items-center gap-3"><div className="hidden text-right sm:block"><p className="text-[15px] font-extrabold text-[#241D37]">{fullName}</p><p className="text-[13px] font-medium text-[#655C78]">{roleBadge[role]}</p></div><span className="relative flex size-10 items-center justify-center rounded-full border-2 border-[#EDE9FE] bg-[#F3F0FF] text-[15px] font-extrabold text-[#7356D8]">{initials}{userId && <img src={`/api/avatars/${userId}`} alt="" className="absolute inset-0 size-full rounded-full object-cover" onError={e => { e.currentTarget.style.display = "none"; }} />}</span></div>
       </header>
       <main id="main-content" className="mx-auto w-full max-w-[1450px] px-4 pb-12 pt-6 sm:px-7 sm:pt-8 lg:px-9">{children}</main>
     </div>

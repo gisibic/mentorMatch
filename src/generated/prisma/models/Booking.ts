@@ -272,6 +272,7 @@ export type BookingWhereInput = {
   mentor?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   order?: Prisma.XOR<Prisma.PaymentOrderNullableScalarRelationFilter, Prisma.PaymentOrderWhereInput> | null
   orderItem?: Prisma.XOR<Prisma.PaymentOrderItemNullableScalarRelationFilter, Prisma.PaymentOrderItemWhereInput> | null
+  roadmapWeek?: Prisma.XOR<Prisma.RoadmapWeekNullableScalarRelationFilter, Prisma.RoadmapWeekWhereInput> | null
 }
 
 export type BookingOrderByWithRelationInput = {
@@ -290,6 +291,7 @@ export type BookingOrderByWithRelationInput = {
   mentor?: Prisma.UserOrderByWithRelationInput
   order?: Prisma.PaymentOrderOrderByWithRelationInput
   orderItem?: Prisma.PaymentOrderItemOrderByWithRelationInput
+  roadmapWeek?: Prisma.RoadmapWeekOrderByWithRelationInput
 }
 
 export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -311,6 +313,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   mentor?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   order?: Prisma.XOR<Prisma.PaymentOrderNullableScalarRelationFilter, Prisma.PaymentOrderWhereInput> | null
   orderItem?: Prisma.XOR<Prisma.PaymentOrderItemNullableScalarRelationFilter, Prisma.PaymentOrderItemWhereInput> | null
+  roadmapWeek?: Prisma.XOR<Prisma.RoadmapWeekNullableScalarRelationFilter, Prisma.RoadmapWeekWhereInput> | null
 }, "id">
 
 export type BookingOrderByWithAggregationInput = {
@@ -363,6 +366,7 @@ export type BookingCreateInput = {
   mentor: Prisma.UserCreateNestedOneWithoutMentorBookingsInput
   order?: Prisma.PaymentOrderCreateNestedOneWithoutBookingInput
   orderItem?: Prisma.PaymentOrderItemCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekCreateNestedOneWithoutBookingInput
 }
 
 export type BookingUncheckedCreateInput = {
@@ -379,6 +383,7 @@ export type BookingUncheckedCreateInput = {
   updatedAt?: Date | string
   order?: Prisma.PaymentOrderUncheckedCreateNestedOneWithoutBookingInput
   orderItem?: Prisma.PaymentOrderItemUncheckedCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedCreateNestedOneWithoutBookingInput
 }
 
 export type BookingUpdateInput = {
@@ -395,6 +400,7 @@ export type BookingUpdateInput = {
   mentor?: Prisma.UserUpdateOneRequiredWithoutMentorBookingsNestedInput
   order?: Prisma.PaymentOrderUpdateOneWithoutBookingNestedInput
   orderItem?: Prisma.PaymentOrderItemUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateInput = {
@@ -411,6 +417,7 @@ export type BookingUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.PaymentOrderUncheckedUpdateOneWithoutBookingNestedInput
   orderItem?: Prisma.PaymentOrderItemUncheckedUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingCreateManyInput = {
@@ -643,6 +650,22 @@ export type BookingUpdateOneRequiredWithoutOrderItemNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutOrderItemInput, Prisma.BookingUpdateWithoutOrderItemInput>, Prisma.BookingUncheckedUpdateWithoutOrderItemInput>
 }
 
+export type BookingCreateNestedOneWithoutRoadmapWeekInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutRoadmapWeekInput, Prisma.BookingUncheckedCreateWithoutRoadmapWeekInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutRoadmapWeekInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneWithoutRoadmapWeekNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutRoadmapWeekInput, Prisma.BookingUncheckedCreateWithoutRoadmapWeekInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutRoadmapWeekInput
+  upsert?: Prisma.BookingUpsertWithoutRoadmapWeekInput
+  disconnect?: Prisma.BookingWhereInput | boolean
+  delete?: Prisma.BookingWhereInput | boolean
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutRoadmapWeekInput, Prisma.BookingUpdateWithoutRoadmapWeekInput>, Prisma.BookingUncheckedUpdateWithoutRoadmapWeekInput>
+}
+
 export type BookingCreateWithoutMenteeInput = {
   id?: string
   startAt: Date | string
@@ -656,6 +679,7 @@ export type BookingCreateWithoutMenteeInput = {
   mentor: Prisma.UserCreateNestedOneWithoutMentorBookingsInput
   order?: Prisma.PaymentOrderCreateNestedOneWithoutBookingInput
   orderItem?: Prisma.PaymentOrderItemCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekCreateNestedOneWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutMenteeInput = {
@@ -671,6 +695,7 @@ export type BookingUncheckedCreateWithoutMenteeInput = {
   updatedAt?: Date | string
   order?: Prisma.PaymentOrderUncheckedCreateNestedOneWithoutBookingInput
   orderItem?: Prisma.PaymentOrderItemUncheckedCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedCreateNestedOneWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutMenteeInput = {
@@ -696,6 +721,7 @@ export type BookingCreateWithoutMentorInput = {
   mentee: Prisma.UserCreateNestedOneWithoutMenteeBookingsInput
   order?: Prisma.PaymentOrderCreateNestedOneWithoutBookingInput
   orderItem?: Prisma.PaymentOrderItemCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekCreateNestedOneWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutMentorInput = {
@@ -711,6 +737,7 @@ export type BookingUncheckedCreateWithoutMentorInput = {
   updatedAt?: Date | string
   order?: Prisma.PaymentOrderUncheckedCreateNestedOneWithoutBookingInput
   orderItem?: Prisma.PaymentOrderItemUncheckedCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedCreateNestedOneWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutMentorInput = {
@@ -785,6 +812,7 @@ export type BookingCreateWithoutOrderInput = {
   mentee: Prisma.UserCreateNestedOneWithoutMenteeBookingsInput
   mentor: Prisma.UserCreateNestedOneWithoutMentorBookingsInput
   orderItem?: Prisma.PaymentOrderItemCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekCreateNestedOneWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutOrderInput = {
@@ -800,6 +828,7 @@ export type BookingUncheckedCreateWithoutOrderInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItem?: Prisma.PaymentOrderItemUncheckedCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedCreateNestedOneWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutOrderInput = {
@@ -831,6 +860,7 @@ export type BookingUpdateWithoutOrderInput = {
   mentee?: Prisma.UserUpdateOneRequiredWithoutMenteeBookingsNestedInput
   mentor?: Prisma.UserUpdateOneRequiredWithoutMentorBookingsNestedInput
   orderItem?: Prisma.PaymentOrderItemUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutOrderInput = {
@@ -846,6 +876,7 @@ export type BookingUncheckedUpdateWithoutOrderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItem?: Prisma.PaymentOrderItemUncheckedUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutOrderItemInput = {
@@ -861,6 +892,7 @@ export type BookingCreateWithoutOrderItemInput = {
   mentee: Prisma.UserCreateNestedOneWithoutMenteeBookingsInput
   mentor: Prisma.UserCreateNestedOneWithoutMentorBookingsInput
   order?: Prisma.PaymentOrderCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekCreateNestedOneWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutOrderItemInput = {
@@ -876,6 +908,7 @@ export type BookingUncheckedCreateWithoutOrderItemInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   order?: Prisma.PaymentOrderUncheckedCreateNestedOneWithoutBookingInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedCreateNestedOneWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutOrderItemInput = {
@@ -907,6 +940,7 @@ export type BookingUpdateWithoutOrderItemInput = {
   mentee?: Prisma.UserUpdateOneRequiredWithoutMenteeBookingsNestedInput
   mentor?: Prisma.UserUpdateOneRequiredWithoutMentorBookingsNestedInput
   order?: Prisma.PaymentOrderUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutOrderItemInput = {
@@ -922,6 +956,87 @@ export type BookingUncheckedUpdateWithoutOrderItemInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.PaymentOrderUncheckedUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedUpdateOneWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutRoadmapWeekInput = {
+  id?: string
+  startAt: Date | string
+  endAt: Date | string
+  duration: number
+  amountVnd: number
+  status?: $Enums.BookingStatus
+  holdUntil: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mentee: Prisma.UserCreateNestedOneWithoutMenteeBookingsInput
+  mentor: Prisma.UserCreateNestedOneWithoutMentorBookingsInput
+  order?: Prisma.PaymentOrderCreateNestedOneWithoutBookingInput
+  orderItem?: Prisma.PaymentOrderItemCreateNestedOneWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutRoadmapWeekInput = {
+  id?: string
+  menteeId: string
+  mentorId: string
+  startAt: Date | string
+  endAt: Date | string
+  duration: number
+  amountVnd: number
+  status?: $Enums.BookingStatus
+  holdUntil: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  order?: Prisma.PaymentOrderUncheckedCreateNestedOneWithoutBookingInput
+  orderItem?: Prisma.PaymentOrderItemUncheckedCreateNestedOneWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutRoadmapWeekInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutRoadmapWeekInput, Prisma.BookingUncheckedCreateWithoutRoadmapWeekInput>
+}
+
+export type BookingUpsertWithoutRoadmapWeekInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutRoadmapWeekInput, Prisma.BookingUncheckedUpdateWithoutRoadmapWeekInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutRoadmapWeekInput, Prisma.BookingUncheckedCreateWithoutRoadmapWeekInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutRoadmapWeekInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutRoadmapWeekInput, Prisma.BookingUncheckedUpdateWithoutRoadmapWeekInput>
+}
+
+export type BookingUpdateWithoutRoadmapWeekInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  amountVnd?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  holdUntil?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentee?: Prisma.UserUpdateOneRequiredWithoutMenteeBookingsNestedInput
+  mentor?: Prisma.UserUpdateOneRequiredWithoutMentorBookingsNestedInput
+  order?: Prisma.PaymentOrderUpdateOneWithoutBookingNestedInput
+  orderItem?: Prisma.PaymentOrderItemUpdateOneWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutRoadmapWeekInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  menteeId?: Prisma.StringFieldUpdateOperationsInput | string
+  mentorId?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  amountVnd?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  holdUntil?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  order?: Prisma.PaymentOrderUncheckedUpdateOneWithoutBookingNestedInput
+  orderItem?: Prisma.PaymentOrderItemUncheckedUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingCreateManyMenteeInput = {
@@ -963,6 +1078,7 @@ export type BookingUpdateWithoutMenteeInput = {
   mentor?: Prisma.UserUpdateOneRequiredWithoutMentorBookingsNestedInput
   order?: Prisma.PaymentOrderUpdateOneWithoutBookingNestedInput
   orderItem?: Prisma.PaymentOrderItemUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutMenteeInput = {
@@ -978,6 +1094,7 @@ export type BookingUncheckedUpdateWithoutMenteeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.PaymentOrderUncheckedUpdateOneWithoutBookingNestedInput
   orderItem?: Prisma.PaymentOrderItemUncheckedUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutMenteeInput = {
@@ -1006,6 +1123,7 @@ export type BookingUpdateWithoutMentorInput = {
   mentee?: Prisma.UserUpdateOneRequiredWithoutMenteeBookingsNestedInput
   order?: Prisma.PaymentOrderUpdateOneWithoutBookingNestedInput
   orderItem?: Prisma.PaymentOrderItemUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutMentorInput = {
@@ -1021,6 +1139,7 @@ export type BookingUncheckedUpdateWithoutMentorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.PaymentOrderUncheckedUpdateOneWithoutBookingNestedInput
   orderItem?: Prisma.PaymentOrderItemUncheckedUpdateOneWithoutBookingNestedInput
+  roadmapWeek?: Prisma.RoadmapWeekUncheckedUpdateOneWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutMentorInput = {
@@ -1054,6 +1173,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   mentor?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   order?: boolean | Prisma.Booking$orderArgs<ExtArgs>
   orderItem?: boolean | Prisma.Booking$orderItemArgs<ExtArgs>
+  roadmapWeek?: boolean | Prisma.Booking$roadmapWeekArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
 export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1108,6 +1228,7 @@ export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   mentor?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   order?: boolean | Prisma.Booking$orderArgs<ExtArgs>
   orderItem?: boolean | Prisma.Booking$orderItemArgs<ExtArgs>
+  roadmapWeek?: boolean | Prisma.Booking$roadmapWeekArgs<ExtArgs>
 }
 export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   mentee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1125,6 +1246,7 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     mentor: Prisma.$UserPayload<ExtArgs>
     order: Prisma.$PaymentOrderPayload<ExtArgs> | null
     orderItem: Prisma.$PaymentOrderItemPayload<ExtArgs> | null
+    roadmapWeek: Prisma.$RoadmapWeekPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1536,6 +1658,7 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
   mentor<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   order<T extends Prisma.Booking$orderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$orderArgs<ExtArgs>>): Prisma.Prisma__PaymentOrderClient<runtime.Types.Result.GetResult<Prisma.$PaymentOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   orderItem<T extends Prisma.Booking$orderItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$orderItemArgs<ExtArgs>>): Prisma.Prisma__PaymentOrderItemClient<runtime.Types.Result.GetResult<Prisma.$PaymentOrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  roadmapWeek<T extends Prisma.Booking$roadmapWeekArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$roadmapWeekArgs<ExtArgs>>): Prisma.Prisma__RoadmapWeekClient<runtime.Types.Result.GetResult<Prisma.$RoadmapWeekPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2012,6 +2135,25 @@ export type Booking$orderItemArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.PaymentOrderItemInclude<ExtArgs> | null
   where?: Prisma.PaymentOrderItemWhereInput
+}
+
+/**
+ * Booking.roadmapWeek
+ */
+export type Booking$roadmapWeekArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RoadmapWeek
+   */
+  select?: Prisma.RoadmapWeekSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RoadmapWeek
+   */
+  omit?: Prisma.RoadmapWeekOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoadmapWeekInclude<ExtArgs> | null
+  where?: Prisma.RoadmapWeekWhereInput
 }
 
 /**

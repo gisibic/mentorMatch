@@ -22,6 +22,24 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
   if (!parsed.success) return NextResponse.json({ error: "Quyết định không hợp lệ." }, { status: 400 });
 
   try {
+    // Không tự sửa Mentor đã được duyệt từ trước. Chỉ chặn quyết định duyệt MỚI
+    // khi hồ sơ thiếu mô tả bắt buộc; Mentor có thể bổ sung thông tin qua onboarding.
+    if (parsed.data.decision === "APPROVED") {
+      const application = await prisma.mentorProfile.findUnique({
+        where: { id },
+        select: {
+          approvalStatus: true,
+          user: { select: {
+            mentorIntake: { select: { englishEvidence: true } },
+            mentorEvidence: { select: { id: true } },
+          } },
+        },
+      });
+      if (application?.approvalStatus === "PENDING" &&
+          (!application.user.mentorIntake?.englishEvidence?.trim() || !application.user.mentorEvidence)) {
+        return NextResponse.json({ error: "Mentor cần bổ sung mô tả chứng chỉ hoặc kinh nghiệm và tệp minh chứng trước khi được duyệt." }, { status: 409 });
+      }
+    }
     // Chỉ xét duyệt Mentor đã nộp MentorIntake và còn PENDING.
     const result = await prisma.mentorProfile.updateMany({
       where: {

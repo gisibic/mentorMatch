@@ -52,6 +52,8 @@ model User {
   mentorIntake     MentorIntake?
   menteeIntake     MenteeIntake?
   mentorEvidence   MentorEvidence?
+  learningRoadmap  LearningRoadmap?
+  aiChatMessages   AiChatMessage[]
 
   @@map("users")
 }
@@ -207,6 +209,7 @@ model Booking {
   updatedAt DateTime          @updatedAt @map("updated_at")
   order     PaymentOrder?
   orderItem PaymentOrderItem?
+  roadmapWeek RoadmapWeek?
 
   @@index([mentorId, startAt, endAt])
   @@index([menteeId, startAt])
@@ -301,4 +304,51 @@ model MentorEvidence {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
   @@map("mentor_evidences")
+}
+
+
+// Phase 10.1: Mỗi Mentee có một lộ trình đang hoạt động.
+model LearningRoadmap {
+  id             String        @id @default(uuid()) @db.Uuid
+  menteeId       String        @unique @map("mentee_id") @db.Uuid
+  mentee         User          @relation(fields: [menteeId], references: [id], onDelete: Cascade)
+  title          String        @db.VarChar(180)
+  overview       String        @db.Text
+  durationWeeks  Int           @map("duration_weeks")
+  source         String        @db.VarChar(24) // AI | PROFILE
+  profileHash    String        @map("profile_hash") @db.VarChar(64)
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  weeks          RoadmapWeek[]
+  @@map("learning_roadmaps")
+}
+
+model RoadmapWeek {
+  id          String          @id @default(uuid()) @db.Uuid
+  roadmapId   String          @map("roadmap_id") @db.Uuid
+  roadmap     LearningRoadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  weekNumber  Int             @map("week_number")
+  title       String          @db.VarChar(160)
+  objective   String          @db.VarChar(500)
+  activities  String[]        @default([])
+  completedAt DateTime?       @map("completed_at")
+  bookingId   String?         @unique @map("booking_id") @db.Uuid
+  booking     Booking?        @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now()) @map("created_at")
+  @@unique([roadmapId, weekNumber])
+  @@index([roadmapId, weekNumber])
+  @@map("roadmap_weeks")
+}
+
+
+// Phase 10.1.1 - AI Chat: one conversation history per Mentee.
+model AiChatMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   @db.VarChar(12) // USER | ASSISTANT
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  @@index([userId, createdAt])
+  @@map("ai_chat_messages")
 }

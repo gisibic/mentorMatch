@@ -66,7 +66,7 @@ export function AvatarUploader({ mode, onChange }: { mode: "register" | "profile
         {image ? <img src={image} alt="Ảnh đại diện của bạn" className="size-full object-cover"/> : <span className="text-3xl font-bold text-[#7356D8]">M</span>}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-bold text-[#342C46]">Ảnh đại diện <span className="text-[13px] font-normal text-[#77688F]">(không bắt buộc)</span></p>
+        <p className="font-bold text-[#342C46]">Ảnh đại diện <span className="text-[13px] font-normal text-[#77688F]"></span></p>
         <p className="mt-1 text-[13px] leading-5 text-[#766A85]">JPG, PNG hoặc WebP · Tối đa 512 KB. Ưu tiên ảnh vuông, rõ khuôn mặt.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <label className={`${classButton} ${busy ? "pointer-events-none opacity-50" : "cursor-pointer"}`}>
