@@ -38,4 +38,6 @@
 
 ## 4. Phạm vi kết luận khi nộp
 
+**Phát hiện bổ sung khi rà soát kiến trúc và UI.** Tuyến `/mentee/ai-advisor` có trang và API riêng, ngoài sidebar. Khi cấu hình AI không khả dụng, thông báo của API vẫn nhắc cấu hình Gemini, trong khi helper hiện chỉ lựa chọn Groq hoặc OpenAI. Ghi nhận đây là chênh lệch thông báo để kiểm tra trước nghiệm thu. `src/app/mentee/ai-advisor/page.tsx:4–5`; `src/components/dashboard/portal-shell.tsx:11–20`; `src/app/api/ai/mentor-advisor/route.ts:13–17`; `src/lib/ai-provider.ts:45–50`.
+
 Có thể sử dụng trạng thái FR trong báo cáo để trình bày hiện trạng mã. Kết luận nghiệm thu cần kết quả chạy thực tế, ưu tiên kiểm chứng quyền, tính nhất quán của Booking và kết nối, điều kiện duyệt Mentor, cùng các chế độ lỗi AI. Các ngưỡng NFR giữ nguyên tư cách tiêu chí mục tiêu cho tới khi có biên bản đo.

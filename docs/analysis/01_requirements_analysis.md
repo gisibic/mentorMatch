@@ -125,3 +125,10 @@ Tất cả tiêu chí dưới đây **Unverified (Chưa xác minh)** về kết 
 | NFR-12 | Giám sát lỗi | Chat ghi mã HTTP/tên lỗi và DB check trả kết quả tổng quát. Một số route ghi đối tượng lỗi nguyên gốc. Gây lỗi có kiểm soát rồi kiểm tra log và dữ liệu nhạy cảm. | Unverified | `src/app/api/mentee/ai-chat/route.ts:99–109`; `src/app/api/db-check/route.ts:4–11`; `src/app/api/bookings/batch/route.ts:105–107` |
 
 Phân tích chênh lệch và các ca nghiệm thu ưu tiên được ghi tại [02_gap_analysis.md](02_gap_analysis.md).
+
+## A.7. Tuyến triển khai bổ sung
+
+- Trang `/mentee/recommendations` kiểm tra vai trò. API gợi ý kiểm tra thêm MenteeIntake; đây là điều kiện truy xuất Top 5. `src/app/mentee/recommendations/page.tsx:4–5`; `src/app/api/mentors/recommendations/route.ts:12–15`.
+- `/mentee/ai-advisor` có trang và API tư vấn theo Mentor ngoài menu chính. `/mentor/pricing` có màn cấu hình giá. `/mentee/orders` hiển thị lịch sử Booking qua API, còn tuyến chi tiết cũ chuyển hướng về trang danh sách. Các tuyến này không thay đổi phạm vi FR-25–27. `src/components/dashboard/portal-shell.tsx:11–35`; `src/app/mentee/ai-advisor/page.tsx:4–5`; `src/app/api/ai/mentor-advisor/route.ts:13–59`; `src/app/mentor/pricing/page.tsx:4–5`; `src/app/mentee/orders/[id]/page.tsx:2`; `src/app/api/orders/route.ts:4–14`.
+
+Xem [danh mục màn hình](05_UI_UX/SCREEN_INVENTORY.md) và [bản đồ Route Handler](SOURCE_TRACEABILITY.md) để đối chiếu các tuyến công khai, tuyến theo vai trò và tuyến phụ.
