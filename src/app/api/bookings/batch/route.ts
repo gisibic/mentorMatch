@@ -1,9 +1,9 @@
-import { hasCompletedMenteeOnboarding } from "@/lib/mentee-onboarding";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { vnDateParts } from "@/lib/booking-time";
+import { configured } from "@/lib/vnpay";
 
 const inputSchema = z.object({
   mentorId: z.string().uuid(),
@@ -19,7 +19,8 @@ const fail = (error: string, status = 400): Failure => ({ error, status });
 export async function POST(request: Request) {
   const user = await currentUser();
   if (user?.role !== "MENTEE") return NextResponse.json(fail("Chỉ Mentee được đặt lịch", 403), { status: 403 });
-  if (!await hasCompletedMenteeOnboarding(user.id)) return NextResponse.json(fail("Vui lòng hoàn thành hồ sơ học tập",403), { status:403 });
+
+  if (!configured()) return NextResponse.json(fail("Chưa cấu hình VNPAY Sandbox", 503), {status:503});
 
   const parsed = inputSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json(fail("Danh sách buổi học không hợp lệ; tối đa 5 buổi"), { status: 400 });
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
 
       const mentor = await tx.mentorProfile.findUnique({
         where: { userId: mentorId },
-        include: { user: { select: { status: true } }, dateAvailabilities: true },
+        include: { user: { select: { status: true } }, dateAvailabilities: true, prices: true },
       });
       if (!mentor || mentor.approvalStatus !== "APPROVED" || mentor.user.status !== "ACTIVE")
         return fail("Mentor chưa đủ điều kiện nhận đặt lịch", 400);
@@ -86,24 +87,33 @@ export async function POST(request: Request) {
           return fail("Có khung giờ đã được đặt hoặc trùng lịch của bạn. Hãy tải lại lịch.", 409);
       }
 
-      // Phase 8.7: xác nhận trực tiếp, không tạo đơn thanh toán và không giữ chỗ 15 phút.
-      // Cột amountVnd/holdUntil còn tồn tại trong schema cũ nên ghi giá trị trung tính.
-      const bookingIds: string[] = [];
-      for (const s of sessions) {
-        const booking = await tx.booking.create({ data: {
-          menteeId: user.id, mentorId, startAt: s.startAt, endAt: s.endAt,
-          duration: s.duration, amountVnd: 0, status: "CONFIRMED", holdUntil: s.endAt,
-        } });
+      // Chỉ giữ lịch tạm 15 phút, chưa xác nhận khi chưa thanh toán.
+      const holdUntil = new Date(Date.now() + 15 * 60_000);
+      // Cần thời gian thanh toán trước khi buổi học bắt đầu.
+      if (sessions.some(s => s.startAt <= holdUntil)) return fail("Buổi học quá gần để hoàn tất thanh toán", 409);
+      const amounts = sessions.map(s => {
+        const rate = mentor.prices.find(p => p.duration === s.duration && p.isActive);
+        return rate?.amountVnd ?? null;
+      });
+      if (amounts.some(x => x === null || x! <= 0)) return fail("Mentor chưa thiết lập bảng giá cho khung giờ này", 409);
+      const total = amounts.reduce<number>((sum, x) => sum + (x ?? 0), 0);
+      if (!Number.isSafeInteger(total) || total <= 0) return fail("Tổng tiền không hợp lệ", 400);
+      const order = await tx.paymentOrder.create({data:{amountVnd:total, status:"PENDING"}});
+      const bookingIds:string[]=[];
+      for (let i=0;i<sessions.length;i++) {
+        const s=sessions[i];
+        const booking=await tx.booking.create({data:{menteeId:user.id,mentorId,startAt:s.startAt,endAt:s.endAt,duration:s.duration,amountVnd:amounts[i]!,status:"PENDING_PAYMENT",holdUntil}});
         bookingIds.push(booking.id);
+        await tx.paymentOrderItem.create({data:{orderId:order.id,bookingId:booking.id}});
       }
-      return { ok: true as const, bookingIds, status: "CONFIRMED" as const };
+      return {ok:true as const,bookingIds,orderId:order.id,amountVnd:total,holdUntil,status:"PENDING_PAYMENT" as const};
 
     }, { timeout: 15000, maxWait: 10000 });
 
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
-    console.error("Batch booking error", error);
+    console.error("Batch booking error", error instanceof Error ? error.name : "UNKNOWN");
     return NextResponse.json({ error: "Không thể xác nhận lịch lúc này. Hãy kiểm tra lịch học trước khi thử lại." }, { status: 500 });
   }
 }

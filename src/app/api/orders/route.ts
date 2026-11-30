@@ -7,13 +7,13 @@ export async function GET() {
   try {
     const bookings = await prisma.booking.findMany({
       where: { menteeId: user.id },
-      select: { id: true, startAt: true, endAt: true, duration: true, status: true,
+      select: { id: true, startAt: true, endAt: true, duration: true, status: true, amountVnd: true, orderItem: { select: { orderId: true } },
         mentor: { select: { fullName: true } } },
       orderBy: { startAt: "desc" }, take: 200,
     });
     return NextResponse.json({ bookings });
   } catch (error) {
-    console.error("GET /api/orders", error);
+    console.error("GET /api/orders", error instanceof Error ? error.name : "UNKNOWN");
     return NextResponse.json({ error: "Không tải được lịch học" }, { status: 500 });
   }
 }

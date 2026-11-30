@@ -221,6 +221,7 @@ model PaymentOrder {
   bookingId String?            @unique @map("booking_id") @db.Uuid
   booking   Booking?           @relation(fields: [bookingId], references: [id])
   items     PaymentOrderItem[]
+  transactions PaymentTransaction[]
   amountVnd Int                @map("amount_vnd")
   status    OrderStatus        @default(PENDING)
   createdAt DateTime           @default(now()) @map("created_at")
@@ -351,4 +352,29 @@ model AiChatMessage {
   createdAt DateTime @default(now()) @map("created_at")
   @@index([userId, createdAt])
   @@map("ai_chat_messages")
+}
+
+// Phase 11.0/11.1: mỗi lần chuyển hướng sang VNPAY có mã tham chiếu riêng.
+enum PaymentTransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REVIEW
+}
+
+model PaymentTransaction {
+  id            String                   @id @default(uuid()) @db.Uuid
+  orderId       String                   @map("order_id") @db.Uuid
+  order         PaymentOrder             @relation(fields: [orderId], references: [id])
+  txnRef        String                   @unique @map("txn_ref") @db.VarChar(40)
+  amountVnd     Int                      @map("amount_vnd")
+  status        PaymentTransactionStatus @default(PENDING)
+  paymentUrl    String                   @map("payment_url") @db.Text
+  gatewayTxnNo  String?                  @map("gateway_txn_no") @db.VarChar(60)
+  responseCode  String?                  @map("response_code") @db.VarChar(12)
+  createdAt     DateTime                 @default(now()) @map("created_at")
+  expiresAt     DateTime                 @map("expires_at")
+  completedAt   DateTime?                @map("completed_at")
+  @@index([orderId, createdAt])
+  @@map("payment_transactions")
 }

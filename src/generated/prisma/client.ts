@@ -136,3 +136,8 @@ export type RoadmapWeek = Prisma.RoadmapWeekModel
  * 
  */
 export type AiChatMessage = Prisma.AiChatMessageModel
+/**
+ * Model PaymentTransaction
+ * 
+ */
+export type PaymentTransaction = Prisma.PaymentTransactionModel

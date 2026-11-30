@@ -1,4 +1,3 @@
-import { hasCompletedMenteeOnboarding } from "@/lib/mentee-onboarding";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
@@ -8,7 +7,6 @@ const schema=z.object({mentorId:z.string().uuid(),startAt:z.string().datetime({o
 export async function GET(){
  const user=await currentUser();
  if(!user || user.role==="ADMIN") return NextResponse.json({error:"Không có quyền"},{status:403});
- if(user.role==="MENTEE" && !await hasCompletedMenteeOnboarding(user.id)) return NextResponse.json({error:"Vui lòng hoàn thành hồ sơ học tập."},{status:403});
  const bookings=await prisma.booking.findMany({where:user.role==="MENTEE"?{menteeId:user.id}:{mentorId:user.id},include:{order:true,mentor:{select:{fullName:true}},mentee:{select:{fullName:true}}},orderBy:{startAt:"desc"},take:100});
  return NextResponse.json({bookings});
 }

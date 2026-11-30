@@ -47,7 +47,7 @@ export function BookingForm({ mentorId }: { mentorId: string }) {
   const [message, setMessage] = useState("");
   const [connection, setConnection] = useState<"loading" | "none" | "pending" | "accepted">("loading");
   const [result, setResult] = useState<{bookingIds:string[]} | null>(null);
-  const [intentStatus, setIntentStatus] = useState<"PENDING" | "CONFIRMED" | "NEEDS_RESELECTION" | "CANCELLED" | null>(null);
+  const [intentStatus, setIntentStatus] = useState<"PENDING" | "CONFIRMED" | "NEEDS_RESELECTION" | "CANCELLED" | "READY_FOR_PAYMENT" | null>(null);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -81,7 +81,10 @@ export function BookingForm({ mentorId }: { mentorId: string }) {
         const intent = json.intent;
         if (intent.status === "PENDING") {
           setIntentStatus("PENDING");
-          setMessage("Đã lưu các buổi bạn chọn. Sau khi Mentor chấp nhận, hệ thống sẽ tự động xác nhận lịch học nếu các khung giờ vẫn trống.");
+          setMessage("Đã lưu các buổi yêu cầu. Khi Mentor chấp nhận, bạn cần thanh toán để xác nhận lịch.");
+        } else if (intent.status === "READY_FOR_PAYMENT") {
+          setIntentStatus("READY_FOR_PAYMENT");
+          setMessage("Mentor đã chấp nhận kết nối. Vui lòng kiểm tra giá và thanh toán để xác nhận lịch.");
         } else if (intent.status === "CONFIRMED") {
           setIntentStatus("CONFIRMED");
           setResult({ bookingIds: intent.bookingIds ?? [] });
@@ -90,7 +93,7 @@ export function BookingForm({ mentorId }: { mentorId: string }) {
           setIntentStatus("NEEDS_RESELECTION");
           setMessage(intent.failureReason || "Khung giờ đã thay đổi, vui lòng chọn lại.");
         }
-        if (intent.status === "PENDING" || intent.status === "NEEDS_RESELECTION") {
+        if (intent.status === "PENDING" || intent.status === "NEEDS_RESELECTION" || intent.status === "READY_FOR_PAYMENT") {
           const saved: Selected[] = (intent.sessions ?? []).map(v => {
             const d = new Date(v.startAt);
             return { startAt: v.startAt, endAt: new Date(d.getTime() + v.duration*60000).toISOString(), duration: v.duration, date: new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(d) };
@@ -162,7 +165,7 @@ export function BookingForm({ mentorId }: { mentorId: string }) {
         const body: { error?: string; alreadyAccepted?: boolean } = await response.json();
         if (response.ok) {
           setConnection("pending"); setIntentStatus("PENDING");
-          setMessage("Đã lưu lịch học chờ kết nối! Khi Mentor chấp nhận, hệ thống sẽ tự động xác nhận nếu lịch vẫn còn trống.");
+          setMessage("Đã lưu lịch học chờ kết nối! Khi Mentor chấp nhận, bạn cần thanh toán trước khi lịch được xác nhận.");
           return;
         }
         if (body.alreadyAccepted) {
@@ -178,13 +181,18 @@ export function BookingForm({ mentorId }: { mentorId: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mentorId, sessions: selected.map(s => ({ startAt: s.startAt, duration: s.duration })) }),
       });
-      const json: { error?: string; bookingIds?: string[] } = await res.json();
-      if (!res.ok || !json.bookingIds || json.bookingIds.length !== selected.length) {
-        setMessage(json.error || "Đặt lịch thất bại");
+      const json: { error?: string; bookingIds?: string[]; orderId?: string; amountVnd?: number } = await res.json();
+      if (!res.ok || !json.orderId || !json.bookingIds || json.bookingIds.length !== selected.length) {
+        setMessage(json.error || "Không thể giữ chỗ để thanh toán");
         return;
       }
-      setResult({ bookingIds: json.bookingIds });
-      setMessage("Đặt lịch thành công! Các buổi học đã được xác nhận và hiển thị trong Lịch học của tôi.");
+      const payment=await fetch("/api/payments/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId:json.orderId})});
+      const gateway: {error?:string;url?:string} = await payment.json();
+      if(!payment.ok||!gateway.url){
+        setMessage(`${gateway.error || "Không mở được VNPAY"}. Đơn đang giữ chỗ 15 phút, mở lại tại /mentee/payments/${json.orderId}`);
+        return;
+      }
+      window.location.assign(gateway.url);
     } catch {
       setMessage("Không kết nối được máy chủ. Kiểm tra Lịch học của tôi trước khi thử lại.");
     } finally {
@@ -225,10 +233,10 @@ export function BookingForm({ mentorId }: { mentorId: string }) {
     </section>}
     <section className="space-y-3 rounded-2xl border border-blue-200 bg-blue-50 p-4"><div className="flex items-center justify-between"><h3 className="font-bold">4. Xác nhận các buổi học</h3><span className="rounded-full bg-blue-100 px-3 py-1 text-[15px]">{selected.length}/5 buổi</span></div>
       {!selected.length ? <p className="text-[15px] text-slate-600">Chưa chọn buổi nào.</p> : <div className="space-y-2">{selected.map(s=><div key={s.startAt} className="flex items-center justify-between gap-2 rounded-lg bg-white p-3 text-[15px]"><span>{labelDate(s.date)} · {clock(s.startAt)} – {clock(s.endAt)}</span><div className="flex shrink-0 items-center gap-2"><button type="button" aria-label="Bỏ buổi này" disabled={submitting || !!result} onClick={()=>setSelected(prev=>prev.filter(x=>x.startAt!==s.startAt))} className="rounded border px-2 py-1 text-red-700 disabled:opacity-40">×</button></div></div>)}</div>}
-      <button type="button" disabled={!selected.length || submitting || !!result || connection === "loading"} onClick={confirm} className="w-full rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40">{submitting ? "Đang xác nhận..." : result ? "Đặt lịch thành công" : connection === "pending" ? "Cập nhật các buổi chờ duyệt" : connection === "accepted" ? `Xác nhận lịch học (${selected.length} buổi)` : "Lưu lịch và gửi kết nối"}</button>
+      <button type="button" disabled={!selected.length || submitting || !!result || connection === "loading"} onClick={confirm} className="w-full rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40">{submitting ? "Đang xác nhận..." : result ? "Đặt lịch thành công" : connection === "pending" ? "Cập nhật các buổi chờ duyệt" : connection === "accepted" ? `Thanh toán VNPAY (${selected.length} buổi)` : "Lưu lịch và gửi kết nối"}</button>
       {result && <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-[15px] text-emerald-800"><p className="font-bold">✓ Đặt lịch thành công – {result.bookingIds.length} buổi học đã xác nhận!</p><a className="mt-2 inline-block font-semibold underline" href="/mentee/orders">Xem lịch học của tôi →</a></div>}
     </section>
-    {intentStatus === "PENDING" && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[15px] text-amber-900">Lịch đã được lưu trong database, chưa giữ chỗ. Mentor chấp nhận sẽ kích hoạt xác nhận tự động. Bạn có thể quay lại trang này để xem trạng thái.</p>}
+    {intentStatus === "PENDING" && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[15px] text-amber-900">Lịch đã được lưu trong database, chưa giữ chỗ. Mentor chấp nhận sẽ mở bước thanh toán; chưa xác nhận lịch. Bạn có thể quay lại trang này để xem trạng thái.</p>}
     {message && <p role="status" className="rounded-lg bg-slate-100 p-3 text-[15px]">{message}</p>}
   </div>;
 }

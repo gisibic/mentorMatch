@@ -40,6 +40,18 @@ export async function PATCH(
       return NextResponse.json({ error: "Chỉ buổi học đã xác nhận mới có thể hoàn thành hoặc hủy." }, { status: 409 });
     }
 
+    // Không cho hủy tự động sau khi thu tiền nếu chưa tích hợp Refund VNPAY.
+    // Tránh Booking CANCELLED nhưng PaymentOrder vẫn PAID mà không hoàn tiền.
+    if (body.data.action === "CANCEL") {
+      const paid = await prisma.paymentOrderItem.findFirst({
+        where: { bookingId: booking.id, order: { status: "PAID" } },
+        select: { id: true },
+      });
+      if (paid) return NextResponse.json({
+        error: "Buổi học đã thanh toán. Chức năng hoàn tiền chưa được kích hoạt; vui lòng liên hệ Admin để xử lý theo chính sách.",
+      }, { status: 409 });
+    }
+
     const now = new Date();
     let nextStatus: "COMPLETED" | "CANCELLED";
     if (body.data.action === "COMPLETE") {

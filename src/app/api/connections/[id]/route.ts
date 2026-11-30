@@ -62,13 +62,11 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
         await tx.pendingBookingIntent.update({ where: { id: intent.id }, data: { status: "NEEDS_RESELECTION", failureReason: reason } });
         return { ok: true, bookingStatus: "NEEDS_RESELECTION", message: reason };
       }
-      const bookingIds: string[]=[];
-      for (const s of sessions) {
-        const booking=await tx.booking.create({ data: { menteeId: connection.menteeId, mentorId: connection.mentorId, startAt: s.startAt, endAt: s.endAt, duration: s.duration, amountVnd: 0, status: "CONFIRMED", holdUntil: s.endAt } });
-        bookingIds.push(booking.id);
-      }
-      await tx.pendingBookingIntent.update({ where: { id: intent.id }, data: { status: "CONFIRMED", bookingIds, failureReason: null } });
-      return { ok: true, bookingStatus: "CONFIRMED", bookingIds };
+      // PAYMENT REQUIRED: chấp nhận kết nối KHÔNG đồng nghĩa xác nhận Booking.
+      // Tránh tạo booking 0đ và tránh tự thu phí khi Mentee chưa xác nhận giá.
+      await tx.pendingBookingIntent.update({where:{id:intent.id},data:{status:"READY_FOR_PAYMENT",failureReason:null,bookingIds:[]}});
+      return {ok:true,bookingStatus:"READY_FOR_PAYMENT",message:"Mentor đã chấp nhận. Mentee cần xem giá và thanh toán VNPAY để xác nhận lịch."};
+
     }, { timeout: 20000, maxWait: 10000 });
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.code });
     return NextResponse.json(result);

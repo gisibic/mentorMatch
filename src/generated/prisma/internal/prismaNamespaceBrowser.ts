@@ -69,7 +69,8 @@ export const ModelName = {
   MentorEvidence: 'MentorEvidence',
   LearningRoadmap: 'LearningRoadmap',
   RoadmapWeek: 'RoadmapWeek',
-  AiChatMessage: 'AiChatMessage'
+  AiChatMessage: 'AiChatMessage',
+  PaymentTransaction: 'PaymentTransaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -340,6 +341,23 @@ export const AiChatMessageScalarFieldEnum = {
 } as const
 
 export type AiChatMessageScalarFieldEnum = (typeof AiChatMessageScalarFieldEnum)[keyof typeof AiChatMessageScalarFieldEnum]
+
+
+export const PaymentTransactionScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  txnRef: 'txnRef',
+  amountVnd: 'amountVnd',
+  status: 'status',
+  paymentUrl: 'paymentUrl',
+  gatewayTxnNo: 'gatewayTxnNo',
+  responseCode: 'responseCode',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  completedAt: 'completedAt'
+} as const
+
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
 
 
 export const SortOrder = {
