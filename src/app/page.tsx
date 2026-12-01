@@ -30,12 +30,12 @@ function Icon({ name, size = 20, className = "" }: { name: IconName; size?: numb
 }
 
 function Brand() {
-  return <Link href="/" aria-label="MentorMatch - Trang chủ" className="group inline-flex shrink-0 items-center gap-3">
-    <span className="relative grid size-10 place-items-center overflow-hidden rounded-[13px] bg-[#7356D8] shadow-[0_12px_24px_rgba(115,86,216,.26)] ring-1 ring-white/15">
+  return <Link href="/" aria-label="MentorMatch - Trang chủ" className="group inline-flex shrink-0 items-center gap-2 sm:gap-3">
+    <span className="relative grid size-9 sm:size-10 place-items-center overflow-hidden rounded-[13px] bg-[#7356D8] shadow-[0_12px_24px_rgba(115,86,216,.26)] ring-1 ring-white/15">
       <span className="font-sans text-xl font-black tracking-[-.035em] text-white">M<span className="text-[#EDE9FE]">.</span></span>
       <span className="pointer-events-none absolute right-0 top-0 size-4 rounded-bl-full bg-white/15" />
     </span>
-    <span className="text-[20px] font-extrabold tracking-[-.018em] text-[#241D37]">Mentor<span className="text-[#7356D8]">Match</span></span>
+    <span className="text-base font-extrabold tracking-[-.018em] sm:text-[20px] text-[#241D37]">Mentor<span className="text-[#7356D8]">Match</span></span>
   </Link>;
 }
 
@@ -48,10 +48,10 @@ function ButtonLink({ href, children, secondary = false, className = "" }: { hre
 async function HeaderActions() {
   const user = await currentUser();
   const dashboard = user?.role === "ADMIN" ? "/admin/dashboard" : user?.role === "MENTOR" ? "/mentor/dashboard" : "/mentee/dashboard";
-  if (user) return <ButtonLink href={dashboard}>Vào Dashboard <Icon name="arrow" size={16}/></ButtonLink>;
+  if (user) return <ButtonLink href={dashboard} className="max-sm:!px-3">Vào Dashboard <Icon name="arrow" size={16}/></ButtonLink>;
   return <div className="flex items-center gap-2 sm:gap-3">
     <Link href="/login" className="rounded-xl px-3 py-3 text-[15px] font-bold text-[#433A57] transition-colors hover:text-[#7356D8]">Đăng nhập</Link>
-    <ButtonLink href="/register?role=MENTEE" className="!min-h-10 !rounded-xl !px-4 sm:!px-5">Bắt đầu ngay <Icon name="arrow" size={15}/></ButtonLink>
+    <ButtonLink href="/register?role=MENTEE" className="max-sm:!hidden !min-h-10 !rounded-xl !px-4 sm:!px-5">Bắt đầu ngay <Icon name="arrow" size={15}/></ButtonLink>
   </div>;
 }
 
@@ -99,10 +99,10 @@ export default function HomePage() {
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-[radial-gradient(ellipse_at_83%_18%,#F0EAFF_0%,transparent_48%),radial-gradient(ellipse_at_8%_40%,#F7F3FF_0%,transparent_43%)]" aria-hidden />
     <div className="relative">
       <header className="border-b border-[#EBE5F4]/80 bg-white/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-[78px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex h-[78px] max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
           <Brand />
           <nav aria-label="Điều hướng trang chủ" className="hidden items-center gap-8 lg:flex"><a href="#cach-hoat-dong" className="text-[15px] font-bold text-[#5A526C] transition hover:text-[#7356D8]">Cách hoạt động</a><a href="#loi-ich" className="text-[15px] font-bold text-[#5A526C] transition hover:text-[#7356D8]">Lợi ích</a><a href="#vai-tro" className="text-[15px] font-bold text-[#5A526C] transition hover:text-[#7356D8]">Dành cho ai?</a></nav>
-          <Suspense fallback={<ButtonLink href="/login" secondary>Đăng nhập <Icon name="arrow" size={16}/></ButtonLink>}><HeaderActions /></Suspense>
+          <Suspense fallback={<ButtonLink href="/login" secondary className="max-sm:!px-3">Đăng nhập <Icon name="arrow" size={16}/></ButtonLink>}><HeaderActions /></Suspense>
         </div>
       </header>
 

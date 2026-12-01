@@ -86,7 +86,7 @@ export function AuthForm({ mode, initialRole = "MENTEE" }: { mode: Mode; initial
             {isRegister && <>
               <div><p className="mb-3 text-[15px] font-bold text-[#352C49]">Bạn tham gia với vai trò nào?</p>
                 <div className="grid grid-cols-2 gap-3" role="group" aria-label="Vai trò tài khoản">
-                  {(["MENTEE", "MENTOR"] as const).map(item => <label key={item} className={`cursor-pointer rounded-2xl border p-4 transition-colors ${role === item ? "border-[#9277E4] bg-[#F5F1FF] shadow-[0_10px_22px_rgba(115,86,216,.10)]" : "border-[#DCCFEF] bg-white shadow-[0_6px_16px_rgba(84,62,145,.04)] hover:border-[#CFC2ED] hover:shadow-[0_12px_22px_rgba(84,62,145,.08)]"}`}>
+                  {(["MENTEE", "MENTOR"] as const).map(item => <label key={item} className={`cursor-pointer rounded-2xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#7356D8] ${role === item ? "border-[#9277E4] bg-[#F5F1FF] shadow-[0_10px_22px_rgba(115,86,216,.10)]" : "border-[#DCCFEF] bg-white shadow-[0_6px_16px_rgba(84,62,145,.04)] hover:border-[#CFC2ED] hover:shadow-[0_12px_22px_rgba(84,62,145,.08)]"}`}>
                     <input type="radio" name="role" value={item} checked={role === item} onChange={() => { setRole(item); setEnglishLevel(""); }} className="sr-only" />
                     <span className={`mb-2 flex size-9 items-center justify-center rounded-xl ${role === item ? "bg-[#E6DEFF] text-[#7356D8]" : "bg-[#F6F3FA] text-[#756A83]"}`}><IllustrationIcon name={item === "MENTEE" ? "learn" : "mentor"}/></span>
                     <span className="block text-[15px] font-extrabold text-[#261F39]">{item === "MENTEE" ? "Mentee" : "Mentor"}</span>
