@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { localDateMinuteToUTC, vnDateParts } from "@/lib/booking-time";
 export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){
+ await connection();
  const {id}=await params,duration=Number(new URL(req.url).searchParams.get("duration")??60);
  if(![30,60].includes(duration))return NextResponse.json({error:"Thời lượng không hợp lệ"},{status:400});
  const mentor=await prisma.mentorProfile.findUnique({where:{userId:id},include:{user:{select:{status:true}}}});

@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
+  await connection();
   const user = await currentUser();
   if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Không có quyền." }, { status: 403 });

@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 export async function GET(_req: Request, ctx: { params: Promise<{ userId: string }> }) {
+  await connection();
   const user = await currentUser();
   if (user?.role !== "ADMIN") return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
   const { userId } = await ctx.params;

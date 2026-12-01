@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { localDateMinuteToUTC, validDay } from "@/lib/booking-time";
 export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){
+ await connection();
  const {id}=await params,url=new URL(req.url);
  const date=url.searchParams.get("date")??"",duration=Number(url.searchParams.get("duration")??60);
  if(!validDay(date)||![30,60].includes(duration))return NextResponse.json({error:"Ngày hoặc thời lượng không hợp lệ"},{status:400});

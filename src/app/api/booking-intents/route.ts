@@ -1,5 +1,5 @@
 import { hasCompletedMenteeOnboarding } from "@/lib/mentee-onboarding";
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -14,6 +14,7 @@ const schema = z.object({
 });
 
 export async function GET(request: Request) {
+  await connection();
   const user = await currentUser();
   if (user?.role !== "MENTEE") return NextResponse.json({ error: "Không có quyền" }, { status: 403 });
   if (!await hasCompletedMenteeOnboarding(user.id)) return NextResponse.json({error:"Vui lòng hoàn thành hồ sơ học tập."},{status:403});

@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 export async function GET(){
+ await connection();
  const user=await currentUser();if(user?.role!=="MENTOR")return NextResponse.json({error:"Không có quyền"},{status:403});
  const items=await prisma.paymentOrderItem.findMany({where:{booking:{mentorId:user.id},order:{status:"PAID"}},include:{booking:{select:{id:true,startAt:true,status:true,amountVnd:true}},order:{select:{id:true,status:true}}},take:200,orderBy:{booking:{startAt:"desc"}}});
  const grossPaid=items.reduce((n,i)=>n+i.booking.amountVnd,0);

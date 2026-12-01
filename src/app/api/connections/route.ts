@@ -1,10 +1,11 @@
 import { hasCompletedMenteeOnboarding } from "@/lib/mentee-onboarding";
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 const schema = z.object({ mentorId: z.string().uuid(), message: z.string().trim().min(10).max(500) });
 export async function GET() {
+ await connection();
  const user = await currentUser();
  if (!user || user.role === "ADMIN") return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
  if(user.role==="MENTEE" && !await hasCompletedMenteeOnboarding(user.id)) return NextResponse.json({error:"Vui lòng hoàn thành hồ sơ học tập."},{status:403});

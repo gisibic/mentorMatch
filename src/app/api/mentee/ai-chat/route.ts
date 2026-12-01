@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -15,6 +15,7 @@ async function authorized() {
 }
 
 export async function GET() {
+  await connection();
   const user = await authorized();
   if (!user) return NextResponse.json({ error: "Vui lòng đăng nhập bằng tài khoản Mentee." }, { status: 403 });
   const rows = await prisma.aiChatMessage.findMany({ where: { userId: user.id }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 100 });

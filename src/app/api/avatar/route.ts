@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { parseAvatar } from "@/lib/avatar";
 
 export async function GET() {
+  await connection();
   const user = await currentUser();
   if (!user) return NextResponse.json({ error: "Vui lòng đăng nhập." }, { status: 401 });
   const profile = await prisma.user.findUnique({ where: { id: user.id }, select: { avatarDataUrl: true } });

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { currentUser } from "@/lib/auth";
@@ -18,6 +18,7 @@ async function adminSession() {
 }
 
 export async function GET() {
+  await connection();
   const admin = await adminSession();
   if (!admin) return NextResponse.json({ error: "Không có quyền truy cập." }, { status: 403 });
   const user = await prisma.user.findUnique({ where: { id: admin.id }, select: { fullName: true, email: true, role: true, avatarDataUrl: true } });

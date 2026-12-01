@@ -1,10 +1,11 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const schema = z.object({ prices: z.array(z.object({ duration: z.union([z.literal(30), z.literal(60)]), amountVnd: z.number().int().min(30000).max(2000000), isActive: z.boolean() })).length(2) });
 export async function GET() {
+ await connection();
  const user = await currentUser();
  if (user?.role !== "MENTOR") return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
  const profile = await prisma.mentorProfile.findUnique({ where: { userId: user.id }, include: { prices: true } });

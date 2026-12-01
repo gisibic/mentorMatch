@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { verifyCallback } from "@/lib/vnpay";
 export async function GET(req:Request){
+ await connection();
  const params=new URL(req.url).searchParams;
  const ref=params.get("vnp_TxnRef");
  const user=await currentUser();

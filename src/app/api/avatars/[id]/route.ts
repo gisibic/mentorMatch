@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   if (!/^[a-f0-9-]{36}$/i.test(id)) return new Response(null, { status: 404 });
   const user = await prisma.user.findUnique({ where: { id }, select: { status: true, avatarDataUrl: true } });

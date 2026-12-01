@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
+  await connection();
   // Only expose a generic failure message, never connection details.
   try {
     await prisma.$queryRaw`SELECT 1`;

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 const schema = z.object({ currentLevel: z.enum(["A1", "A2", "B1"]), weeklyHours: z.number().int().min(1).max(40), learningGoal: z.string().trim().min(10).max(1000) });
 async function mentee() { const u = await currentUser(); return u?.role === "MENTEE" ? u : null; }
 export async function GET() {
+  await connection();
   const user = await mentee();
   if (!user) return NextResponse.json({ error: "Không có quyền." }, { status: 403 });
   const profile = await prisma.menteeProfile.findUnique({ where: { userId: user.id }, select: { currentLevel: true, weeklyHours: true, learningGoal: true } });

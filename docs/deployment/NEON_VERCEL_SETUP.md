@@ -1,8 +1,10 @@
 # Thiết lập Neon PostgreSQL và Vercel
 
+[Cấu hình hai môi trường](TWO_ENVIRONMENTS_SETUP.md) là hướng dẫn triển khai MentorMatch hiện hành. Các bước liên kết dưới đây dùng để tham chiếu khi vận hành cấu hình Neon đã có.
+
 ## Cấu hình biến môi trường
 
-Nhập biến tại Vercel Project Settings → Environment Variables theo từng môi trường. Tách branch Neon dùng cho Preview và Production. Tránh đặt thông tin xác thực dưới tiền tố `NEXT_PUBLIC_` hoặc trong Git.
+Nhập biến web tại Vercel Project Settings → Environment Variables với phạm vi Production. Local dùng Docker và `.env` hiện có. Tránh đặt thông tin xác thực dưới tiền tố `NEXT_PUBLIC_` hoặc trong Git.
 
 | Tên biến | Ý nghĩa |
 |---|---|
@@ -46,6 +48,6 @@ Neon Skills `neon` và `neon-postgres` nằm trong `.agents/skills`. MCP project
 4. Nạp URL pooled cho Next.js và direct cho Prisma CLI. Prisma CLI nạp `.env` qua dotenv hoặc biến tiến trình do terminal/CI cấp. Nếu cấu hình Neon ở `.env.local`, nạp URL direct vào môi trường tiến trình CLI một cách riêng tư trước khi migrate. Lưu ý `prisma.config.ts` fallback sang `DATABASE_URL` cho Docker; xác nhận host Neon/direct trước khi dùng CLI trên môi trường đích.
 5. Dùng tài khoản được cấp quyền để kiểm tra catalog schema đích và bảng lịch sử migration ở chế độ read-only. Xác nhận DB mới, không có đối tượng ứng dụng ngoài dự kiến, không có lịch sử lỗi/drift, và chạy `npx prisma migrate status`. Chỉ chạy `npx prisma migrate deploy` khi đáp ứng điều kiện. Sau khi chạy, kiểm tra lại status rồi thử `SELECT 1` qua Prisma và `/api/db-check` trên Next.js với URL pooled của Neon.
 6. Chạy `npx prisma validate`, `npx prisma generate`, `npx tsc --noEmit`, `npm run build`. Build sinh Prisma Client mỗi lần, phù hợp cả khi Vercel tái sử dụng cache dependency. PrismaPg dùng Node.js mặc định của Next.js với Cache Components và giới hạn pool hai kết nối mỗi instance production. Neon pooler điều phối kết nối giữa nhiều instance. Migration chạy riêng, có kiểm tra đích, trước khi deploy ứng dụng.
-7. Khi đủ điều kiện, import repo trên Vercel, chọn Next.js và workspace root, cấu hình biến theo môi trường, kiểm tra phiên bản Node được dự án hỗ trợ và triển khai Preview trước. Chạy smoke test read-only rồi kiểm thử với dữ liệu tổng hợp ở branch test độc lập trước khi chuyển Production. Việc xác nhận callback VNPAY là bước riêng sau khi có URL công khai.
+7. Khi đủ điều kiện, import repo trên Vercel, chọn Next.js và workspace root, cấu hình biến Production và triển khai theo [hướng dẫn hai môi trường](TWO_ENVIRONMENTS_SETUP.md). Chạy smoke test chỉ đọc qua domain Production. Xác nhận callback VNPAY Sandbox sau khi có URL công khai.
 
 Nguồn tham khảo: [Neon init](https://neon.com/docs/cli/init), [Neon deploy](https://neon.com/docs/cli/deploy), [Prisma 7 trên Vercel](https://www.prisma.io/docs/orm/v7/prisma-client/deployment/serverless/deploy-to-vercel), [cấu hình PostgreSQL trong Prisma](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql).

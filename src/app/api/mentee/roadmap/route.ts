@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { aiConfigured, generateStructuredAdvice } from "@/lib/ai-provider";
@@ -30,6 +30,7 @@ async function getBookings(menteeId: string) {
 }
 
 export async function GET() {
+  await connection();
   const user = await checkMentee();
   if (!user) return NextResponse.json({ error: "Chỉ Mentee được xem lộ trình." }, { status: 403 });
   const [roadmap, bookings, intake] = await Promise.all([

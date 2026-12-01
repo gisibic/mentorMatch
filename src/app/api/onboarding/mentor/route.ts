@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { mentorIntakeSchema } from "@/lib/onboarding-validation";
 export async function GET() {
+  await connection();
   const user = await currentUser();
   if (user?.role !== "MENTOR") return NextResponse.json({error:"Không có quyền."},{status:403});
   const [intake, evidence, profile] = await Promise.all([

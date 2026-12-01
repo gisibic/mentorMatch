@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 // Danh sách đầy đủ Mentor đã được duyệt, không phụ thuộc bảng giá/Topic cũ.
 // Không sử dụng API recommendations (chỉ trả về Top 5) cho trang Xem tất cả.
 export async function GET(request: Request) {
+  await connection();
   try {
     const params = new URL(request.url).searchParams;
     const q = (params.get("q") ?? "").trim().slice(0, 100);

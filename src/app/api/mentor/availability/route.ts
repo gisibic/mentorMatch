@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -15,6 +15,7 @@ async function owner() {
  return { user, profile };
 }
 export async function GET(req: Request) {
+ await connection();
  const auth = await owner();
  if ("error" in auth) return NextResponse.json({error: auth.error},{status: auth.status});
  const u = new URL(req.url);

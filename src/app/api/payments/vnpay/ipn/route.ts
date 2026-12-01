@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyCallback } from "@/lib/vnpay";
 const reply=(RspCode:string,Message:string)=>NextResponse.json({RspCode,Message},{headers:{"Cache-Control":"no-store"}});
 export async function GET(request:Request){
+ await connection();
  const p=new URL(request.url).searchParams;
  if(!verifyCallback(p))return reply("97","Invalid signature");
  const ref=p.get("vnp_TxnRef"), amount=p.get("vnp_Amount"),merchant=p.get("vnp_TmnCode");

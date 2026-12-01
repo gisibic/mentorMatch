@@ -1,10 +1,11 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { vnDateParts } from "@/lib/booking-time";
 const schema=z.object({mentorId:z.string().uuid(),startAt:z.string().datetime({offset:true}),duration:z.union([z.literal(30),z.literal(60)])});
 export async function GET(){
+ await connection();
  const user=await currentUser();
  if(!user || user.role==="ADMIN") return NextResponse.json({error:"Không có quyền"},{status:403});
  const bookings=await prisma.booking.findMany({where:user.role==="MENTEE"?{menteeId:user.id}:{mentorId:user.id},include:{order:true,mentor:{select:{fullName:true}},mentee:{select:{fullName:true}}},orderBy:{startAt:"desc"},take:100});

@@ -1,5 +1,5 @@
 import { hasCompletedMenteeOnboarding } from "@/lib/mentee-onboarding";
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -10,6 +10,7 @@ function overlap(wanted: string[], offered: string[], weight: number) {
 
 // Matching dành cho phiên bản chưa tích hợp thanh toán: không yêu cầu MentorPricing.
 export async function GET(request: Request) {
+  await connection();
   const user = await currentUser();
   if (user?.role !== "MENTEE") return NextResponse.json({ error: "Chỉ Mentee được xem gợi ý." }, { status: 403 });
   if (!await hasCompletedMenteeOnboarding(user.id)) return NextResponse.json({error:"Hãy hoàn thành hồ sơ học tập trước khi dùng tính năng này."},{status:403});

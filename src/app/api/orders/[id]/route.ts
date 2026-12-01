@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { cancelPendingOrder, expirePendingOrder } from "@/lib/order-lifecycle";
@@ -9,6 +9,7 @@ const bookingSelect = { id: true, startAt: true, endAt: true, duration: true,
   mentor: { select: { fullName: true } } } as const;
 
 export async function GET(_req: Request, { params }: Context) {
+  await connection();
   const user = await currentUser();
   if (!user) return NextResponse.json({ error: "Bạn cần đăng nhập" }, { status: 401 });
   if (user.role !== "MENTEE") return NextResponse.json({ error: "Không có quyền" }, { status: 403 });
