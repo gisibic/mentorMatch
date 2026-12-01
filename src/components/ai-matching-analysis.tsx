@@ -65,9 +65,9 @@ export function AIMatchingAnalysis({ mentorId, mentorName }: { mentorId: string;
             if (!open && !analysis) { void analyze(); return; }
             setOpen(v => !v);
           }}
-          className="group relative isolate inline-flex min-h-[46px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#C6A0FF]/55 bg-[linear-gradient(180deg,#5423B6_0%,#853BE4_47%,#B46AF6_86%,#7535D0_100%)] px-5 py-2.5 text-[14px] font-extrabold tracking-[.015em] text-white shadow-[inset_0_2px_3px_rgba(255,255,255,.29),inset_0_-3px_6px_rgba(54,16,122,.40)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D44D6]"
+          className="group relative isolate inline-flex min-h-[46px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#C6A0FF]/55 bg-gradient-to-b from-[#6F45C8] to-[#50329F] px-5 py-2.5 text-[14px] font-extrabold tracking-[.015em] text-white shadow-[inset_0_2px_3px_rgba(255,255,255,.29),inset_0_-3px_6px_rgba(54,16,122,.40)] transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D44D6]"
         >
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-0 h-[45%] rounded-b-full bg-gradient-to-b from-white/20 to-transparent" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-0 h-[45%] rounded-b-full bg-gradient-to-b from-white/5 to-transparent" />
           <svg aria-hidden="true" viewBox="0 0 32 32" className="relative size-6 shrink-0 fill-white drop-shadow-[0_0_4px_rgba(255,255,255,.7)]">
             <path d="M12 4.5 14.5 12 22 14.5 14.5 17 12 24.5 9.5 17 2 14.5 9.5 12 12 4.5Z" />
             <path d="M25 2 26.4 6.1 30.5 7.5 26.4 8.9 25 13 23.6 8.9 19.5 7.5 23.6 6.1 25 2Z" />

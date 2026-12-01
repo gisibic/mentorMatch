@@ -102,7 +102,7 @@ export function MenteeAiChat() {
         <form onSubmit={submit} className="flex items-end gap-3">
           <label htmlFor="ai-chat-input" className="sr-only">Nhập câu hỏi cho trợ lý AI</label>
           <textarea id="ai-chat-input" value={input} onChange={e => setInput(e.target.value)} maxLength={1500} rows={2} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input); } }} placeholder="Nhập câu hỏi hoặc chủ đề muốn luyện tập..." className="min-h-12 min-w-0 flex-1 resize-none rounded-2xl border border-[#D7C9EA] bg-[#FCFBFE] px-4 py-3 text-[15px] leading-6 text-[#30263F] outline-none transition placeholder:text-[#857990] focus:border-[#9672E6] focus:ring-4 focus:ring-[#EEE7FF]"/>
-          <button type="submit" disabled={!input.trim() || loading || sending || clearing} className="min-h-12 shrink-0 rounded-2xl border border-[#6C4FCB] bg-gradient-to-b from-[#855AE8] to-[#6948CC] px-5 text-[15px] font-extrabold text-white shadow-[0_9px_18px_rgba(115,86,216,.22)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">Gửi ↗</button>
+          <button type="submit" disabled={!input.trim() || loading || sending || clearing} className="min-h-12 shrink-0 rounded-2xl border border-[#6C4FCB] bg-gradient-to-b from-[#7356D8] to-[#6245C6] px-5 text-[15px] font-extrabold text-white shadow-[0_9px_18px_rgba(115,86,216,.22)] transition enabled:hover:brightness-95 mm-solid-disabled">Gửi ↗</button>
         </form>
         <p className="mt-2 text-center text-[12px] text-[#716782]">Enter để gửi · Shift + Enter để xuống dòng · AI có thể đưa ra nhận xét chưa chính xác.</p>
       </div>

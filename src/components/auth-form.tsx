@@ -110,7 +110,7 @@ export function AuthForm({ mode, initialRole = "MENTEE" }: { mode: Mode; initial
               </div>
             </Field>
             {error && <p role="alert" className="rounded-xl border border-[#F0B8B8] bg-[#FFF7F7] shadow-[0_6px_14px_rgba(180,35,24,.05)] px-4 py-3 text-[15px] leading-6 text-[#B42318]">{error}</p>}
-            <button disabled={busy || (isRegister && invalidMentorLevel)} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#6E50D3] bg-gradient-to-b from-[#7A5BE0] to-[#6E50D3] px-4 text-[15px] font-extrabold text-white shadow-[0_12px_24px_rgba(115,86,216,.24)] transition hover:from-[#7356D8] hover:to-[#6245C6] disabled:cursor-not-allowed disabled:opacity-55">
+            <button disabled={busy || (isRegister && invalidMentorLevel)} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#6E50D3] bg-gradient-to-b from-[#7356D8] to-[#6245C6] px-4 text-[15px] font-extrabold text-white shadow-[0_12px_24px_rgba(115,86,216,.24)] transition hover:from-[#7356D8] hover:to-[#6245C6] mm-solid-disabled">
               {busy ? "Đang xử lý..." : isRegister ? `Tạo tài khoản ${role === "MENTOR" ? "Mentor" : "Mentee"}` : "Đăng nhập"}<span aria-hidden="true">→</span>
             </button>
           </form>
